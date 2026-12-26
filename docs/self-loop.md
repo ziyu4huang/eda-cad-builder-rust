@@ -29,6 +29,11 @@ from scratch → receipt metrics → feedback.md (whitelist) → next round
    edits `solution/` only.
 4. Re-verify; ledger row; repeat.
 
+## Round log
+| Round | Agent | Pack | Verdict | Finding |
+|---|---|---|---|---|
+| r1 (2026-12-26) | round1-tight-clock (glm-5.4) | first-chip-counter @ 7 ns | PASS 17/17 | **Toolchain insight**: the flow's `prepare_inputs` consumes the fixed SDC fixture as-is; `clock_period_ns` in design.json is not propagated into `create_clock -period` — STA ran at the fixture's 10 ns. A true constraint tightening needs the SDC fixture to change or the flow to derive the period from config (upstream design-contract gap; recorded, not patched — vendored tree stays at pin). |
+
 ## Shared data
 PDK fixture + first-chip sample live in sibling repo **`eda-cad-pdk-ihp`**
 (submodule at `vendor/pdk/ihp`, commit `13545b9`), consumed here and available to
