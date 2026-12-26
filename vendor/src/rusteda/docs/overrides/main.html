@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% set title = page.title ~ " — " ~ config.site_name if page and page.title and page.url != "" else config.site_name ~ " — Chip design with the checks inside the loop" %}
+  {% set description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set preview = config.site_url ~ "assets/rusteda-og-card.png" %}
+  <meta name="robots" content="{{ 'noindex, follow' if page and page.meta and page.meta.archive else 'index, follow' }}">
+  <link rel="alternate" type="text/plain" href="{{ config.site_url }}llms.txt" title="RustEDA documentation index">
+  <link rel="alternate" type="text/plain" href="{{ config.site_url }}llms-full.txt" title="RustEDA technical reference">
+  <meta property="og:type" content="{{ 'website' if page and page.url == "" else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ title | e }}">
+  <meta property="og:description" content="{{ description | e }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+  <meta property="og:image" content="{{ preview }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RustEDA. Chip design with the checks inside the loop.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title | e }}">
+  <meta name="twitter:description" content="{{ description | e }}">
+  <meta name="twitter:image" content="{{ preview }}">
+  {% include "generated-data.html" %}
+{% endblock %}

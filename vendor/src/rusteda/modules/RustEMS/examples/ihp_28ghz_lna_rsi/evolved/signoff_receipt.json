@@ -1,0 +1,270 @@
+{
+  "schema": "rustems.phase5_signoff.v1",
+  "rsi": {
+    "schema": "rustems.rsi_summary.v1",
+    "total_iterations": 106,
+    "rsi_wall_s": 181.051,
+    "ms_per_iter": 1708.03,
+    "chained_adjoint_verification": {
+      "max_rel_err": 2.6294931832476765e-07,
+      "per_s_rel_err": {
+        "S11": 1.6922474226789313e-08,
+        "S12": 6.597574117506836e-09,
+        "S21": 1.0744215262874191e-08,
+        "S22": 2.6294931832476765e-07
+      },
+      "passed": true
+    },
+    "baseline": {
+      "params": {
+        "nx": 4,
+        "turns_lb": 1,
+        "turns_lc": 1,
+        "r_lb": 48.0,
+        "w_lb": 7.0,
+        "r_le": 32.0,
+        "w_le": 7.0,
+        "r_lc": 44.0,
+        "w_lc": 7.0,
+        "h_bw": 115.0,
+        "w_pcb": 0.42,
+        "g_pcb": 0.3,
+        "c_pad_in": 35.0,
+        "c_in": 180.0,
+        "c_sh_out": 65.0,
+        "c_out": 135.0,
+        "v_b1": 0.92,
+        "r_damp": 350.0
+      },
+      "s21_db": 6.4092,
+      "s11_db": -3.276,
+      "s22_db": -3.8426,
+      "nf_db": 3.3173,
+      "nf_min_db": 2.4233,
+      "k_min_1_61ghz": 62.7848,
+      "fom": -282.4962,
+      "drc": {
+        "klayout_ihp_violations": {
+          "lb.gds": 0,
+          "le.gds": 0,
+          "lc.gds": 0
+        },
+        "klayout_ihp_total": 0,
+        "kicad_violations": 0,
+        "kicad_unconnected": 0
+      }
+    },
+    "evolved": {
+      "params": {
+        "nx": 8,
+        "turns_lb": 1,
+        "turns_lc": 1,
+        "r_lb": 84.66494,
+        "w_lb": 5.54096,
+        "r_le": 18.0,
+        "w_le": 12.0,
+        "r_lc": 58.1709,
+        "w_lc": 6.23254,
+        "h_bw": 147.93454,
+        "w_pcb": 0.60847,
+        "g_pcb": 0.22598,
+        "c_pad_in": 8.44383,
+        "c_in": 478.06914,
+        "c_sh_out": 72.00926,
+        "c_out": 39.88989,
+        "v_b1": 0.93691,
+        "r_damp": 419.7827
+      },
+      "s21_db": 17.1925,
+      "s11_db": -36.4494,
+      "s22_db": -32.2828,
+      "nf_db": 2.1735,
+      "nf_min_db": 2.0876,
+      "k_min_1_61ghz": 26.0356,
+      "b1f_min_1_61ghz": 0.0088,
+      "fom": 30.4594,
+      "drc": {
+        "klayout_ihp_violations": {
+          "lb.gds": 0,
+          "le.gds": 0,
+          "lc.gds": 0
+        },
+        "klayout_ihp_total": 0,
+        "kicad_violations": 0,
+        "kicad_unconnected": 0
+      }
+    },
+    "g6_checks": {
+      "iters_ge_100": true,
+      "wall_lt_240s": true,
+      "s21_ge_16db": true,
+      "s11_lt_m18db": true,
+      "s22_lt_m15db": true,
+      "nf_lt_2p35db": true,
+      "k_min_gt_1p5": true,
+      "beats_baseline_all": true,
+      "klayout_ihp_drc_zero": true,
+      "kicad_pcb_drc_zero": true,
+      "chained_adjoint_verified": true
+    },
+    "all_g6_rsi_passed": true
+  },
+  "external_drc": {
+    "klayout_ihp_sg13g2": {
+      "L_b.gds": 0,
+      "L_e.gds": 0,
+      "L_c.gds": 0
+    },
+    "kicad_cli_violations": 0,
+    "kicad_cli_unconnected": 0
+  },
+  "palace_blocks": {
+    "lb": {
+      "scene": "LB",
+      "referee": "aws-palace",
+      "metal_mode": "3d-solid",
+      "np": 4,
+      "order": 2,
+      "num_ports": 2,
+      "f_start_ghz": 1.0,
+      "f_stop_ghz": 55.0,
+      "n_samples": 3,
+      "mesh_wall_s": 0.8422,
+      "solve_wall_s": 131.7467,
+      "total_wall_s": 132.5889,
+      "peak_rss_mib": 1239.52,
+      "out_snp": "lb.palace.s2p",
+      "ds11_28ghz": 0.0033,
+      "ds21_28ghz": 0.0015,
+      "ems_s21_mag_28ghz": 0.7939,
+      "palace_s21_mag_28ghz": 0.7946
+    },
+    "le": {
+      "scene": "LE",
+      "referee": "aws-palace",
+      "metal_mode": "3d-solid",
+      "np": 4,
+      "order": 2,
+      "num_ports": 2,
+      "f_start_ghz": 1.0,
+      "f_stop_ghz": 55.0,
+      "n_samples": 3,
+      "mesh_wall_s": 0.4399,
+      "solve_wall_s": 235.0295,
+      "total_wall_s": 235.4694,
+      "peak_rss_mib": 704.05,
+      "out_snp": "le.palace.s2p",
+      "ds11_28ghz": 0.0048,
+      "ds21_28ghz": 0.0007,
+      "ems_s21_mag_28ghz": 0.99,
+      "palace_s21_mag_28ghz": 0.9895
+    },
+    "lc": {
+      "scene": "LC",
+      "referee": "aws-palace",
+      "metal_mode": "3d-solid",
+      "np": 4,
+      "order": 2,
+      "num_ports": 2,
+      "f_start_ghz": 1.0,
+      "f_stop_ghz": 55.0,
+      "n_samples": 3,
+      "mesh_wall_s": 0.5906,
+      "solve_wall_s": 302.6167,
+      "total_wall_s": 303.2073,
+      "peak_rss_mib": 909.94,
+      "out_snp": "lc.palace.s2p",
+      "ds11_28ghz": 0.0036,
+      "ds21_28ghz": 0.0006,
+      "ems_s21_mag_28ghz": 0.9077,
+      "palace_s21_mag_28ghz": 0.9081
+    },
+    "bw": {
+      "ds11_28ghz": 0.0789,
+      "ds21_28ghz": 0.0618,
+      "ems_s21_mag_28ghz": 0.9661,
+      "palace_s21_mag_28ghz": 0.9469,
+      "scene": "jedec_bondwire_28ghz",
+      "referee": "aws-palace",
+      "metal_mode": "sheet",
+      "np": 4,
+      "order": 2,
+      "num_ports": 2,
+      "f_start_ghz": 1.0,
+      "f_stop_ghz": 55.0,
+      "n_samples": 3,
+      "total_wall_s": 50.5,
+      "out_snp": "bw.palace.s2p"
+    },
+    "pcb": {
+      "ds11_28ghz": 0.0161,
+      "ds21_28ghz": 0.0219,
+      "ems_s21_mag_28ghz": 0.9757,
+      "palace_s21_mag_28ghz": 0.9745,
+      "scene": "lna_launch_ro4350b",
+      "referee": "aws-palace",
+      "metal_mode": "3d",
+      "np": 4,
+      "order": 2,
+      "num_ports": 2,
+      "f_start_ghz": 1.0,
+      "f_stop_ghz": 55.0,
+      "n_samples": 3,
+      "total_wall_s": 359.7,
+      "out_snp": "pcb.palace.s2p"
+    }
+  },
+  "lna_28ghz_comparison": {
+    "rustems_plus_rustspice": {
+      "s11_db": -36.4493918030798,
+      "s12_db": -51.52843560386846,
+      "s21_db": 17.19248077510825,
+      "s22_db": -32.282750110417055,
+      "nf_db": 2.1735090115307703,
+      "nf_min_db": 2.0875722870424642,
+      "k_28ghz": 26.035550655966468
+    },
+    "palace_plus_rustspice": {
+      "s11_db": -19.49531969909067,
+      "s12_db": -51.68244720639524,
+      "s21_db": 17.073582342629074,
+      "s22_db": -19.17896178148123,
+      "nf_db": 2.2317739505091,
+      "nf_min_db": 2.0731910168131926,
+      "k_28ghz": 26.262697289603768
+    },
+    "palace_plus_ngspice47": {
+      "s11_db": -19.710153857332692,
+      "s21_db": 17.086133436446197,
+      "s22_db": -19.304899926984348,
+      "s12_db": -51.83418775097054,
+      "nf_db": 2.231812,
+      "nf_min_db": 2.092393
+    },
+    "abs_delta_s21_ems_vs_palace_ngspice_db": 0.1063,
+    "abs_delta_nf_ems_vs_palace_ngspice_db": 0.0583,
+    "abs_delta_s21_rustspice_vs_ngspice_db": 0.0126,
+    "abs_delta_nf_rustspice_vs_ngspice_db": 0.0
+  },
+  "vector_fit_palace_lc": {
+    "num_ports": 2,
+    "poles": 8,
+    "rms_error": 0.0002046744367282731,
+    "rms_error_db": -73.77872792262926,
+    "max_broadband_sv": 0.999890842203255,
+    "passive": true,
+    "hamiltonian_passive": true,
+    "imag_eig_count": 0,
+    "out_spice": "lc_evolved_vf.sp"
+  },
+  "signoff_checks": {
+    "klayout_ihp_drc_zero": true,
+    "kicad_pcb_drc_zero": true,
+    "palace_ngspice_s21_ge_16db": true,
+    "palace_ngspice_nf_lt_2p35db": true,
+    "delta_s21_lt_0p30db": true,
+    "delta_nf_lt_0p10db": true,
+    "vf_hamiltonian_passive": true
+  },
+  "all_phase5_passed": true
+}

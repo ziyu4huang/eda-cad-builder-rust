@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check-and-test:
+    name: Format, Clippy, Unit/Fuzz/GPU Tests & Docs (Linux Headless Lavapipe)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: RustLayout
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: RustLayout
+          persist-credentials: false
+
+      - name: Check out the RustRCX crates used by the workspace
+        uses: actions/checkout@v4
+        with:
+          repository: lab-emi/RustRCX
+          ref: 93dc407a70a643a1b0beddaa92ee710b1bae550e
+          path: RustRCX
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.100.0
+        with:
+          components: rustfmt, clippy
+
+      - name: Install Linux headless GPU (Mesa Vulkan Lavapipe) & windowing dev libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            mesa-vulkan-drivers \
+            vulkan-tools \
+            libvulkan1 \
+            libx11-dev \
+            libxcb1-dev \
+            libxkbcommon-dev \
+            libwayland-dev
+
+      - name: Locate and probe the installed Mesa software driver
+        run: |
+          set -euo pipefail
+          driver=$(dpkg-query -L mesa-vulkan-drivers | grep -E '/icd[.]d/lvp_icd([.][^/]+)?[.]json$')
+          test -f "$driver"
+          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          install -d -m 700 "$XDG_RUNTIME_DIR"
+          vulkaninfo --summary
+          echo "VK_DRIVER_FILES=$driver" >> "$GITHUB_ENV"
+          echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          workspaces: RustLayout
+
+      - name: Run the README example without a PDK
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "off"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: "0"
+        run: cargo run --locked --release --bin rustlayout -- edit --help
+      - name: Verify rustfmt
+        run: cargo fmt --all -- --check
+
+      - name: Verify clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run full workspace test suite (including headless GPU Lavapipe parity tests)
+        env:
+          WGPU_BACKEND: vulkan
+        run: cargo test --workspace --locked --no-fail-fast
+
+      - name: Verify rustdoc builds cleanly
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps

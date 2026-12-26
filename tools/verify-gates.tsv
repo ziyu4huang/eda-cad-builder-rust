@@ -1,0 +1,16 @@
+# tools/verify-gates.tsv — single truth for the verify gate registry.
+# id	area	name	type	judge
+G1-build-cli	build	rusteda binary present	build	exists+executable
+G1-companion-rustsys	build	companion rustsys	build	exists+executable
+G1-companion-rustroad	build	companion rustroad	build	exists+executable
+G1-companion-rustrcx	build	companion rustrcx	build	exists+executable
+G1-companion-ruststa	build	companion ruststa	build	exists+executable
+G1-companion-rustlayout	build	companion rustlayout	build	exists+executable
+G1-companion-rustdrc	build	companion rustdrc	build	exists+executable
+G1-companion-rustlvs	build	companion rustlvs	build	exists+executable
+G2-flow-schema	smoke	rusteda flow schema	smoke	exit0 + JSON output
+G2-flow-steps	smoke	rusteda flow steps	smoke	exit0 + nonempty
+G3-audit-fixtures	smoke	audit_release first-chip --fixtures (no PDK)	smoke	exit0
+G6-pdk-fixture	ihp	IHP fixture matches expected.json sha256 pins	integrity	11/11 hash match
+G4-ihp-counter	ihp	IHP counter flow run, native verify	pos	exit0 + receipt ok + gds
+G5-skip-lec-neg	ihp	--skip lec is [PARTIAL] exit 1	neg	exit1 + [PARTIAL] + skipped_checks=lec

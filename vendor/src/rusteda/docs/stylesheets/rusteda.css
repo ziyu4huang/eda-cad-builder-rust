@@ -1,0 +1,281 @@
+:root {
+  --md-primary-fg-color: #0b121b;
+  --md-accent-fg-color: #9f4010;
+  --sf-ink: #0b121b;
+  --sf-panel: #121d2a;
+  --sf-border: #273c4f;
+  --sf-copper: #f08a4b;
+  --sf-mint: #4adbc0;
+  --sf-paper: #f5f2ea;
+  --sf-muted: #9eb1c0;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0b121b;
+  --md-default-fg-color: #f5f2ea;
+  --md-default-fg-color--light: #9eb1c0;
+  --md-typeset-a-color: #4adbc0;
+  --md-accent-fg-color: #4adbc0;
+  --md-code-bg-color: #121d2a;
+  --md-code-fg-color: #e6edf3;
+}
+
+.md-header {
+  background-color: #0b121b;
+  border-bottom: 1px solid var(--sf-border);
+}
+
+.md-tabs {
+  background-color: #0e1723;
+  border-bottom: 1px solid #1e3142;
+}
+
+.md-header__button.md-logo img {
+  height: 1.9rem;
+  width: 1.9rem;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
+
+.eda-home h1 {
+  max-width: 880px;
+  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
+  line-height: 1.08;
+  margin: 0.3em 0 0.45em;
+}
+
+.eda-home .eda-eyebrow {
+  color: #9f4010;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 1.4em;
+}
+
+[data-md-color-scheme="slate"] .eda-home .eda-eyebrow {
+  color: var(--sf-mint);
+}
+
+.md-typeset picture > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.eda-home .md-button {
+  border-radius: 7px;
+  margin: 0.45rem 0.5rem 0 0;
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .eda-home .md-button:not(.md-button--primary) {
+  color: var(--sf-paper);
+  border-color: var(--sf-border);
+  background-color: var(--sf-panel);
+}
+
+[data-md-color-scheme="slate"] .eda-home .md-button:not(.md-button--primary):hover {
+  border-color: var(--sf-mint);
+  color: var(--sf-mint);
+  background-color: #162536;
+}
+
+.eda-home .md-button--primary {
+  background-color: var(--sf-copper);
+  border-color: var(--sf-copper);
+  color: #0b121b;
+}
+
+.eda-home .md-button--primary:hover {
+  background-color: var(--sf-mint);
+  border-color: var(--sf-mint);
+  color: #0b121b;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}
+
+.md-typeset .md-typeset__table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rustsys-comparison,
+.rustsys-audit,
+.ruststa-comparison {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Provide a non-color cue for links and a visible focus ring on both palettes. */
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #005b71;
+  --md-code-hl-variable-color: #475364;
+  --md-default-fg-color--light: #475364;
+  --sf-pass: #075641;
+  --sf-good-bg: #e4f6ef;
+  --sf-partial: #803700;
+  --sf-reject: #962538;
+  --sf-line: #b7c8cd;
+  --sf-tint: #f0f5f6;
+}
+[data-md-color-scheme="slate"] {
+  --sf-pass: #75eed1;
+  --sf-good-bg: #103630;
+  --sf-partial: #ffbc82;
+  --sf-reject: #ff9aab;
+  --sf-line: #3e586c;
+  --sf-tint: #172635;
+}
+.md-typeset a:not(.md-button, .headerlink, .md-clipboard, .md-content__button) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-thickness: .075em;
+}
+.md-typeset a:hover { text-decoration-thickness: .13em; }
+.md-typeset a[id^="note-"] { scroll-margin-block: 7rem; }
+/* Keep the module in every accessible name. Show it inside the link on arrival. */
+.md-typeset a[id^="note-"]:not(:target) > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.md-typeset a[id^="note-"]:target {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  font-weight: 700;
+}
+:is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--md-typeset-a-color) !important;
+  outline-offset: 3px;
+  scroll-margin-block: 6rem;
+}
+:is(.md-header, .md-tabs, .md-footer) :focus-visible { outline-color: #ffbc82 !important; }
+.md-copyright, .md-copyright a, .md-footer-meta .md-social__link { color: #d3dae0 !important; }
+.md-typeset :is(.highlight, .highlighttable) :is(.nv, .nb, .c, .c1, .cm) {
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset :is(img[src$="-rtl2gds-flow.svg"], img[src$="-amdahl-breakdown.svg"], img[src$="-ecosystem.svg"]) {
+  display: block;
+  width: min(100%, 24rem);
+  margin: 1.6rem auto;
+}
+.md-typeset :is(p, li, th, td, h1, h2, h3) { overflow-wrap: anywhere; }
+.md-typeset table:not([class]) th { background-color: var(--sf-tint); }
+.md-typeset .md-typeset__table:focus-visible { outline-offset: -3px; }
+/* Keep the period and recipe visible while reading the rightmost columns. */
+#matched-input-clock-sweep ~ .md-typeset__scrollwrap table {
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+  border-radius: 0;
+}
+#matched-input-clock-sweep ~ .md-typeset__scrollwrap :is(th, td) {
+  min-width: 0;
+  padding: .45rem;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+#matched-input-clock-sweep ~ .md-typeset__scrollwrap :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background-color: var(--sf-tint);
+  border-right: 1px solid var(--sf-line);
+  min-width: 5.4rem;
+}
+#matched-input-clock-sweep ~ .md-typeset__scrollwrap td:last-child {
+  min-width: 6rem;
+  overflow-wrap: anywhere;
+}
+.md-typeset .eda-home table:not([class]) {
+  border-color: var(--sf-line);
+}
+.md-typeset .eda-home table:not([class]) :is(th, td) {
+  white-space: normal;
+  padding: .55rem;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+.eda-home h2 {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sf-line);
+}
+.eda-home h1 { text-wrap: balance; }
+.eda-home .eda-eyebrow { margin-top: .25rem; }
+.eda-home .highlight { margin: 1.15rem 0 .55rem; }
+.eda-home .highlight pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: .85rem 2rem .85rem .85rem;
+  color: #8bf3d8;
+  background: #101f2a;
+  border-left: .2rem solid var(--sf-mint);
+  border-radius: .35rem;
+}
+.eda-home .highlight .md-clipboard { color: #d4eee9; opacity: 1; background: #101f2a; }
+.eda-home .highlight + p { font-size: .73rem; color: var(--md-default-fg-color--light); }
+.eda-home .eda-grid td:not(:first-child) {
+  background: var(--sf-good-bg);
+  color: var(--sf-pass);
+  font-weight: 650;
+}
+.md-typeset .eda-grid table:not([class]) :is(td, th) { text-align: center; }
+.eda-controls p { padding: .65rem .8rem; background: var(--sf-tint); border-radius: .35rem; }
+.eda-controls p:first-child strong { color: var(--sf-partial); }
+.eda-controls p:nth-child(2) strong { color: var(--sf-reject); }
+
+.md-header .eda-menu { display: none; }
+@media (max-width: 76.234375em) {
+  .md-header .eda-menu { display: block; }
+  #__drawer:not(:checked) ~ .md-container .md-sidebar--primary { visibility: hidden; }
+}
+@media (max-width: 35em) {
+  .eda-home .eda-eyebrow { letter-spacing: .11em; font-size: .64rem; }
+  .eda-home h1 { font-size: clamp(1.65rem, 9.5vw, 2rem); }
+  .eda-home h2 { margin-top: 1.25rem; padding-top: 1rem; }
+  .eda-home .md-button { width: 100%; text-align: center; margin: .25rem 0; }
+  .md-typeset .eda-home table:not([class]) { font-size: .65rem; }
+  .md-typeset .eda-home table:not([class]) :is(th,td) {
+    padding: .42rem .25rem;
+    min-width: 0;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+  .md-typeset .eda-grid table:not([class]) { table-layout: fixed; }
+  .md-typeset .eda-home > .md-typeset__scrollwrap th:first-child { width: 25%; }
+  .md-typeset .eda-home > .md-typeset__scrollwrap th:nth-child(2) { width: 32%; }
+}

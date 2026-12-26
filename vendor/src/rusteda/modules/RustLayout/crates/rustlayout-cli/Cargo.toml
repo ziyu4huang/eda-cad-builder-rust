@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 RustEDA contributors
+
+[package]
+name = "rustlayout-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Unified CLI binary for RustLayout (info, query, cache, render, diff, bench, view, edit, sdl sync, check, abstract-export, backannotate)"
+
+[[bin]]
+name = "rustlayout"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+png.workspace = true
+rayon.workspace = true
+rusteda-compute.workspace = true
+rustlayout-app.workspace = true
+rustlayout-core.workspace = true
+rustlayout-db.workspace = true
+rustlayout-edit.workspace = true
+rustlayout-gds.workspace = true
+rustlayout-lef.workspace = true
+rustlayout-pcell.workspace = true
+rustlayout-render.workspace = true
+rustlayout-route.workspace = true
+rustlayout-sdl.workspace = true
+rustlayout-style.workspace = true
+rustlayout-tech.workspace = true
+rustrcx-formats.workspace = true
+rustrcx-profile.workspace = true
+rustrcx-solver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wgpu.workspace = true
+
+[dev-dependencies]
+rustlayout-benchgen = { path = "../rustlayout-benchgen" }
+
+[lints]
+workspace = true

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 RustEDA contributors
+
+[package]
+name = "rustlayout-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+description = "Interactive Signal Forge v2 desktop IC layout workbench (winit + wgpu + egui + egui_dock)"
+
+[lints]
+workspace = true
+
+[dependencies]
+rustlayout-core.workspace = true
+rustlayout-gds.workspace = true
+rustlayout-db.workspace = true
+rustlayout-edit.workspace = true
+rustlayout-pcell.workspace = true
+rustlayout-sdl.workspace = true
+rustlayout-style.workspace = true
+rustlayout-render.workspace = true
+rustrcx-core.workspace = true
+rustrcx-profile.workspace = true
+rustrcx-formats.workspace = true
+rustrcx-gds.workspace = true
+rustrcx-solver.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+egui_dock.workspace = true
+egui_extras.workspace = true
+pollster.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+
+[dev-dependencies]
+rustlayout-benchgen = { path = "../rustlayout-benchgen" }

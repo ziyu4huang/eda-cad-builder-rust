@@ -1,0 +1,187 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 RustEDA contributors
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check-and-test:
+    name: Format, Clippy, Tests (headless Lavapipe GPU) & Docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: modules/RustSchem
+    steps:
+      # Preserve the suite layout used by the live HDL and analog integration tests.
+      # Only the companion engines and public fixture inputs come from this pin.
+      - name: Check out the integration harness
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: lab-emi/RustEDA
+          ref: ca8a2faddacdd58db26f2d6a887973394f83d959
+          persist-credentials: false
+
+      - name: Check out RustSchem under test
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: modules/RustSchem
+          persist-credentials: false
+
+      - name: Fetch companion engines at the harness gitlinks
+        working-directory: .
+        run: |
+          git submodule update --init --depth 1 --jobs 4 -- \
+            modules/RustSys modules/RustSpice modules/RustEMS modules/RustSim modules/RustRCX modules/RustLVS
+
+      - name: Fetch IHP compact models, Liberty data and the inverter layout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: IHP-GmbH/IHP-Open-PDK
+          ref: cc9afba57e0ec1b5ba77e6bbb638ba9dbe5866b8
+          path: .work/pdk
+          persist-credentials: false
+          sparse-checkout: |
+            ihp-sg13g2/libs.ref/sg13g2_stdcell/lib
+            ihp-sg13g2/libs.tech/verilog-a
+            ihp-sg13g2/libs.tech/ngspice
+            ihp-sg13g2/libs.tech/klayout/tech/lvs/testing/testcases/sg13g2_cells/sg13g2_inv_1
+
+      - name: Install Rust toolchain (pinned 1.100.0)
+        uses: dtolnay/rust-toolchain@1.100.0
+        with:
+          components: rustfmt, clippy
+
+      - name: Install Linux headless GPU (Mesa Vulkan Lavapipe) & windowing dev libs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libllvm18 \
+            mesa-vulkan-drivers \
+            vulkan-tools \
+            libvulkan1 \
+            libx11-dev \
+            libxcb1-dev \
+            libxkbcommon-dev \
+            libwayland-dev
+
+      - name: Locate and probe the installed Mesa software driver
+        run: |
+          set -euo pipefail
+          driver=$(dpkg-query -L mesa-vulkan-drivers | grep -E '/icd[.]d/lvp_icd([.][^/]+)?[.]json$')
+          test -f "$driver"
+          export VK_DRIVER_FILES="$driver" XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          install -d -m 700 "$XDG_RUNTIME_DIR"
+          vulkaninfo --summary
+          echo "VK_DRIVER_FILES=$driver" >> "$GITHUB_ENV"
+          echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" >> "$GITHUB_ENV"
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+          workspaces: |
+            modules/RustSchem
+            modules/RustSpice -> ../../.work/companions
+
+      - name: Verify rustfmt
+        run: cargo fmt --all -- --check
+
+      - name: Verify clippy, default features incl. desktop GUI (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Verify clippy, headless CLI without GUI (-D warnings)
+        run: cargo clippy -p rustschem-cli --no-default-features -- -D warnings
+
+      - name: Compile the IHP and SAR models with the pinned OpenVAF binary
+        working-directory: .
+        run: |
+          set -euo pipefail
+          archive=openvaf-r-v24.0.2mob-linux-x86_64.tar.gz
+          curl --fail --location --retry 3 --output "$archive" \
+            "https://github.com/OpenVAF/OpenVAF-Reloaded/releases/download/v24.0.2mob/$archive"
+          echo "b12b7b1726d103e18c2588c3a1f91f8475cf03df8a3bde14d919797d221e3110  $archive" | sha256sum -c -
+          mkdir -p .work/bin .work/osdi
+          tar -xzf "$archive" --strip-components=2 -C .work/bin "${archive%.tar.gz}/bin/openvaf-r"
+          export PATH="$PWD/.work/bin:$PATH"
+          echo "$PWD/.work/bin" >> "$GITHUB_PATH"
+          pdk="$PWD/.work/pdk/ihp-sg13g2"
+          echo "RUSTEDA_IHP_PDK_ROOT=$pdk" >> "$GITHUB_ENV"
+          liberty="$pdk/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+          echo "7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396  $liberty" | sha256sum -c -
+          echo "RUSTSYS_LIB=$liberty" >> "$GITHUB_ENV"
+          models="$pdk/libs.tech/verilog-a"
+          for model in psp103/psp103 psp103/psp103_nqs r3_cmc/r3_cmc mosvar/mosvar vbic_1p3/vbic_1p3; do
+            openvaf-r -D__NGSPICE__ "$models/$model.va" -o ".work/osdi/${model##*/}.osdi"
+          done
+          openvaf-r -D__NGSPICE__ -DfiveTerminal "$models/vbic_1p3/vbic_1p3.va" -o .work/osdi/vbic_1p3_5t.osdi
+          for model in sar_cmp sar_cdac; do
+            openvaf-r "benchmarks/mixed_signal/bench_b_sar_adc/va/$model.va" -o ".work/osdi/$model.osdi"
+          done
+
+      - name: Build live companion CLIs
+        working-directory: .
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "off"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$PWD/.work/companions"
+          for module in RustSys RustSpice RustSim RustEMS RustRCX RustLVS; do
+            bin="${module,,}"
+            (cd "modules/$module" && cargo build --locked --release --bin "$bin")
+            install -D "$CARGO_TARGET_DIR/release/$bin" ".work/target/$module/release/$bin"
+          done
+          (cd apps && cargo build --locked --release --no-default-features -p rusteda-ams --bin rusteda-ams)
+          install -D "$CARGO_TARGET_DIR/release/rusteda-ams" .work/target/RustEDA/release/rusteda-ams
+          echo "$CARGO_TARGET_DIR/release" >> "$GITHUB_PATH"
+
+      # The raw-file cross-checks need ngspice. The flagship recipes need a
+      # qualified multi-PDK install. Both sets run in the full local suite.
+      - name: Run workspace test suite (headless GPU on Mesa Lavapipe)
+        env:
+          WGPU_BACKEND: vulkan
+          # Keep the focus latency gate isolated from concurrent frame rendering.
+          RUST_TEST_THREADS: "1"
+          CARGO_PROFILE_TEST_DEBUG: "0"
+          RUSTSCHEM_ALLOW_MISSING_TOOLS: "1"
+          RUSTSCHEM_ALLOW_MISSING_NGSPICE: "1"
+        run: >-
+          cargo test --locked --workspace --no-fail-fast --
+          --skip real_raw_files_from_rustspice_and_ngspice
+          --skip ngspice_raw_two_port_selectors
+          --skip ihp_ota_and_bandgap
+          --skip lna_spirals_and_pcb_filter
+
+      - name: Run the README example without a PDK
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "off"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: "0"
+        run: cargo run --locked --release --bin rustschem -- edit --help
+      - name: Verify rustdoc builds cleanly
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps
+
+  cargo-deny:
+    name: cargo deny (licenses, advisories, bans, sources)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check dependency policy against deny.toml
+        uses: EmbarkStudios/cargo-deny-action@v2

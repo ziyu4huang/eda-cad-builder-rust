@@ -1,0 +1,10 @@
+/target/
+/.work/
+__pycache__/
+*.py[cod]
+
+AGENTS.md
+
+agents.md
+
+HANDOFF.md

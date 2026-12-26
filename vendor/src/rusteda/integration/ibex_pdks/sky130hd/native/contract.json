@@ -1,0 +1,14 @@
+{
+  "schema": "rusteda.native-pdk-contract.v1",
+  "physical": {
+    "filler_cells": 4,
+    "tap": {
+      "body_view": "lef",
+      "lattices": [
+        {"max_gap": 20000, "pattern": null},
+        {"max_gap": 29440, "pattern": {"kind": "staggered", "phase": 14720, "unpaired": "both"}}
+      ]
+    }
+  },
+  "routing": {"min_routing_layer": "met1", "max_routing_layer": "met5"}
+}

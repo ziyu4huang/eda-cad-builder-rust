@@ -1,0 +1,1020 @@
+{
+  "schema": "rustems.apple-m6-v02-benchmark.v1",
+  "version": "0.2.0",
+  "date": "2026-12-22",
+  "host": {
+    "cpu": "Apple M6",
+    "logical_cores": 12,
+    "ram_gib": 32,
+    "os": "macOS 27.3 arm64",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "load_average_1min": 6.12
+  },
+  "binary": {
+    "version": "rustems 0.1.0",
+    "sha256": "aede056ded18beed7782d961c2949f957e1497678e1dbaf165588751651cfded",
+    "source_commit": "bf47303e6b6ea6818c0b3a26769cd8c37c582a1b",
+    "source_modified": true
+  },
+  "method": {
+    "wall_time": "process wall time, median after one warm-up; 3 runs (ic, lna), 2 (distributed, afs), 1 (via pair, pfft, determinism)",
+    "threads": "all logical cores for RustEMS; Palace used `palace_mpi_ranks` MPI ranks",
+    "palace": "stored AWS Palace v0.20.0 Order-2 runs. `3d-solid` meshes the metal volume, `3d-si` puts a surface impedance on hollow metal",
+    "palace_wall_times": "from earlier runs of the same scenes, not always the run used for the accuracy"
+  },
+  "ic_passives_3d_peec": {
+    "ihp_ind_1turn_oct": {
+      "f_range_ghz": [
+        1,
+        40
+      ],
+      "points": 7,
+      "rustems_wall_ms": 54.94,
+      "num_branches": 348,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998654,
+      "vs_palace": {
+        "3d-solid": {
+          "reference": "ihp_ind_1turn_oct.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            40.0
+          ],
+          "points": 7,
+          "max_ds_le_60ghz": 0.00779,
+          "max_ds": 0.00779,
+          "l_nh": 0.2508,
+          "l_nh_palace": 0.2499,
+          "d_l_pct": 0.36,
+          "q_peak": 28.22,
+          "q_peak_palace": 23.68,
+          "d_q_pct": 19.17,
+          "srf_ghz": null,
+          "srf_ghz_palace": null,
+          "d_srf_pct": null
+        },
+        "3d-si": {
+          "reference": "ihp_ind_1turn_oct.3d-si.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            110.0
+          ],
+          "points": 15,
+          "max_ds_le_60ghz": 0.00478,
+          "max_ds": 0.01237,
+          "l_nh": 0.2508,
+          "l_nh_palace": 0.2423,
+          "d_l_pct": 3.51,
+          "q_peak": 33.26,
+          "q_peak_palace": 33.03,
+          "d_q_pct": 0.7,
+          "srf_ghz": null,
+          "srf_ghz_palace": null,
+          "d_srf_pct": null
+        }
+      }
+    },
+    "ihp_ind_3turn_oct": {
+      "f_range_ghz": [
+        1,
+        30
+      ],
+      "points": 11,
+      "rustems_wall_ms": 270.42,
+      "num_branches": 739,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.996633,
+      "palace_order2_wall_s": 2100.44,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 7767.3,
+      "vs_palace": {
+        "3d-solid": {
+          "reference": "ihp_ind_3turn_oct.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            30.0
+          ],
+          "points": 11,
+          "max_ds_le_60ghz": 0.00972,
+          "max_ds": 0.00972,
+          "l_nh": 2.4142,
+          "l_nh_palace": 2.4115,
+          "d_l_pct": 0.11,
+          "q_peak": 18.13,
+          "q_peak_palace": 17.91,
+          "d_q_pct": 1.23,
+          "srf_ghz": 25.057,
+          "srf_ghz_palace": 25.174,
+          "d_srf_pct": -0.46
+        }
+      }
+    },
+    "ihp_ind_3turn_pgs": {
+      "f_range_ghz": [
+        1,
+        30
+      ],
+      "points": 11,
+      "rustems_wall_ms": 1817.37,
+      "num_branches": 2081,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.996644,
+      "palace_order2_wall_s": 4622.91,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 2543.7,
+      "vs_palace": {
+        "3d-solid": {
+          "reference": "ihp_ind_3turn_pgs.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            30.0
+          ],
+          "points": 11,
+          "max_ds_le_60ghz": 0.01196,
+          "max_ds": 0.01196,
+          "l_nh": 2.4143,
+          "l_nh_palace": 2.4108,
+          "d_l_pct": 0.15,
+          "q_peak": 17.57,
+          "q_peak_palace": 16.95,
+          "d_q_pct": 3.66,
+          "srf_ghz": 25.601,
+          "srf_ghz_palace": 25.768,
+          "d_srf_pct": -0.65
+        }
+      }
+    },
+    "ihp_ind_2turn_sym": {
+      "f_range_ghz": [
+        1,
+        40
+      ],
+      "points": 9,
+      "rustems_wall_ms": 146.95,
+      "num_branches": 471,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998342,
+      "palace_order2_wall_s": 1065.7,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 7252.2,
+      "vs_palace": {
+        "3d-solid": {
+          "reference": "ihp_ind_2turn_sym.3d.palace.s3p",
+          "f_range_ghz": [
+            1.0,
+            40.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.02033,
+          "max_ds": 0.02033,
+          "l_nh": 1.0015,
+          "l_nh_palace": 0.998,
+          "d_l_pct": 0.35,
+          "q_peak": 23.73,
+          "q_peak_palace": 20.47,
+          "d_q_pct": 15.93,
+          "srf_ghz": null,
+          "srf_ghz_palace": null,
+          "d_srf_pct": null
+        },
+        "3d-si": {
+          "reference": "ihp_ind_2turn_sym.3d-si.palace.s3p",
+          "f_range_ghz": [
+            1.0,
+            40.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.01292,
+          "max_ds": 0.01292,
+          "l_nh": 1.0015,
+          "l_nh_palace": 0.9835,
+          "d_l_pct": 1.83,
+          "q_peak": 23.73,
+          "q_peak_palace": 28.01,
+          "d_q_pct": -15.28,
+          "srf_ghz": null,
+          "srf_ghz_palace": null,
+          "d_srf_pct": null
+        }
+      }
+    },
+    "ihp_xfmr_1to1_balun": {
+      "f_range_ghz": [
+        1,
+        60
+      ],
+      "points": 9,
+      "rustems_wall_ms": 308.45,
+      "num_branches": 440,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998785,
+      "palace_order2_wall_s": 1209.63,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 3921.6,
+      "vs_palace": {
+        "3d-solid": {
+          "reference": "ihp_xfmr_1to1_balun.3d.palace.s4p",
+          "f_range_ghz": [
+            1.0,
+            60.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.01942,
+          "max_ds": 0.01942,
+          "l_nh": 0.2995,
+          "l_nh_palace": 0.2975,
+          "d_l_pct": 0.67,
+          "q_peak": 21.7,
+          "q_peak_palace": 18.68,
+          "d_q_pct": 16.17,
+          "srf_ghz": null,
+          "srf_ghz_palace": null,
+          "d_srf_pct": null
+        },
+        "3d-si": {
+          "reference": "ihp_xfmr_1to1_balun.3d-si.palace.s4p",
+          "f_range_ghz": [
+            1.0,
+            60.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.01525,
+          "max_ds": 0.01525,
+          "l_nh": 0.2995,
+          "l_nh_palace": 0.3004,
+          "d_l_pct": -0.3,
+          "q_peak": 21.7,
+          "q_peak_palace": 25.4,
+          "d_q_pct": -14.57,
+          "srf_ghz": null,
+          "srf_ghz_palace": null,
+          "d_srf_pct": null
+        }
+      }
+    },
+    "ihp_rfcmim_cap": {
+      "f_range_ghz": [
+        1,
+        60
+      ],
+      "points": 9,
+      "rustems_wall_ms": 232.12,
+      "num_branches": 916,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999966,
+      "palace_order2_wall_s": 186.99,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 805.6,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "ihp_rfcmim_cap.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            60.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.02105,
+          "max_ds": 0.02105
+        }
+      }
+    }
+  },
+  "distributed_rwg_mpie": {
+    "microstrip_50ohm_ro4350b": {
+      "f_range_ghz": [
+        1,
+        40
+      ],
+      "points": 9,
+      "rustems_wall_ms": 4367.46,
+      "num_branches": 731,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998906,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "microstrip_50ohm_ro4350b.v2conv.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            40.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.02829,
+          "max_ds": 0.02829,
+          "max_phase_le_60ghz_deg": 1.686,
+          "max_phase_deg": 1.686,
+          "max_z0_err_le_30ghz_pct": 1.236,
+          "max_z0_err_pct": 1.236
+        }
+      }
+    },
+    "ihp_cpw_50ohm_tm2": {
+      "f_range_ghz": [
+        1,
+        110
+      ],
+      "points": 11,
+      "rustems_wall_ms": 9713.08,
+      "num_branches": 851,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999957,
+      "palace_order2_wall_s": 1886.47,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 194.2,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "ihp_cpw_50ohm_tm2.v2conv.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            110.0
+          ],
+          "points": 11,
+          "max_ds_le_60ghz": 0.02032,
+          "max_ds": 0.02904,
+          "max_phase_le_60ghz_deg": 0.32,
+          "max_phase_deg": 0.838,
+          "max_z0_err_le_30ghz_pct": 2.338,
+          "max_z0_err_pct": 3.081
+        }
+      }
+    },
+    "ihp_tline_ms_50ohm": {
+      "f_range_ghz": [
+        1,
+        110
+      ],
+      "points": 11,
+      "rustems_wall_ms": 3150.78,
+      "num_branches": 449,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999969,
+      "palace_order2_wall_s": 482.09,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 153.0,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "ihp_tline_ms_50ohm.v2conv.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            110.0
+          ],
+          "points": 11,
+          "max_ds_le_60ghz": 0.02834,
+          "max_ds": 0.03462,
+          "max_phase_le_60ghz_deg": 0.158,
+          "max_phase_deg": 0.177,
+          "max_z0_err_le_30ghz_pct": 3.217,
+          "max_z0_err_pct": 3.509
+        }
+      }
+    },
+    "kicad_28ghz_branchline_coupler": {
+      "f_range_ghz": [
+        20,
+        36
+      ],
+      "points": 9,
+      "rustems_wall_ms": 4952.62,
+      "num_branches": 1062,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.987852,
+      "palace_order2_wall_s": 277.75,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 56.1,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "kicad_28ghz_branchline_coupler.v2conv.3d.palace.s4p",
+          "f_range_ghz": [
+            20.0,
+            36.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.03581,
+          "max_ds": 0.03581,
+          "max_phase_le_60ghz_deg": 3.148,
+          "max_phase_deg": 3.148,
+          "amp_balance_err_28ghz_db": 0.283,
+          "phase_diff_err_28ghz_deg": 0.74
+        }
+      }
+    },
+    "kicad_28ghz_coupled_bpf": {
+      "f_range_ghz": [
+        20,
+        36
+      ],
+      "points": 17,
+      "rustems_wall_ms": 7471.03,
+      "num_branches": 858,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.975199,
+      "palace_order2_wall_s": 215.24,
+      "palace_mpi_ranks": 3,
+      "speedup_vs_palace_order2": 28.8,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "kicad_28ghz_coupled_bpf.v2conv.3d.palace.s2p",
+          "f_range_ghz": [
+            20.0,
+            36.0
+          ],
+          "points": 17,
+          "max_ds_le_60ghz": 0.16703,
+          "max_ds": 0.16703,
+          "max_phase_le_60ghz_deg": 17.19,
+          "max_phase_deg": 17.19,
+          "f0_ghz": 27.0,
+          "f0_ghz_palace": 27.0,
+          "f0_step_ghz": 1.0,
+          "il_err_db": 0.463
+        }
+      }
+    },
+    "lna_launch_ro4350b_rftop": {
+      "f_range_ghz": [
+        1,
+        40
+      ],
+      "points": 12,
+      "rustems_wall_ms": 3622.77,
+      "num_branches": 806,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999698,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "lna_launch_ro4350b_rftop.v2conv.3d.palace.s2p",
+          "f_range_ghz": [
+            1.0,
+            40.0
+          ],
+          "points": 12,
+          "max_ds_le_60ghz": 0.08714,
+          "max_ds": 0.08714,
+          "max_phase_le_60ghz_deg": 1.729,
+          "max_phase_deg": 1.729
+        }
+      }
+    },
+    "kicad_4l_diff_via_pair": {
+      "f_range_ghz": [
+        1,
+        40
+      ],
+      "points": 9,
+      "rustems_wall_ms": 59790.65,
+      "num_branches": 4542,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 stratified 2D pFFT + FGMRES)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998926,
+      "vs_palace": {
+        "3d-si": {
+          "reference": "kicad_4l_diff_via_pair.v2conv.3d.palace.s4p",
+          "f_range_ghz": [
+            1.0,
+            40.0
+          ],
+          "points": 9,
+          "max_ds_le_60ghz": 0.3234,
+          "max_ds": 0.3234,
+          "max_dsdd21_le_20p5ghz": 0.00708,
+          "max_dsdd21": 0.36102,
+          "skew_le_20p5ghz_ps": 0.0063,
+          "skew_le_20p5ghz_ps_palace": 0.0235
+        }
+      }
+    }
+  },
+  "afs_201pt_aaa": {
+    "ihp_ind_1turn_oct_201pt": {
+      "points": 201,
+      "actual_freq_solves": 8,
+      "rustems_wall_s": 1.283,
+      "budget_s": 1.5,
+      "under_budget": true,
+      "num_branches": 439,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998646
+    },
+    "ihp_tline_ms_50ohm_201pt": {
+      "points": 201,
+      "actual_freq_solves": 8,
+      "rustems_wall_s": 2.076,
+      "budget_s": 1.5,
+      "under_budget": false,
+      "num_branches": 449,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999969
+    },
+    "microstrip_50ohm_ro4350b_201pt": {
+      "points": 201,
+      "actual_freq_solves": 18,
+      "rustems_wall_s": 9.178,
+      "budget_s": 5.0,
+      "under_budget": false,
+      "num_branches": 731,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998906
+    },
+    "lna_launch_ro4350b_201pt": {
+      "points": 201,
+      "actual_freq_solves": 13,
+      "rustems_wall_s": 3.1,
+      "budget_s": 5.0,
+      "under_budget": true,
+      "num_branches": 666,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999709
+    }
+  },
+  "lna_5blocks_vs_palace_o2": {
+    "ihp_lna_lb_oct": {
+      "tier": "peec",
+      "f_range_ghz": [
+        1,
+        55
+      ],
+      "points": 3,
+      "rustems_wall_ms": 90.38,
+      "num_branches": 307,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998639,
+      "signoff": {
+        "source": "cached",
+        "palace_metal_mode": "3d-solid",
+        "palace_order2_wall_s": 132.59,
+        "palace_mpi_ranks": 4,
+        "speedup_vs_palace_order2": 1467.0,
+        "ds11_28ghz": 0.0033,
+        "ds21_28ghz": 0.0015,
+        "max_ds_now_vs_signoff_solution": 0.0
+      }
+    },
+    "ihp_lna_lc_oct": {
+      "tier": "peec",
+      "f_range_ghz": [
+        1,
+        55
+      ],
+      "points": 3,
+      "rustems_wall_ms": 78.05,
+      "num_branches": 322,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.998837,
+      "signoff": {
+        "source": "cached",
+        "palace_metal_mode": "3d-solid",
+        "palace_order2_wall_s": 303.21,
+        "palace_mpi_ranks": 4,
+        "speedup_vs_palace_order2": 3884.8,
+        "ds11_28ghz": 0.0036,
+        "ds21_28ghz": 0.0006,
+        "max_ds_now_vs_signoff_solution": 0.001185
+      }
+    },
+    "ihp_lna_le_loop": {
+      "tier": "peec",
+      "f_range_ghz": [
+        1,
+        55
+      ],
+      "points": 3,
+      "rustems_wall_ms": 61.21,
+      "num_branches": 333,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999344,
+      "signoff": {
+        "source": "cached",
+        "palace_metal_mode": "3d-solid",
+        "palace_order2_wall_s": 235.47,
+        "palace_mpi_ranks": 4,
+        "speedup_vs_palace_order2": 3846.9,
+        "ds11_28ghz": 0.0048,
+        "ds21_28ghz": 0.0007,
+        "max_ds_now_vs_signoff_solution": 0.00087
+      }
+    },
+    "jedec4_gold_bondwire": {
+      "tier": "full-wave",
+      "f_range_ghz": [
+        1,
+        55
+      ],
+      "points": 3,
+      "rustems_wall_ms": 26.3,
+      "num_branches": 48,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999933,
+      "signoff": {
+        "source": "cached",
+        "palace_metal_mode": "sheet",
+        "palace_order2_wall_s": 50.5,
+        "palace_mpi_ranks": 4,
+        "speedup_vs_palace_order2": 1920.2,
+        "ds11_28ghz": 0.0789,
+        "ds21_28ghz": 0.0618,
+        "max_ds_now_vs_signoff_solution": 0.0
+      }
+    },
+    "kicad_4l_ro4350b_launch": {
+      "tier": "full-wave",
+      "f_range_ghz": [
+        1,
+        55
+      ],
+      "points": 3,
+      "rustems_wall_ms": 745.6,
+      "num_branches": 640,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 conformal RWG/rooftop MPIE)",
+      "invariants_passed": true,
+      "max_singular_value": 0.999709,
+      "signoff": {
+        "source": "cached",
+        "palace_metal_mode": "3d",
+        "palace_order2_wall_s": 359.7,
+        "palace_mpi_ranks": 4,
+        "speedup_vs_palace_order2": 482.4,
+        "ds11_28ghz": 0.0161,
+        "ds21_28ghz": 0.0219,
+        "max_ds_now_vs_signoff_solution": 0.000326
+      }
+    }
+  },
+  "large_scale_stratified_pfft": {
+    "kicad_4l_quad_serdes_bus": {
+      "num_ports": 16,
+      "num_branches_5ghz": 12188,
+      "num_branches_10ghz_afs": 14302,
+      "iterative_pfft_used": true,
+      "single_freq_5ghz_wall_s": 9.519,
+      "single_freq_rss_mib": 1042.33,
+      "afs_51pt_1_10ghz_wall_s": 39.629,
+      "afs_51pt_actual_solves": 5,
+      "afs_51pt_rss_mib": 1134.86,
+      "invariants_passed": true,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 stratified 2D pFFT + FGMRES)"
+    },
+    "two_lane_bus_vs_palace": {
+      "reference": "quad_serdes_2lane.edge.sheet.palace.s8p",
+      "palace_metal_mode": "sheet",
+      "freqs_ghz": [
+        1.0,
+        5.5,
+        10.0
+      ],
+      "driven_ports": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "num_branches": 7623,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64 stratified 2D pFFT + FGMRES)",
+      "invariants_passed": true,
+      "max_singular_value": 0.997797,
+      "max_ds_same_lane": 0.21158,
+      "max_ds_adjacent_lane": 0.00916
+    },
+    "ihp_ind_3turn_array": {
+      "num_ports": 6,
+      "points": 5,
+      "wall_s": 4.052,
+      "peak_rss_mib": 4011.36,
+      "num_branches": 2289,
+      "gpu_used": false,
+      "gpu_attribution": "0% GPU (pure-Rust CPU f64)",
+      "invariants_passed": true,
+      "max_singular_value": 0.996944,
+      "crosstalk_2x_vs_palace": {
+        "reference": "ihp_ind_2x_crosstalk.3d.palace.s4p",
+        "points": 5,
+        "s31_max_err_db": 0.102,
+        "s41_max_err_db": 0.4
+      }
+    },
+    "dense_vs_pfft_3k": {
+      "nb": 4234,
+      "freq_ghz": 20.0,
+      "max_ds": 8.576e-05,
+      "max_sv": 0.969496,
+      "below_1e4": true
+    }
+  },
+  "apple_m6_metal_batched_lu": {
+    "source": "live",
+    "cases": [
+      {
+        "n": 1536,
+        "batch": 8,
+        "cpu_ms": 311.85,
+        "gpu_ms": 123.74,
+        "speedup": 2.52,
+        "cpu_threads": 8,
+        "max_rel_err": 3.306e-14,
+        "max_res": 2.983e-14,
+        "gpu_used": true
+      },
+      {
+        "n": 2048,
+        "batch": 8,
+        "cpu_ms": 712.93,
+        "gpu_ms": 268.6,
+        "speedup": 2.65,
+        "cpu_threads": 8,
+        "max_rel_err": 3.366e-14,
+        "max_res": 3.159e-14,
+        "gpu_used": true
+      },
+      {
+        "n": 2560,
+        "batch": 8,
+        "cpu_ms": 1349.67,
+        "gpu_ms": 411.1,
+        "speedup": 3.28,
+        "cpu_threads": 8,
+        "max_rel_err": 3.398e-14,
+        "max_res": 3.251e-14,
+        "gpu_used": true
+      }
+    ],
+    "max_speedup_vs_cpu": 3.28,
+    "max_rel_err": 3.398e-14,
+    "gpu_used": true,
+    "gpu_attribution": "Apple Metal GPU batched complex LU + f64 iterative refinement",
+    "meets_v2_g3_gate": true
+  },
+  "determinism_1t_4t_12t_cpu": {
+    "peec_ihp_ind_1turn_oct_30pt": {
+      "bit_exact_1t_4t_12t_cpu": true,
+      "sha256": "a5a817ce9d3d461849d81788b5246943cd3d33d76187c9ba4e5be0a0c0e80b93",
+      "wall_ms": {
+        "1T_auto": 548.05,
+        "4T_auto": 190.29,
+        "12T_auto": 108.89,
+        "12T_cpu": 107.46
+      }
+    },
+    "rwg_dense_kicad_28ghz_coupled_bpf": {
+      "bit_exact_1t_4t_12t_cpu": true,
+      "sha256": "f472aca71f63d0c3ac7bd6f4faa3d2ba3e82720ece38e8a1996ccddf68d19bca",
+      "wall_ms": {
+        "1T_auto": 6535.21,
+        "4T_auto": 2267.91,
+        "12T_auto": 1532.64,
+        "12T_cpu": 1385.35
+      }
+    },
+    "rwg_pfft_gcpw_50ohm_ro4350b": {
+      "bit_exact_1t_4t_12t_cpu": true,
+      "sha256": "8f868f6c74a1083647fac915b1342e8918780b931213e250290d924da8356b9b",
+      "wall_ms": {
+        "1T_auto": 16379.15,
+        "4T_auto": 5915.04,
+        "12T_auto": 3680.28,
+        "12T_cpu": 3936.24
+      }
+    }
+  },
+  "phase4_vf_and_sim2real": {
+    "hamiltonian_vf_cases_total": 11,
+    "hamiltonian_vf_all_passive": true,
+    "hamiltonian_vf_all_100ns_tran_stable": true,
+    "hamiltonian_vf_rms_db_range": [
+      -78.65,
+      -50.93
+    ],
+    "sparse_grid_guard_verified": true,
+    "sim2real_ihp_vna_calibration": {
+      "wall_s": 9.58,
+      "iterations": 11,
+      "train_frequencies": 10,
+      "holdout_frequencies": 3,
+      "holdout_rms_before": 0.01179,
+      "holdout_rms_after": 0.00291,
+      "holdout_rms_reduction_pct": 75.35,
+      "all_passed": true
+    }
+  },
+  "ihp_28ghz_lna_rsi_signoff": {
+    "total_iterations": 106,
+    "rsi_wall_s": 181.051,
+    "ms_per_iter": 1708.03,
+    "chained_adjoint_max_rel_err": 2.6294931832476765e-07,
+    "r_damp_evolved_ohm": 419.7827,
+    "baseline": {
+      "s21_db": 6.4092,
+      "s11_db": -3.276,
+      "s22_db": -3.8426,
+      "nf_db": 3.3173,
+      "k_min_1_61ghz": 62.7848
+    },
+    "evolved_rustems_rustspice": {
+      "s11_db": -36.4493918030798,
+      "s12_db": -51.52843560386846,
+      "s21_db": 17.19248077510825,
+      "s22_db": -32.282750110417055,
+      "nf_db": 2.1735090115307703,
+      "nf_min_db": 2.0875722870424642,
+      "k_28ghz": 26.035550655966468
+    },
+    "signoff_palace_3d_solid_rustspice": {
+      "s11_db": -19.49531969909067,
+      "s12_db": -51.68244720639524,
+      "s21_db": 17.073582342629074,
+      "s22_db": -19.17896178148123,
+      "nf_db": 2.2317739505091,
+      "nf_min_db": 2.0731910168131926,
+      "k_28ghz": 26.262697289603768
+    },
+    "signoff_palace_3d_solid_ngspice47": {
+      "s11_db": -19.710153857332692,
+      "s21_db": 17.086133436446197,
+      "s22_db": -19.304899926984348,
+      "s12_db": -51.83418775097054,
+      "nf_db": 2.231812,
+      "nf_min_db": 2.092393
+    },
+    "abs_delta_s21_ems_vs_palace_ngspice_db": 0.1063,
+    "abs_delta_nf_ems_vs_palace_ngspice_db": 0.0583,
+    "abs_delta_s21_rustspice_vs_ngspice_db": 0.0126,
+    "abs_delta_nf_rustspice_vs_ngspice_db": 0.0,
+    "external_drc": {
+      "klayout_ihp_sg13g2": {
+        "L_b.gds": 0,
+        "L_e.gds": 0,
+        "L_c.gds": 0
+      },
+      "kicad_cli_violations": 0,
+      "kicad_cli_unconnected": 0
+    },
+    "vf_hamiltonian_passive": true,
+    "all_phase5_passed": true
+  },
+  "kicad_28ghz_bpf_rsi_signoff": {
+    "total_iterations": 52,
+    "rsi_wall_s": 154.984,
+    "ms_per_iter": 2980.5,
+    "baseline_metrics": {
+      "f0_ghz": 25.5973,
+      "f_low_3db_ghz": 24.7995,
+      "f_high_3db_ghz": 26.395,
+      "bw_3db_ghz": 1.5955,
+      "il_peak_db": 3.3419,
+      "s21_28ghz_db": -34.7034,
+      "il_28ghz_db": 34.7034,
+      "rl_28ghz_db": 0.3913,
+      "rej_22ghz_db": 35.7303,
+      "rej_34ghz_db": 47.1953
+    },
+    "rustems_evolved_metrics": {
+      "f0_ghz": 27.9831,
+      "f_low_3db_ghz": 26.1897,
+      "f_high_3db_ghz": 29.7765,
+      "bw_3db_ghz": 3.5867,
+      "il_peak_db": 1.3457,
+      "s21_28ghz_db": -1.4491,
+      "il_28ghz_db": 1.4491,
+      "rl_28ghz_db": 21.8576,
+      "rej_22ghz_db": 31.8451,
+      "rej_34ghz_db": 43.2219
+    },
+    "palace_3d_order2_metrics": {
+      "f0_ghz": 27.7753,
+      "f_low_3db_ghz": 25.9693,
+      "f_high_3db_ghz": 29.5812,
+      "bw_3db_ghz": 3.6119,
+      "il_peak_db": 1.4147,
+      "s21_28ghz_db": -1.4147,
+      "il_28ghz_db": 1.4147,
+      "rl_28ghz_db": 21.1556,
+      "rej_22ghz_db": 29.9331,
+      "rej_34ghz_db": 38.6089
+    },
+    "palace_3d_order2_wall_s": 1439.4628,
+    "abs_delta_f0_ghz": 0.2078,
+    "abs_delta_s21_28ghz_db": 0.0344,
+    "external_drc": {
+      "kicad_cli_violations": 0,
+      "kicad_cli_unconnected": 0
+    },
+    "vector_fit": {
+      "rms_error_db": -61.59,
+      "poles": 10,
+      "hamiltonian_passive": true,
+      "imag_eig_count": 0
+    },
+    "rustspice_verify": {
+      "ac_s21_28ghz_db": -1.4491,
+      "ac_vs_touchstone_db": 0.0,
+      "tran_100ns_points": 2001,
+      "tran_100ns_max_abs_v": 0.00474,
+      "tran_100ns_tail_max_v": 0.0,
+      "tran_100ns_stable": true
+    },
+    "all_passed": true
+  },
+  "v01_vs_v02_highlights": {
+    "ihp_ind_1turn_oct_q_err_pct": {
+      "v01_published": 18.1,
+      "v02": {
+        "3d-solid": 19.17,
+        "3d-si": 0.7
+      }
+    },
+    "ihp_ind_3turn_oct_q_err_pct": {
+      "v01_published": 30.8,
+      "v02": {
+        "3d-solid": 1.23
+      }
+    },
+    "ihp_ind_3turn_oct_srf_err_pct": {
+      "v01_published": 20.4,
+      "v02": {
+        "3d-solid": -0.46
+      }
+    },
+    "microstrip_ro4350b_phase_err_deg": {
+      "v01_published": 7.3,
+      "v02": 1.686
+    },
+    "ihp_cpw_110ghz_phase_err_deg": {
+      "v01_published": 23.4,
+      "v02": 0.838
+    },
+    "lna_signoff_delta_s21_db": {
+      "v01_published": 0.396,
+      "v02": 0.1063
+    },
+    "lna_signoff_palace_s21_db": {
+      "v01_published": 15.31,
+      "v02": 17.086133436446197
+    },
+    "metal_gpu_max_speedup_vs_cpu": {
+      "v01_published": 1.89,
+      "v02": 3.28
+    }
+  },
+  "sections_not_run": [],
+  "sources": {
+    "ic_passives_3d_peec": "live",
+    "distributed_rwg_mpie": "live",
+    "afs_201pt_aaa": "live",
+    "lna_5blocks_vs_palace_o2": "live",
+    "large_scale_stratified_pfft": "live",
+    "apple_m6_metal_batched_lu": "live",
+    "determinism_1t_4t_12t_cpu": "live",
+    "phase4_vf_and_sim2real": {
+      "cached": "phase4.json",
+      "recorded_at": "2026-12-08T23:42:13.868194+00:00"
+    },
+    "ihp_28ghz_lna_rsi_signoff": {
+      "cached": "examples/ihp_28ghz_lna_rsi/evolved/signoff_receipt.json"
+    },
+    "kicad_28ghz_bpf_rsi_signoff": {
+      "cached": "examples/kicad_28ghz_bpf_rsi/evolved/bpf_signoff_receipt.json"
+    }
+  },
+  "failures": []
+}

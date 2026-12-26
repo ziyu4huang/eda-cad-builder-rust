@@ -1,0 +1,64 @@
+[workspace]
+members = [
+    "crates/rustems-stack",
+    "crates/rustems-geom",
+    "crates/rustems-frontends",
+    "crates/rustems-network",
+    "crates/rustems-solver",
+    "crates/rustems-cli",
+]
+default-members = ["crates/rustems-cli"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "Apache-2.0"
+publish = false
+authors = ["RustEDA contributors"]
+repository = "https://github.com/lab-emi/RustEMS"
+
+[workspace.dependencies]
+rustems-stack = { path = "crates/rustems-stack" }
+rustems-geom = { path = "crates/rustems-geom" }
+rustems-frontends = { path = "crates/rustems-frontends" }
+rustems-network = { path = "crates/rustems-network" }
+rustems-solver = { path = "crates/rustems-solver" }
+rusteda-compute = { git = "https://github.com/lab-emi/RustEDA-Common.git", rev = "f971fb6ac93632764285c3dcee9e75edd0970cd7", features = ["metal"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+faer = { version = "0.23.2", default-features = false, features = ["std", "rayon", "sparse-linalg"] }
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+num-complex = "0.4"
+rayon = "1.12"
+rustc-hash = "2.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+tempfile = "3"
+thiserror = "2.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+too_many_arguments = "allow"
+collapsible_if = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.release]
+opt-level = 3
+debug = "line-tables-only"
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.test]
+opt-level = 1

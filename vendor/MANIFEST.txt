@@ -1,0 +1,16 @@
+# vendor/MANIFEST.txt — pins captured by tools/vendor.sh
+suite https://github.com/lab-emi/RustEDA main (95662d0450c0b138fb6f35c873e3f3d1d54b115b)
+# (submodule pins captured below were read from the clone before stripping .git)
+submodule modules/modules/RustDRC -2579821c8ffaf487c789d1205c48eb0ada37a825
+submodule modules/modules/RustEDA-Common -f971fb6ac93632764285c3dcee9e75edd0970cd7
+submodule modules/modules/RustEMS -a1258ca95d357337c5c290105bb96103d2726b0a
+submodule modules/modules/RustLVS -511366097f00c7d39027ab5d55d93ff09d0e2621
+submodule modules/modules/RustLayout -e1cbc4ecebdd951f304b9ee8ec69f25559b36864
+submodule modules/modules/RustRCX -8c84f784285314806716165b3ea3e6824b3c7c26
+submodule modules/modules/RustROAD -ba4148530e02c92e90a28c073f57c0b230e7608a
+submodule modules/modules/RustSRAM -b93ef36353aeeb0a8d98ec23b55dd62397b37936
+submodule modules/modules/RustSTA -5e333b0400a02cf63256c711bbb01fc6224cba74
+submodule modules/modules/RustSchem -1979889e5befec7f27b43276fc0ef5a85928a800
+submodule modules/modules/RustSim -067039fa19d2d8642ee7875f9ce38bb1ee78e13b
+submodule modules/modules/RustSpice -c4bbb8b88c7a96e427a7a83d9d5c3c2366020e14
+submodule modules/modules/RustSys -45533c4fdadad667e2ad1c7a827b3baf6d4ff9e9

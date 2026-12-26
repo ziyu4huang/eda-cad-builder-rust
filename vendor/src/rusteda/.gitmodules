@@ -1,0 +1,39 @@
+[submodule "modules/RustSys"]
+	path = modules/RustSys
+	url = https://github.com/lab-emi/RustSys.git
+[submodule "modules/RustSTA"]
+	path = modules/RustSTA
+	url = https://github.com/lab-emi/RustSTA.git
+[submodule "modules/RustROAD"]
+	path = modules/RustROAD
+	url = https://github.com/lab-emi/RustROAD.git
+[submodule "modules/RustEDA-Common"]
+	path = modules/RustEDA-Common
+	url = https://github.com/lab-emi/RustEDA-Common.git
+[submodule "modules/RustSpice"]
+	path = modules/RustSpice
+	url = https://github.com/lab-emi/RustSpice.git
+[submodule "modules/RustLayout"]
+	path = modules/RustLayout
+	url = https://github.com/lab-emi/RustLayout.git
+[submodule "modules/RustRCX"]
+	path = modules/RustRCX
+	url = https://github.com/lab-emi/RustRCX.git
+[submodule "modules/RustSRAM"]
+	path = modules/RustSRAM
+	url = https://github.com/lab-emi/RustSRAM.git
+[submodule "modules/RustLVS"]
+	path = modules/RustLVS
+	url = https://github.com/lab-emi/RustLVS.git
+[submodule "modules/RustDRC"]
+	path = modules/RustDRC
+	url = https://github.com/lab-emi/RustDRC.git
+[submodule "modules/RustSim"]
+	path = modules/RustSim
+	url = https://github.com/lab-emi/RustSim.git
+[submodule "modules/RustEMS"]
+	path = modules/RustEMS
+	url = https://github.com/lab-emi/RustEMS.git
+[submodule "modules/RustSchem"]
+	path = modules/RustSchem
+	url = https://github.com/lab-emi/RustSchem.git

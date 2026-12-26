@@ -1,0 +1,139 @@
+#!/bin/bash
+# tools/verify.sh — OFFLINE verification gates for the vendored RustEDA suite.
+# Every gate is a claim: gates marked neg are NEGATIVE CONTROLS (they must fail
+# in the expected way) — validity gate before score, mirroring eda-cad-builder.
+# Single truth for the gate list: tools/verify-gates.tsv (count via verify-gates.sh).
+# pipefail note: verdicts are written to files, then grepped (AGENTS.md rule 5).
+set -uo pipefail
+REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+STAGE="$REPO_ROOT/output/stage"
+SRC="$REPO_ROOT/vendor/src/rusteda"
+BIN="$STAGE/bin/rusteda"
+OUT="$REPO_ROOT/output/verify"
+export RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true
+mkdir -p "$OUT"
+GATE_LOG="$OUT/gates.tsv"
+: > "$GATE_LOG"
+
+verdict() { # $1 gate id, $2 pass|fail, $3 detail (single line)
+    printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$GATE_LOG"
+    echo "[$1] $2 — $3"
+}
+
+# --- PDK fixture wiring -------------------------------------------------------
+PDK_TMP=$(mktemp -d)
+trap 'rm -rf "$PDK_TMP"' EXIT
+# Discovery requires the canonical child to be NAMED ihp-sg13g2; an extra `ihp`
+# symlink would canonicalize to the same dir and poison the visited-set first.
+ln -sfn "$REPO_ROOT/vendor/pdk/ihp" "$PDK_TMP/ihp-sg13g2"
+export PDK_ROOT="$PDK_TMP"
+# The native flow shells out to the companion tools (rustsys/rustroad/...).
+export PATH="$STAGE/bin:$PATH"
+
+# The suite's audit harness expects the CLI at the upstream .work path.
+mkdir -p "$SRC/.work/target/RustEDA/release"
+ln -sfn "$BIN" "$SRC/.work/target/RustEDA/release/rusteda"
+
+# --- G1: binaries exist (build done separately, not counted as a net gate) ----
+if [ -x "$BIN" ]; then
+    verdict G1-build-cli PASS "$BIN present"
+else
+    verdict G1-build-cli FAIL "run tools/build.sh first"
+fi
+for b in rustsys rustroad rustrcx ruststa rustlayout rustdrc rustlvs; do
+    if [ -x "$STAGE/bin/$b" ]; then
+        verdict "G1-companion-$b" PASS present
+    else
+        verdict "G1-companion-$b" FAIL missing
+    fi
+done
+
+# --- G2: flow schema / steps smoke --------------------------------------------
+if "$BIN" flow schema > "$OUT/schema.json" 2> "$OUT/schema.err"; then
+    verdict G2-flow-schema PASS "$(wc -c < "$OUT/schema.json") bytes"
+else
+    verdict G2-flow-schema FAIL "$(head -c 200 "$OUT/schema.err")"
+fi
+if "$BIN" flow steps > "$OUT/steps.txt" 2>> "$OUT/schema.err"; then
+    verdict G2-flow-steps PASS "$(wc -l < "$OUT/steps.txt") lines"
+else
+    verdict G2-flow-steps FAIL "$(head -c 200 "$OUT/schema.err")"
+fi
+
+# --- G3: fixture audit (no PDK) ------------------------------------------------
+if python3 "$SRC/scripts/audit_release.py" first-chip --fixtures > "$OUT/audit-fixtures.log" 2>&1; then
+    verdict G3-audit-fixtures PASS exit0
+else
+    verdict G3-audit-fixtures FAIL "see $OUT/audit-fixtures.log"
+fi
+
+# --- G6: PDK fixture integrity (hash pins from expected.json) ------------------
+python3 - > "$OUT/pdk-hash-check.txt" 2>&1 <<'PY'
+import hashlib, json, sys, pathlib
+root = pathlib.Path("vendor/src/rusteda")
+exp = json.load(open(root / "examples/first-chip/expected.json"))
+proc = exp["processes"]["ihp"]
+base = pathlib.Path("vendor/pdk/ihp")
+bad = []
+for rel, want in proc["inputs"].items():
+    p = base / rel
+    if not p.exists():
+        bad.append(f"{rel}: MISSING")
+        continue
+    got = hashlib.sha256(p.read_bytes()).hexdigest()
+    if got != want:
+        bad.append(f"{rel}: HASH MISMATCH got={got}")
+if bad:
+    print("FAIL"); [print(b) for b in bad]; sys.exit(1)
+print(f"PASS {len(proc['inputs'])} files match pins, commit={proc['commit']}")
+PY
+if grep -q '^PASS' "$OUT/pdk-hash-check.txt"; then
+    verdict G6-pdk-fixture PASS "$(sed -n 2p "$OUT/pdk-hash-check.txt" | head -c 120)"
+else
+    verdict G6-pdk-fixture FAIL "$(head -c 200 "$OUT/pdk-hash-check.txt")"
+fi
+
+# --- G4: IHP counter run, positive control -------------------------------------
+run_dir="$OUT/counter-ihp"
+rm -rf "$run_dir"
+if "$BIN" flow run --config "$SRC/examples/first-chip/ihp.design.json" \
+        --output "$run_dir" --verify native --format text \
+        > "$OUT/counter-ihp.log" 2>&1; then
+    # Receipt-driven judge: reject missing/partial/blocked BEFORE scoring.
+    score=$(python3 - "$run_dir/flow-receipt.json" <<'PY' 2>/dev/null
+import json,sys
+r=json.load(open(sys.argv[1]))
+m=r.get("manufacturability",{}).get("metrics",{})
+ok=r.get("ok") and m.get("total")==17 and m.get("passed")==17 \
+   and m.get("failed_or_blocked")==0 and m.get("partial")==0 and m.get("skipped")==0
+print("PASS" if ok else "FAIL", m.get("passed"), "/", m.get("total"))
+PY
+)
+    if [ "$(echo "$score" | awk '{print $1}')" = PASS ]; then
+        verdict G4-ihp-counter PASS "exit0 native checks=$(echo "$score" | cut -d' ' -f2-3) gds=$( [ -s "$run_dir/artifacts/export_gds/design.gds" ] && echo yes || echo no )"
+    else
+        verdict G4-ihp-counter FAIL "receipt rejected: $(echo "$score" | cut -d' ' -f2-)"
+    fi
+else
+    verdict G4-ihp-counter FAIL "exit $? — $(tail -3 "$OUT/counter-ihp.log" | tr '\n' ' ' | head -c 200)"
+fi
+
+# --- G5: --skip lec negative control (must be [PARTIAL], exit 1) ---------------
+skip_dir="$OUT/counter-ihp-skip"
+rm -rf "$skip_dir"
+set +e
+"$BIN" flow run --config "$SRC/examples/first-chip/ihp.design.json" \
+        --output "$skip_dir" --skip lec --format text > "$OUT/counter-skip.log" 2>&1
+rc=$?
+set -e
+if [ "$rc" -eq 1 ] && grep -q '\[PARTIAL\]' "$OUT/counter-skip.log"; then
+    verdict G5-skip-lec-neg PASS "exit1 + [PARTIAL] as expected"
+else
+    verdict G5-skip-lec-neg FAIL "rc=$rc — negative control did NOT fail as expected"
+fi
+
+# --- summary -------------------------------------------------------------------
+pass=$(awk -F'\t' '$2=="PASS"' "$GATE_LOG" | wc -l | tr -d ' ')
+fail=$(awk -F'\t' '$2=="FAIL"' "$GATE_LOG" | wc -l | tr -d ' ')
+echo "== verify: $pass PASS / $fail FAIL (gates=$(wc -l < "$GATE_LOG" | tr -d ' ')) =="
+[ "$fail" -eq 0 ]

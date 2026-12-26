@@ -1,0 +1,70 @@
+name: Verification harness unit tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-helpers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  antenna-lineage:
+    # The independent verifier installs a process-wide Linux RLIMIT_AS before
+    # reading evidence. Exercise the accepted session and all rejection codes.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: RustROAD
+          persist-credentials: false
+      # Cargo resolves the resizer's sibling dependency for the whole workspace.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: lab-emi/RustSTA
+          ref: 66e440bf1f1e9c855991a871266e4bce141b8991
+          path: RustSTA
+          persist-credentials: false
+      - name: Run the README example without a PDK
+        working-directory: RustROAD
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "off"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: "0"
+        run: cargo run --locked --release --bin rustroad -- schema floorplan --json
+      - name: Replay grouped antenna repairs with the bounded verifier
+        working-directory: RustROAD
+        run: cargo test --locked -p rustroad-antenna-verify --test review_reference -- --test-threads=1
+
+  python-helpers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare pinned numerical verification dependencies
+        run: |
+          python3 -m venv .work/ci-venv
+          .work/ci-venv/bin/python -m pip install --requirement scripts/requirements-verification.txt
+      - name: Test parsers, bounds, negative controls and declaration policy
+        shell: bash
+        run: |
+          free -h
+          ulimit -v 2097152
+          /usr/bin/time -v timeout --signal=TERM --kill-after=5s 180s \
+            .work/ci-venv/bin/python -m unittest discover -s scripts/tests -v
+
+# Full RTL-to-GDS qualification additionally needs the pinned private/local
+# binaries, PDKs and OCI images. This workflow does not claim that signoff scope.

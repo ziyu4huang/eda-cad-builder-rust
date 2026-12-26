@@ -1,0 +1,38 @@
+RustSchem
+Copyright 2026 RustEDA contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+SPDX-License-Identifier: Apache-2.0
+
+RustSchem is implemented in Rust.
+
+RustSchem gratefully acknowledges the following projects and publications. The
+acknowledgments below credit inspiration, interoperability targets and public
+engineering conventions.
+
+  * cascode-ai/analog-canvas -- https://github.com/cascode-ai/analog-canvas
+    Thanks for the inspiration on connectivity-aware analog schematic editing
+    and on textbook-quality (Razavi-style) analog schematic aesthetics.
+  * Qucs-S -- https://github.com/ra3xdh/qucs_s
+    File-format interoperability target (`.sch`
+    import from public format descriptions).
+
+  * xschem -- https://github.com/StefanSchippers/xschem
+    File-format interoperability target (`.sch`
+    / `.sym` v1.3 import/export from the public format description).
+
+  * Public academic and engineering drafting conventions on which the built-in
+    Razavi-style symbol geometry, stroke hierarchy and math typography are
+    based. See these references.
+      - Behzad Razavi, "Design of Analog CMOS Integrated Circuits".
+      - Phillip E. Allen and Douglas R. Holberg, "CMOS Analog Circuit Design".
+      - Paul R. Gray, Paul J. Hurst, Stephen H. Lewis and Robert G. Meyer,
+        "Analysis and Design of Analog Integrated Circuits".
+      - IEEE Std 315 (ANSI Y32.2), "Graphic Symbols for Electrical and
+        Electronics Diagrams".
+
+
+GUI builds use epaint_default_fonts. Retain the Hack, Google Noto Emoji,
+Canonical Ubuntu and John Slegers icon notices under third-party/epaint_default_fonts.
+
+See THIRD_PARTY_NOTICES.md for sources, credits and distribution limits.

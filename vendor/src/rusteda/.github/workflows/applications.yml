@@ -1,0 +1,122 @@
+name: RustEDA applications
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+# The rustup proxy may bootstrap the pinned compiler before cargo fetch starts.
+# Bound unpacking separately from the process virtual-address ceiling.
+env:
+  RUSTUP_IO_THREADS: '1'
+  RUSTUP_UNPACK_RAM: '268435456'
+  # Cold hosted builds have no incremental cache. Keep debug assertions and
+  # omit the application and GUI dependencies' debug symbols in test binaries.
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Check repository boundaries
+        run: |
+          ulimit -v 524288
+          timeout 60s python3 scripts/check_repository_boundaries.py
+      - name: Check dependency direction
+        run: |
+          ulimit -v 524288
+          timeout 60s python3 scripts/check_dependency_direction.py
+      - run: free -h
+      - name: Fetch locked metadata dependencies
+        working-directory: apps
+        run: |
+          ulimit -v 4194304
+          timeout 300s cargo fetch --locked
+      - run: ./dev fmt RustEDA --memory-mib 4096 --timeout 180
+      - run: ./dev shared
+      - run: ./dev test RustEDA --no-default-features --jobs 2 --memory-mib 4096 --timeout 900
+        env:
+          # Clean CI runners do not provision local foundry PDKs or compiled PSP103 OSDI binaries.
+          RUSTEDA_AMS_ALLOW_MISSING_FIXTURES: "1"
+      - name: Check the counter and installed CLI without a PDK
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/.work/target/RustEDA
+          RUSTEDA_TEST_CLI: ${{ github.workspace }}/.work/target/RustEDA/debug/rusteda
+        run: |
+          (cd apps && cargo build --locked --no-default-features -j 2 --bin rusteda)
+          python3 scripts/audit_release.py first-chip --fixtures
+      - name: Validate physical adapter literals with Tcl on Linux
+        working-directory: apps
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/.work/target/RustEDA
+        run: |
+          if ! command -v tclsh; then
+            sudo apt-get update
+            sudo apt-get install -y tcl
+          fi
+          ulimit -v 4194304
+          timeout 180s cargo test --locked -j 2 -p rusteda-flow --no-default-features --test tcl_literals -- --ignored
+      - run: ./dev doc RustEDA --no-default-features --jobs 2 --memory-mib 4096 --timeout 600
+      - name: Show bounded failure diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          logs=(.work/logs/*.log .work/logs/*.time)
+          if (( ${#logs[@]} )); then tail -n 160 -v "${logs[@]}"; fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: headless-diagnostics
+          path: .work/logs/
+          retention-days: 7
+          if-no-files-found: ignore
+  workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-x11-dev libx11-xcb-dev libxcb1-dev libfontconfig-dev libfreetype-dev libvulkan-dev
+      - name: Check repository boundaries
+        run: |
+          ulimit -v 524288
+          timeout 60s python3 scripts/check_repository_boundaries.py
+      - name: Check dependency direction
+        run: |
+          ulimit -v 524288
+          timeout 60s python3 scripts/check_dependency_direction.py
+      - run: free -h
+      - name: Fetch locked metadata dependencies
+        working-directory: apps
+        run: |
+          ulimit -v 4194304
+          timeout 300s cargo fetch --locked
+      - run: ./dev clippy RustEDA --jobs 2 --memory-mib 6144 --timeout 1500
+      - run: ./dev test RustEDA --all-features --jobs 2 --memory-mib 6144 --timeout 1500
+        env:
+          # Clean CI runners do not provision local foundry PDKs or compiled PSP103 OSDI binaries.
+          RUSTEDA_AMS_ALLOW_MISSING_FIXTURES: "1"
+      - name: Show bounded failure diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          logs=(.work/logs/*.log .work/logs/*.time)
+          if (( ${#logs[@]} )); then tail -n 160 -v "${logs[@]}"; fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: workbench-diagnostics
+          path: .work/logs/
+          retention-days: 7
+          if-no-files-found: ignore

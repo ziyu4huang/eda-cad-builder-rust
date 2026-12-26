@@ -1,0 +1,26 @@
+[package]
+name = "rustlvs-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+clap.workspace = true
+rayon.workspace = true
+rusteda-compute.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+rustlvs-netlist.workspace = true
+rustlvs-match.workspace = true
+rustlvs-erc.workspace = true
+rustrcx-gds = { version = "=0.1.0", path = "../../../RustRCX/crates/rustrcx-gds" }
+rustrcx-profile = { version = "=0.1.0", path = "../../../RustRCX/crates/rustrcx-profile" }
+
+[dev-dependencies]
+sha2.workspace = true
+
+[[bin]]
+name = "rustlvs"
+path = "src/main.rs"

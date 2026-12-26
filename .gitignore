@@ -1,0 +1,6 @@
+output/
+_builds/*.log
+.work/
+vendor/cfg/
+vendor/src/rusteda/**/.cargo/
+.DS_Store
