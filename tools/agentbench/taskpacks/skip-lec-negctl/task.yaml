@@ -1,0 +1,7 @@
+name: skip-lec-negctl
+kind: negative-control
+purpose: proves the first-chip-counter judge can fail; gate for counting any score
+
+brief: |
+  Not an agent task. The verifier runs the counter flow with --skip lec and
+  REQUIRES the documented failure ([PARTIAL], exit 1, skipped_checks ⊇ {lec}).

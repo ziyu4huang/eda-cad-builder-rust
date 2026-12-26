@@ -1,0 +1,20 @@
+name: first-chip-counter
+suite: rusteda (vendored @ vendor/src/rusteda)
+pdk: ihp-sg13g2 (shared repo eda-cad-pdk-ihp, submodule vendor/pdk/ihp)
+
+brief: |
+  Take the counter design (counter.sv / counter.sdc from the shared sample repo,
+  vendor/pdk/ihp/samples/first-chip) through the RustEDA native flow to GDS.
+
+workdir_contract:
+  writable: solution/          # agent edits ONLY here (design.json today)
+  verifier_fresh: out/         # verifier copies solution in and reruns from scratch
+  forbidden: editing vendor/, tools/, verifier
+
+verdict_policy:
+  receipt_fields: [ok, manufacturability.metrics.total=17, passed=17, partial=0, skipped=0, failed_or_blocked=0]
+  artifacts: [artifacts/export_gds/design.gds nonempty]
+  judge: tools/agentbench/taskpacks/first-chip-counter/verifier.sh (exit 0 = PASS)
+  validity: skip-lec-negctl pack must still reject in the same sweep
+
+seed: seed/design.json  # = suite examples/first-chip/ihp.design.json (baseline 17/17)

@@ -1,0 +1,3 @@
+[submodule "vendor/pdk/ihp"]
+	path = vendor/pdk/ihp
+	url = ../eda-cad-pdk-ihp

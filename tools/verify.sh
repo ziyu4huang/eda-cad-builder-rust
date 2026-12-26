@@ -25,7 +25,7 @@ PDK_TMP=$(mktemp -d)
 trap 'rm -rf "$PDK_TMP"' EXIT
 # Discovery requires the canonical child to be NAMED ihp-sg13g2; an extra `ihp`
 # symlink would canonicalize to the same dir and poison the visited-set first.
-ln -sfn "$REPO_ROOT/vendor/pdk/ihp" "$PDK_TMP/ihp-sg13g2"
+ln -sfn "$REPO_ROOT/vendor/pdk/ihp/pdk" "$PDK_TMP/ihp-sg13g2"
 export PDK_ROOT="$PDK_TMP"
 # The native flow shells out to the companion tools (rustsys/rustroad/...).
 export PATH="$STAGE/bin:$PATH"
@@ -73,7 +73,7 @@ import hashlib, json, sys, pathlib
 root = pathlib.Path("vendor/src/rusteda")
 exp = json.load(open(root / "examples/first-chip/expected.json"))
 proc = exp["processes"]["ihp"]
-base = pathlib.Path("vendor/pdk/ihp")
+base = pathlib.Path("vendor/pdk/ihp/pdk")  # shared sibling repo eda-cad-pdk-ihp (submodule)
 bad = []
 for rel, want in proc["inputs"].items():
     p = base / rel
