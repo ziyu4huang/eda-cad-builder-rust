@@ -83,6 +83,14 @@ power, ir_drop, check_power_grid` + `LOGIC_REPORTS` (3) `lint, lec, lec_routed`
 `--skip lec` ⇒ `lec` skipped, coverage partial, `ok=false`, exit 1, banner `[PARTIAL]`
 (`cli.rs:197-199`, `graph.rs:932-966`).
 
+Upstream's `examples/first-chip/check.py` is a full invalidation matrix (cold / warm / skip-lec /
+recovered / **rtl mutation** `count + 24'd1 → + 24'd3` / rtl-restored / constraint / launcher-a,b;
+`check.py:189-214`). Its recorded results in `benchmarks/first-chip.json` are reproduced by our
+build **bit-for-bit** (sky130A `ss worst_setup_slack_ns = 4.294884371149916` on macOS-arm64 and
+Linux-arm64), and the rtl mutation yields exactly the recorded `ss: violated,
+max_transition_violating = 4`, exit 1 — a ready-made oracle for a negative control. (Finding F2 in
+`offline.md` §5 was a misread of that arm; closed.)
+
 Upstream's strict judge `scripts/score_candidate.py` demands more than our verifier: coverage
 `FULL` (17/17) **and** the exact stage sequence (`expected.json:9-39`), `lec/lec_routed
 status=equivalent`, DRC suites `clean` with `rules_evaluated>0`, LVS `pass, mismatches 0`, all
@@ -186,10 +194,9 @@ Order of value: make the benchmark **discriminate** before making it broader.
   `timing-7ns` (must tighten the clock *for real* and still meet 17/17 with `drv met`), `rtl-equiv`
   (RTL change judged by `rustsys lec` against a hidden golden netlist), `sky130-counter` (G8 as a
   pack). Every pack gets a tamper control in `selfcheck`.
-- **W2 F1/F2 upstream.** One issue on `lab-emi/RustEDA` with the §2.2 analysis and the F2
-  reproduction (SKY130A counter passes 17/17 on rust 1.100.0 arm64, macOS + Linux). Vendored tree
-  stays at pin. *Owner decision:* carry a hash-pinned patch under `patches/` applied by
-  `tools/vendor.sh` (sibling-repo precedent) or only guard in the verifier.
+- **W2 F1 upstream.** **Done:** [lab-emi/RustEDA#7](https://github.com/lab-emi/RustEDA/issues/7)
+  with the §2.2 analysis. F2 was a misread of `check.py`'s rtl-mutation arm (§2.1) — closed, no
+  issue. Vendored tree stays at pin; owner decision: **no local patch**, the verifier guards.
 - **W3 Loop B v2 — code-level taskpacks.** Contract: agent works in a copy of one module
   workspace; verifier restores `tests/` + hidden tests, `cargo test -p <crate> --locked
   --offline`, rebuilds the companion, reruns the flow, judges receipt. Start with §7 #1–#3
