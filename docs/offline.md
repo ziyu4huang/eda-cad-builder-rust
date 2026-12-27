@@ -23,15 +23,25 @@ Only these steps ever touch the network, all on a networked machine:
 | Command | Produces | Platforms |
 |---|---|---|
 | `tools/build.sh` (FEATURES=minimal, default) | `output/stage/bin/{rusteda,rustsys,rustroad,rustrcx,ruststa,rustlayout,rustdrc,rustlvs}`, `--no-default-features` | macOS arm64 ✅ · Linux arm64 ✅ |
-| `FEATURES=default tools/build.sh` | same 8 binaries with the gpui GUI (`rusteda-cli/gui`) | macOS ❌ · Linux arm64 ✅ |
+| `FEATURES=default tools/build.sh` | same 8 binaries with the gpui GUI (`rusteda-cli/gui`) | macOS arm64 ✅ · Linux arm64 ✅ |
 
-**macOS default-features limitation (recorded, not worked around):** gpui's build script
-compiles `shaders.metal` with `xcrun metal`, which needs the Xcode *Metal Toolchain*
-component (`xcodebuild -showComponent metalToolchain` → `uninstalled` on this machine).
-The component is an Xcode download, not a rust package, so the rustup mirror cannot provide
-it. Evidence: `_builds/macos-gpui.log` → `cargo::error=metal shader compilation failed:
-cannot execute tool 'metal' due to missing Metal Toolchain`. The default-features build is
-therefore proven on Linux only.
+**macOS default-features prerequisite (resolved 2026-12-27):** gpui's build script compiles
+`shaders.metal` with `xcrun metal`, which needs the Xcode *Metal Toolchain* component
+(`xcodebuild -showComponent metalToolchain`). It is not a rust package, so the rustup mirror
+cannot provide it; it is an Apple component download (`xcodebuild -downloadComponent
+MetalToolchain`, 839 MB, Xcode 27.3 → Metal Toolchain 27C47) — an environment cache like the
+rust toolchain, never part of the repo. Before it was installed the build failed with
+`cargo::error=metal shader compilation failed: cannot execute tool 'metal' due to missing
+Metal Toolchain` (`_builds/macos-gpui.log`). After installing: `FEATURES=default
+tools/build.sh` EXIT=0 on macOS and all 16 gates pass with the GUI binary.
+
+**Running the GUI locally:** `rusteda studio --workspace <dir>` opens the workbench (gpui,
+Metal renderer). A workspace is a RustEDA-Common disk workspace (`manifest.json` +
+`revisions/`); upstream ships no CLI command to create one, so `tools/studio-demo/`
+(`cargo build --release --offline` against the vendored `registry-apps`, see
+`tools/studio-demo/build.sh`) builds the upstream test fixture (4-bit counter: RTL rev,
+netlist rev, timing rev) and prints the workspace path:
+`rusteda studio --workspace <that path>`, or `--print` for the headless text mode.
 
 ## 3. Linux offline proof (two-phase container)
 

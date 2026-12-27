@@ -34,7 +34,7 @@ local mirror (`RUSTUP_DIST_SERVER`); already present → zero network.
 
 ```bash
 tools/build.sh          # cargo build --locked --release --offline: rusteda + 7 companions
-FEATURES=default tools/build.sh   # same, keeping default features (gpui GUI; Linux only)
+FEATURES=default tools/build.sh   # same, keeping default features (gpui GUI; macOS needs the Xcode Metal Toolchain component)
 tools/verify.sh         # 16 gates -> output/verify/gates.tsv
 tools/verify-gates.sh count
 tools/audit-offline.sh  # A1 tree · A2 fetch --offline per vendored ws (isolated CARGO_HOME) · A3 no .git · A4 pins · A5 nothing silently skipped

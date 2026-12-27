@@ -1,0 +1,10 @@
+[package]
+name = "studio-demo"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Build a demo RustEDA disk workspace (counter: RTL + netlist + timing) for `rusteda studio`. Offline: the RustEDA-Common crates are taken by path from the vendored checkout (registry-apps), every other crate from vendor/registry-apps via .cargo/config.toml."
+
+[dependencies]
+rusteda-core = { path = "../../vendor/registry-apps/rusteda-core" }
+rusteda-workspace = { path = "../../vendor/registry-apps/rusteda-workspace" }
