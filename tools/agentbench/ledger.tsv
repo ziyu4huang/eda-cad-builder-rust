@@ -23,3 +23,4 @@
 2026-12-27T14:20:55Z	sky130-counter	c26cce95	darwin-arm64	PASS	17/17	agent=round1-sky130-counter/qwen4-gguf wl=1421.125 norm=a77502537ffecda8 reasons=[]
 2026-12-27T14:21:41Z	rcx-openrcx-width	c26cce95	darwin-arm64	PASS	3/3 hidden	agent=round1-rcx-openrcx-width/glm-5.4 wl= norm=5db461c82ff095ae reasons=[]
 2026-12-27T14:22:21Z	rtl-sim	c26cce95	darwin-arm64	PASS	17/17	agent=round1-rtl-sim/glm-5.4 wl=2756.13 norm=6b706c683e46d32d reasons=[]
+2026-12-27T14:33:14Z	first-chip-counter	3b553a6f	darwin-arm64	PASS	17/17	verifier wl=2324.215 norm=3e2af9bc0e615b01 reasons=[]
