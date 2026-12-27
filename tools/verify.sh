@@ -26,7 +26,10 @@ verdict() { # $1 gate id, $2 pass|fail, $3 detail (single line)
 # G4/G5/G8 would fail for the same hidden cause. Fail fast with the remedy.
 cd "$REPO_ROOT"
 for sm in vendor/external/pdk-ihp vendor/external/pdk-sky130; do
-    if [ ! -e "$sm/.git" ] || [ -z "$(ls -A "$sm" 2>/dev/null | grep -v '^\.git$')" ]; then
+    # Uninitialized = missing or EMPTY dir. A populated dir WITHOUT .git is the offline
+    # tar/bundle/docker shape (the linux-offline.sh sync strips .git) and is fine here;
+    # the gitlink pin itself is audited by audit-offline.sh A6 on the git checkout.
+    if [ ! -d "$sm" ] || [ -z "$(ls -A "$sm" 2>/dev/null | grep -v '^\.git$')" ]; then
         echo "FATAL: git submodule $sm is not initialized (empty checkout) — nothing to verify." >&2
         echo "  fix: tools/submodules.sh init   (pinned commit + sparse layout; local paths allowed)" >&2
         echo "  offline: carry the sibling repo as a git bundle/tar first (docs/offline.md §1b)" >&2
