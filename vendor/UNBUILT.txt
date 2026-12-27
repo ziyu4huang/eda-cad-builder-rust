@@ -1,0 +1,10 @@
+# Workspaces under vendor/src/rusteda that are vendored as SOURCE ONLY (no registry-<name>).
+# They are not built by tools/build.sh and not audited by A2 (audit-offline.sh).
+# Removing a line here requires: cargo vendor for that workspace (tools/vendor.sh) + a registry dir.
+# RustEDA-Common: vendored separately as the apps git dependency (rev f971fb6a) inside registry-apps.
+RustEDA-Common
+RustEMS
+RustSRAM
+RustSchem
+RustSim
+RustSpice

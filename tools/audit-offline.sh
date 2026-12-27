@@ -4,34 +4,64 @@
 #  A2 cargo can resolve everything offline (cargo fetch --offline in each workspace)
 #  A3 no .git metadata anywhere in vendor (no hidden network dependency)
 #  A4 git-tracked sources match MANIFEST.txt pins (count check)
+#  A5 every workspace is either vendored (registry dir) or declared source-only (vendor/UNBUILT.txt)
 set -uo pipefail
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 export RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true
 rc=0
-say() { echo "[$1] $2"; }
+say() { echo "[$1] $2${3:+ — $3}"; }
 
 # A1
 [ -d "$REPO_ROOT/vendor/src/rusteda/apps" ] && say A1 PASS "vendor sources present" || { say A1 FAIL "vendor sources missing"; rc=1; }
 [ -d "$REPO_ROOT/vendor/registry-apps" ] && say A1 PASS "vendor registries present ($(ls -d "$REPO_ROOT"/vendor/registry-* | wc -l | tr -d ' ') workspaces)" || { say A1 FAIL "registries missing"; rc=1; }
 ls "$REPO_ROOT"/vendor/cfg/*.txt >/dev/null 2>&1 && say A1 PASS "per-workspace cargo config sources present" || { say A1 FAIL "cfg missing"; rc=1; }
-[ -d "$REPO_ROOT/vendor/pdk/ihp" ] && say A1 PASS "ihp pdk fixture present" || { say A1 FAIL "pdk fixture missing"; rc=1; }
+[ -d "$REPO_ROOT/vendor/pdk/ihp/pdk" ] && [ -d "$REPO_ROOT/vendor/pdk/sky130/pdk" ] && say A1 PASS "pdk fixtures present (ihp, sky130)" || { say A1 FAIL "pdk fixture missing (ihp/sky130 submodule not checked out?)"; rc=1; }
 
-# A2 — cargo fetch --offline in every workspace (this is the real completeness proof)
-wss=$(find "$REPO_ROOT/vendor/src/rusteda" -maxdepth 3 -name Cargo.toml -not -path '*/crates/*' | xargs -n1 dirname)
-for ws in $wss; do
+# A2 — cargo fetch --offline in every VENDORED workspace (the real completeness proof).
+# Scope = the registry dirs that exist (vendor/registry-<name>); the other workspaces are
+# source-only and must be listed in vendor/UNBUILT.txt (A5).
+# Isolation: CARGO_HOME is an empty temp dir. Without it a developer machine's
+# ~/.cargo/registry cache silently satisfies missing crates — macOS reported A2 PASS for
+# six workspaces that have no vendored registry at all, exposed by the clean Linux
+# container on 2026-12-27.
+ISOLATED=$(mktemp -d)
+trap 'rm -rf "$ISOLATED"' EXIT
+export CARGO_HOME="$ISOLATED"
+for reg in "$REPO_ROOT"/vendor/registry-*; do
+    name=${reg##*/registry-}
+    if [ "$name" = apps ]; then ws="$REPO_ROOT/vendor/src/rusteda/apps"; else ws="$REPO_ROOT/vendor/src/rusteda/modules/$name"; fi
+    [ -f "$ws/.cargo/config.toml" ] || { say A2 FAIL "fetch --offline: $name — no .cargo/config.toml (run tools/build.sh first)"; rc=1; continue; }
     if (cd "$ws" && cargo fetch --offline -q >/dev/null 2>&1); then
-        say A2 PASS "fetch --offline: ${ws##*/vendor/src/rusteda/}"
+        say A2 PASS "fetch --offline (isolated CARGO_HOME): $name"
     else
-        say A2 FAIL "fetch --offline: ${ws##*/vendor/src/rusteda/}"
+        say A2 FAIL "fetch --offline (isolated CARGO_HOME): $name"
         rc=1
     fi
 done
 
-# A3
-if find "$REPO_ROOT/vendor" -name .git -print -quit | grep -q .; then
+# A5 — every workspace is either vendored (registry dir, audited by A2) or declared
+# source-only in vendor/UNBUILT.txt. Nothing may be silently skipped.
+undeclared=""
+for d in "$REPO_ROOT/vendor/src/rusteda/apps" "$REPO_ROOT"/vendor/src/rusteda/modules/*/; do
+    name=${d%/}; name=${name##*/}
+    if [ ! -d "$REPO_ROOT/vendor/registry-$name" ] && ! grep -qx "$name" "$REPO_ROOT/vendor/UNBUILT.txt"; then
+        undeclared="$undeclared $name"
+    fi
+done
+[ -z "$undeclared" ] && say A5 PASS "every workspace vendored or declared source-only ($(grep -vc '^#' "$REPO_ROOT/vendor/UNBUILT.txt") source-only)" || { say A5 FAIL "neither vendored nor declared:$undeclared"; rc=1; }
+for name in $(grep -v '^#' "$REPO_ROOT/vendor/UNBUILT.txt"); do
+    [ -d "$REPO_ROOT/vendor/src/rusteda/modules/$name" ] || { say A5 FAIL "UNBUILT.txt lists unknown workspace $name"; rc=1; }
+done
+
+# A3 — no .git inside the vendored upstream trees. Exception: the PDK fixtures under
+# vendor/pdk/* are git submodules (sibling repos eda-cad-pdk-*); their `.git` is a
+# gitfile pointing into the top-level .git, never an object store of their own.
+if find "$REPO_ROOT/vendor" -name .git -not -path "$REPO_ROOT/vendor/pdk/*" -print -quit | grep -q .; then
     say A3 FAIL ".git metadata left in vendor"; rc=1
+elif find "$REPO_ROOT/vendor/pdk" -mindepth 2 -maxdepth 2 -name .git -type d -print -quit | grep -q .; then
+    say A3 FAIL "PDK submodule carries a .git directory (object store) instead of a gitfile"; rc=1
 else
-    say A3 PASS "no .git metadata in vendor"
+    say A3 PASS "no .git metadata in vendor (pdk submodule gitfiles excepted)"
 fi
 
 # A4

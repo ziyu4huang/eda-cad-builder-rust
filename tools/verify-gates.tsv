@@ -14,3 +14,5 @@ G3-audit-fixtures	smoke	audit_release first-chip --fixtures (no PDK)	smoke	exit0
 G6-pdk-fixture	ihp	IHP fixture matches expected.json sha256 pins	integrity	11/11 hash match
 G4-ihp-counter	ihp	IHP counter flow run, native verify	pos	exit0 + receipt ok + gds
 G5-skip-lec-neg	ihp	--skip lec is [PARTIAL] exit 1	neg	exit1 + [PARTIAL] + skipped_checks=lec
+G7-sky130-pdk-fixture	sky130	SKY130A fixture matches expected.json sha256 pins	integrity	11/11 hash match
+G8-sky130-counter	sky130	SKY130A counter flow run, native verify	pos	exit0 + receipt ok + 17/17

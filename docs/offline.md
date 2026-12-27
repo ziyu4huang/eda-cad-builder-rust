@@ -1,0 +1,90 @@
+# Offline contract and proofs — eda-cad-builder-rust
+
+_Status 2026-12-27: macOS arm64 GREEN (16/16 gates, audit A1–A4, selfcheck 7/7); Linux arm64
+docker `--network none` GREEN for the minimal and the default-features (gpui) build — see
+`_builds/linux-offline.log` of the run bound to this commit._
+
+## 1. The contract
+
+| Resource | Where it comes from on the offline machine | Network? |
+|---|---|---|
+| Rust toolchain 1.100.0 | **rustup dist mirror** (`RUSTUP_DIST_SERVER`, e.g. `https://rsproxy.cn`). The offline environment has this mirror; we simulate it. Installed into the docker image / host rustup — **a cache, never committed to the repo.** | mirror only |
+| crates.io + git crates | `vendor/registry-<ws>/` (per-workspace `cargo vendor`, `.cargo/config.toml` generated at build time with absolute directory paths) → `--locked --offline` | never |
+| RustEDA suite + 13 modules | `vendor/src/rusteda/` at the pins in `vendor/MANIFEST.txt`, `.git` stripped | never |
+| PDK fixtures | git submodules of sibling repos: `vendor/pdk/ihp` (`../eda-cad-pdk-ihp`), `vendor/pdk/sky130` (`../eda-cad-pdk-sky130`) | never |
+| System libs (Linux) | docker image phase 1 (apt) — build chain, python3.11 (`tomllib`), gpui's wayland/X11/xkb/fontconfig stack | image build only |
+
+Only these steps ever touch the network, all on a networked machine:
+`tools/vendor.sh`, `tools/make-ihp-fixture.sh`, `tools/make-sky130-fixture.sh`,
+`tools/docker/make-linux-image.sh` (phase 1).
+
+## 2. Builds
+
+| Command | Produces | Platforms |
+|---|---|---|
+| `tools/build.sh` (FEATURES=minimal, default) | `output/stage/bin/{rusteda,rustsys,rustroad,rustrcx,ruststa,rustlayout,rustdrc,rustlvs}`, `--no-default-features` | macOS arm64 ✅ · Linux arm64 ✅ |
+| `FEATURES=default tools/build.sh` | same 8 binaries with the gpui GUI (`rusteda-cli/gui`) | macOS ❌ · Linux arm64 ✅ |
+
+**macOS default-features limitation (recorded, not worked around):** gpui's build script
+compiles `shaders.metal` with `xcrun metal`, which needs the Xcode *Metal Toolchain*
+component (`xcodebuild -showComponent metalToolchain` → `uninstalled` on this machine).
+The component is an Xcode download, not a rust package, so the rustup mirror cannot provide
+it. Evidence: `_builds/macos-gpui.log` → `cargo::error=metal shader compilation failed:
+cannot execute tool 'metal' due to missing Metal Toolchain`. The default-features build is
+therefore proven on Linux only.
+
+## 3. Linux offline proof (two-phase container)
+
+```
+tools/docker/make-linux-image.sh --force   # PHASE 1 — network allowed
+tools/docker/linux-offline.sh --default-features   # PHASE 2 — docker run --network none
+```
+
+Phase 1 = ubuntu:22.04 + apt prerequisites + rustup 1.100.0 from the mirror →
+`rusteda-linux-u22:staged` (1.5 GB; IMAGE/STAGED tags must be changed as a pair).
+Image contract check: rustc 1.100.0 exact, gcc, `python3 -c "import tomllib"`, cmake,
+`pkg-config wayland-client xkbcommon fontconfig freetype2`, apt lists cleaned.
+
+Phase 2 syncs a **clean Linux tree** into a named volume (one volume = one ABI):
+excludes `.git`, `output/`, `.work/`, `_builds/`. Contract assertions before building:
+no `output/`, no `.git` anywhere, `vendor/registry-apps/cc/src/target/llvm.rs` present
+(vendored sources complete), both PDK fixtures present, **no ELF/Mach-O binary anywhere**
+(darwin build products cannot leak in). Then, with `--network none`:
+
+`tools/build.sh` → `tools/verify.sh` (16 gates) → `tools/audit-offline.sh`, first with
+`FEATURES=minimal`, then with `FEATURES=default` (minimal products kept in `output/stage-minimal`).
+
+Driver rules learned the hard way (all encoded in the script):
+- inner container scripts are kept in variables and `bash -n` checked — an apostrophe
+  inside an inline single-quoted script turned into a silent "sync failure";
+- the inner script uses `set -euo pipefail` — without `-e` a RED verify still printed GREEN;
+- `run_chain` checks the container rc explicitly — a function called from an `if` has
+  errexit suspended for its whole body, so a RED chain was reported GREEN again;
+- never exclude a pattern named `target`: the vendored `cc` crate has sources in
+  `cc/src/target/` (llvm.rs); excluding them broke cargo checksums;
+- `--delete-excluded` on re-sync, otherwise stale `.git` gitfiles survive and the contract
+  fails forever.
+
+## 4. Gates (single truth `tools/verify-gates.tsv`, count 16)
+
+G1×8 binaries · G2 schema/steps · G3 fixture audit · G6 IHP hashes · G7 SKY130A hashes ·
+G4 IHP counter (pos, 17/17 + gds) · G5 `--skip lec` (neg, exit 1 + `[PARTIAL]`) ·
+G8 SKY130A counter (pos, 17/17 + gds). Negative controls: G5; tamper controls live in
+`tools/agentbench/agentbench.sh selfcheck` (S3/S5).
+
+## 5. Findings recorded for the toolchain loop (Loop A)
+
+| # | Finding | Status |
+|---|---|---|
+| F1 | `clock_period_ns` in design.json is not propagated into `create_clock -period`; STA consumes the fixed SDC fixture (10 ns). | open — upstream design-contract gap |
+| F2 | **Upstream `examples/first-chip/check.py` expects the SKY130A counter to FAIL timing** (`sta`/`report_manufacturability` failed, exit 1). With rust 1.100.0 on macOS-arm64 and Linux-arm64 it **passes 17/17**. Gate G8 judges the receipt we get (positive control). | open — upstream expectation not reproducible; report upstream |
+| F3 | `scripts/audit_release.py` imports `tomllib` (Python ≥ 3.11) but upstream docs list "python3" without a version; jammy's 3.10 fails G3. | mitigated in image (python3.11 default) |
+| F4 | Windows-only crates (`windows*`, `winapi*`, `winreg*`: 126 dirs, 1390 MB of 2.9 GB) **cannot be removed** from the vendored registries: cargo's resolver requires every Cargo.lock package to exist in the directory source even for targets it never compiles (`no matching package named windows-sys … required by tempfile`). Evidence: `tools/slim-registry.sh` header. | evaluated — not viable; tool kept as measurement, `--apply` refuses without `FORCE_SLIM=1` |
+
+## 6. SKY130A fixture
+
+`tools/make-sky130-fixture.sh` installs Ciel 3.3.0 into a throwaway venv, runs
+`ciel enable --pdk-root <tmp> --pdk sky130A e7a6777d…` (the provider upstream prescribes),
+verifies all 11 pinned hashes against `expected.json` **before** copying, and writes
+`pdk/` + `pdk.sha256` (44 MB). Consumed as submodule `vendor/pdk/sky130`. PDK discovery
+needs the child directory to be **named `sky130A`** (`Pdk::name()`), wired in `verify.sh`.

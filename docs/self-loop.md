@@ -4,7 +4,7 @@ Mirrors `../eda-cad-builder` Phase 10/11 with the same invariants, scaled to thi
 suite: receipt-driven verdicts, validity gate before score, scores bound to commits.
 
 ## Loop A — toolchain loop
-`tools/verify.sh` (14 gates) + `tools/agentbench/agentbench.sh selfcheck` (7 assertions)
+`tools/verify.sh` (16 gates) + `tools/agentbench/agentbench.sh selfcheck` (7 assertions)
 are the regression three-piece. A failure → fix `tools/` or flow wiring → rerun.
 Every gate claims a positive control (G4: IHP counter 17/17 + GDS) and a negative
 control (G5: `--skip lec` must produce `[PARTIAL]`/exit 1; S3 selfcheck: a tampered
