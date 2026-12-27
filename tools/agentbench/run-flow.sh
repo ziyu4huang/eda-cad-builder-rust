@@ -37,11 +37,18 @@ for f in counter.sdc counter.sv; do
     if [ -f "$wd/solution/$f" ]; then cp "$wd/solution/$f" "$wd/out/$f"
     else cp "$FIX/samples/first-chip/$f" "$wd/out/$f"; fi
 done
-# hidden non-source files the design.json refers to (e.g. a testbench): copied AFTER the solution,
-# so the agent can neither read nor override them
-python3 -c "import json,sys; [print(k, v) for k, v in json.load(open(sys.argv[1])).get('hidden_files', {}).items()]" "$expect" | while read -r name src; do
-    cp "$(dirname "$expect")/$src" "$wd/out/$name" || fail "hidden file missing: $src"
-done
+# hidden testbench: referenced by ABSOLUTE path from the staged design.json, never copied into
+# the workdir, so the agent can neither read nor override it (the solution's own design.json
+# value for simulation.testbench is replaced; the simulation block itself must be present)
+python3 - "$(dirname "$expect")" "$wd/out/design.json" <<'PY' || fail "design.json must keep the simulation block (see task.yaml)"
+import json, sys
+pack, cfg = sys.argv[1:3]; e = json.load(open(pack + "/expect.json")); d = json.load(open(cfg))
+tb = e.get("hidden_testbench")
+if tb:
+    sim = d.get("simulation") or {}
+    sim["testbench"] = pack + "/" + tb; d["simulation"] = sim
+    json.dump(d, open(cfg, "w"), indent=2)
+PY
 root="$wd/out/pdkroot"; rm -rf "$root"; mkdir -p "$root"
 ln -sfn "$FIX/pdk" "$root/$name"      # discovery needs the child named exactly ihp-sg13g2 / sky130A
 export PDK_ROOT="$root" PATH="$BIN:$PATH" RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true REPO_ROOT

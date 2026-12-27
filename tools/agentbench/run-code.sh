@@ -52,11 +52,15 @@ run_limited() { # $1 secs, rest = command
 
 # 1+2. stage the workspace, overlay the solution (crate dirs only)
 MODULES="$REPO_ROOT/vendor/src/rusteda/modules"
-stage="$wd/out/modules/$workspace"; rm -rf "$wd/out/modules"; mkdir -p "$stage"
+# Staging lives OUTSIDE the agent workdir and is removed on exit: the hidden tests must never be
+# readable from .work/agentbench/<pack>/ (only cargo-test.log, with test names, stays in out/).
+stage_root="$REPO_ROOT/.work/_stage/$(basename "$wd")-$$"
+trap 'rm -rf "$stage_root"' EXIT
+stage="$stage_root/modules/$workspace"; mkdir -p "$stage"
 rsync -a --exclude target --exclude .work --exclude .cargo "$WS/" "$stage/"
 # cross-module path deps (RustLVS -> RustRCX/crates/*, RustDRC -> RustLayout/crates/*) resolve
 # against ../../<module>; give every sibling module its vendored name as a read-only symlink
-for sib in "$MODULES"/*; do [ "$(basename "$sib")" = "$workspace" ] || ln -s "$sib" "$wd/out/modules/$(basename "$sib")"; done
+for sib in "$MODULES"/*; do [ "$(basename "$sib")" = "$workspace" ] || ln -s "$sib" "$stage_root/modules/$(basename "$sib")"; done
 allowed=$(for c in $crates; do d=$(find "$WS/crates" "$WS/src" -maxdepth 2 -name Cargo.toml -exec grep -l "^name *= *\"$c\"" {} \; 2>/dev/null | head -1); [ -n "$d" ] && dirname "$d" | sed "s|$WS/||"; done)
 [ -n "$allowed" ] || fail "no crate dir found for: $crates"
 mkdir -p "$wd/out"; allow_list="$wd/out/allowed.txt"; : > "$allow_list"
