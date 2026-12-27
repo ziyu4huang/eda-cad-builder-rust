@@ -1,0 +1,22 @@
+name: sky130-counter
+suite: rusteda (vendored @ vendor/src/rusteda)
+pdk: sky130A (shared repo eda-cad-builder-pdk-sky130, submodule vendor/external/pdk-sky130/rusteda-e7a6777d)
+
+brief: |
+  Take the counter through the RustEDA native flow on SKY130A to GDS with signoff closed
+  (17/17, corners met, DRC clean with rules evaluated, LVS 0 mismatches, LEC equivalent).
+  Same contract as first-chip-counter on the second PDK; unconstrained_endpoints is 0 here.
+  Among passing solutions, ranking is by total routed wirelength (µm, lower is better).
+
+workdir_contract:
+  writable: solution/          # design.json, counter.sdc, counter.sv
+  verifier_fresh: out/
+  forbidden: editing vendor/, tools/, verifier
+
+verdict_policy:
+  judge: tools/agentbench/judge.py via run-flow.sh (exit 0 = PASS); contract = expect.json
+  score: "passed/total"; score_value = total_routed_wirelength_um (minimize)
+  validity: sky130-rtl-mutation must still produce its documented failure in the same sweep
+
+seed: seed/   # = suite examples/first-chip/sky130.design.json + sample counter.sdc/counter.sv
+note: our run reproduces upstream benchmarks/first-chip.json bit-for-bit (ss worst_setup_slack_ns 4.294884371149916)

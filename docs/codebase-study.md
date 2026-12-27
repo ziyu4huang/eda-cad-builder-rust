@@ -185,15 +185,14 @@ pkgs). Build times are estimates — measure before committing.
 
 Order of value: make the benchmark **discriminate** before making it broader.
 
-- **W1 Benchmark validity (must).** Verifier v2: parse the period actually used
-  (`prepare_inputs/design.sdc` + STA reports), assert `clock_period_ns` ⇔ SDC period (typed
-  `SDC_PERIOD_MISMATCH`), record per-corner WNS/DRV, wirelength, area, `rules_evaluated`, LVS
-  mismatches, stage sequence — adopt `score_candidate.py`'s field set; emit `score =
-  routed wirelength µm` so agents are *ranked*; add a normalized receipt digest (strip elapsed,
-  rss, paths) to the ledger. Expand the writable set to `design.json + *.sdc + *.sv`. New packs:
-  `timing-7ns` (must tighten the clock *for real* and still meet 17/17 with `drv met`), `rtl-equiv`
-  (RTL change judged by `rustsys lec` against a hidden golden netlist), `sky130-counter` (G8 as a
-  pack). Every pack gets a tamper control in `selfcheck`.
+- **W1 Benchmark validity (must).** **Done 2026-12-27** — `tools/agentbench/judge.py` (one receipt-driven
+  judge; typed reasons; `sdc_period_ns` oracle + `config_period_consistent` F1 guard; corners, DRC
+  rules, LVS, LEC, stage sequence, GDS binding; `score_value` = routed wirelength µm; `norm_sha256`
+  outcome digest), `run-flow.sh`, writable set = `design.json + *.sdc + *.sv`, new packs
+  `timing-7ns`, `rtl-equiv` (hidden golden + `rustsys lec`), `sky130-counter`, `sky130-rtl-mutation`
+  (upstream's own negative arm), selfcheck 7 → **17 controls**, ledger notes carry `wl=`/`norm=`.
+  Measured: the old `first-chip-counter` pack cannot fail on clock changes (seed PASS = r1 PASS);
+  `timing-7ns` seed now FAILS with `SDC_PERIOD_MISMATCH`.
 - **W2 F1 upstream.** **Done:** [lab-emi/RustEDA#7](https://github.com/lab-emi/RustEDA/issues/7)
   with the §2.2 analysis. F2 was a misread of `check.py`'s rtl-mutation arm (§2.1) — closed, no
   issue. Vendored tree stays at pin; owner decision: **no local patch**, the verifier guards.

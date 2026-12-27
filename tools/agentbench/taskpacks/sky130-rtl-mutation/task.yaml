@@ -1,0 +1,11 @@
+name: sky130-rtl-mutation
+kind: negative-control
+purpose: proves the STA oracle can fail; gate for counting any STA-based score
+
+brief: |
+  Not an agent task. The seed is upstream's own mutation (examples/first-chip/check.py:193:
+  `count + 24'd1` -> `+ 24'd3`). The verifier REQUIRES the documented failure: flow exit 1,
+  error DESIGN_FLOW_FAILED, ss corner drv_status=violated with max_transition_violating == 4.
+
+verdict_policy:
+  judge: run-flow.sh + judge.py with expect.json (expect_failure, corner_metrics)

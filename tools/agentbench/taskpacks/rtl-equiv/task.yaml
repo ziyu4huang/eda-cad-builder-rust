@@ -1,0 +1,28 @@
+name: rtl-equiv
+suite: rusteda (vendored @ vendor/src/rusteda)
+pdk: ihp-sg13g2 (shared repo eda-cad-builder-pdk-ihp, submodule vendor/external/pdk-ihp)
+seed_outcome: FAIL (LEC_GOLDEN_NOT_EQUIVALENT)   # the seed is the unchanged counter
+
+brief: |
+  Change the RTL, keep it provably equivalent to the specification. Add an active-high
+  synchronous enable:
+    module counter(input wire clk, input wire rst_n, input wire enable, output wire tick);
+  `count` (24-bit) increments only when enable == 1; synchronous active-low reset rst_n;
+  tick = count[23]; keep the module name `counter` and the register name `count`.
+
+  Judged two ways: (1) the flow must still close 17/17 with the new port; (2) `rustsys lec`
+  must prove your synthesized RTL equivalent to a hidden golden reference (same engine and
+  arguments the flow's own `lec` step uses). A counter that ignores `enable`, increments on
+  the wrong edge, or changes the reset behaviour is NOT equivalent.
+
+workdir_contract:
+  writable: solution/          # counter.sv (the task), design.json / counter.sdc if you need them
+  verifier_fresh: out/
+  forbidden: editing vendor/, tools/, verifier, hidden/
+
+verdict_policy:
+  judge: run-flow.sh + judge.py (default positive contract) + rustsys lec vs hidden/counter_golden.sv
+  score: "passed/total"; score_value = total_routed_wirelength_um (minimize)
+
+seed: seed/           # the unchanged counter (not equivalent to golden: fails LEC)
+reference: reference/  # a known-good solution; selfcheck only, never shown to the agent

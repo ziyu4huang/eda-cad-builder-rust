@@ -6,3 +6,8 @@
 2026-12-27T03:10:14Z	first-chip-counter	681b880f	darwin-arm64	FAIL	0/17	verifier
 2026-12-27T03:11:40Z	first-chip-counter	681b880f	darwin-arm64	PASS	17/17	verifier
 2026-12-27T03:31:07Z	first-chip-counter	97c17155	darwin-arm64	PASS	17/17	verifier
+2026-12-27T07:00:27Z	first-chip-counter	343e2d8e	darwin-arm64	PASS	17/17	verifier wl=2324.215 norm=3e2af9bc0e615b01 reasons=[]
+2026-12-27T07:00:57Z	timing-7ns	343e2d8e	darwin-arm64	FAIL	17/17	verifier wl= norm=3e2af9bc0e615b01 reasons=['SDC_PERIOD_MISMATCH: sdc=[10.0] want=7.0']
+2026-12-27T07:00:59Z	sky130-counter	343e2d8e	darwin-arm64	PASS	17/17	verifier wl=1580.41 norm=83840b2bceef41cd reasons=[]
+2026-12-27T07:01:02Z	sky130-rtl-mutation	343e2d8e	darwin-arm64	PASS	16/17	verifier wl=1593.365 norm=f5579c2ef49f49c1 reasons=[]
+2026-12-27T07:01:03Z	rtl-equiv	343e2d8e	darwin-arm64	FAIL	17/17	verifier wl= norm=3e2af9bc0e615b01 reasons=['LEC_GOLDEN_NOT_EQUIVALENT: rustsys lec status=not_equivalent']

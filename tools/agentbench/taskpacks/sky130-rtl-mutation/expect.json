@@ -1,0 +1,2 @@
+{"pdk": "sky130", "expect_failure": true,
+ "corner_metrics": {"ss": {"drv_status": "violated", "max_transition_violating": 4}}}

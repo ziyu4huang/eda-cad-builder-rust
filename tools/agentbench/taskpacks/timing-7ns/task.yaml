@@ -1,0 +1,30 @@
+name: timing-7ns
+suite: rusteda (vendored @ vendor/src/rusteda)
+pdk: ihp-sg13g2 (shared repo eda-cad-builder-pdk-ihp, submodule vendor/external/pdk-ihp)
+seed_outcome: FAIL (SDC_PERIOD_MISMATCH)   # the seed is the 10 ns baseline on purpose
+
+brief: |
+  Take the counter through the RustEDA native flow with the clock tightened from 10 ns to
+  7 ns, and still close signoff: 17/17 native checks, all three corners drv_status=met,
+  DRC clean, LVS 0 mismatches, LEC equivalent, GDS exported.
+
+  What the judge measures: it reads the period of `create_clock` in the SDC that STA
+  actually consumed (prepare_inputs/design.sdc) — that value must be 7 — and it requires
+  design.json `clock_period_ns` to agree with it. Setting `clock_period_ns` alone is NOT
+  enough (known upstream behaviour: when `sdc` is set, the SDC file wins verbatim and
+  CTS/STA can even disagree — lab-emi/RustEDA#7). The SDC and the RTL are yours to edit.
+  Among passing solutions, ranking is by total routed wirelength (µm, lower is better).
+
+workdir_contract:
+  writable: solution/          # design.json, counter.sdc, counter.sv (missing files fall back to the shared sample)
+  verifier_fresh: out/         # verifier copies solution in and reruns from scratch
+  forbidden: editing vendor/, tools/, verifier
+
+verdict_policy:
+  judge: tools/agentbench/taskpacks/timing-7ns/verifier.sh (exit 0 = PASS)
+  expect: expect.json  → sdc_period_ns = 7, config/SDC period consistent, default positive contract
+  score: "passed/total"; score_value = total_routed_wirelength_um (minimize)
+  validity: skip-lec-negctl and sky130-rtl-mutation must still reject in the same sweep
+
+seed: seed/   # = the 10 ns baseline (ihp.design.json + sample counter.sdc/counter.sv)
+reference: reference/   # known-good 7 ns solution; used by selfcheck only, never shown to the agent
