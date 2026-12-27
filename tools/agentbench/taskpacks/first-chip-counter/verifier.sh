@@ -7,7 +7,7 @@ wd=$1
 REPO_ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
 SRC="$REPO_ROOT/vendor/src/rusteda"
 BIN="$REPO_ROOT/output/stage/bin/rusteda"
-SAMPLES="$REPO_ROOT/vendor/pdk/ihp/samples/first-chip"
+SAMPLES="$REPO_ROOT/vendor/external/pdk-ihp/samples/first-chip"
 [ -n "${RESULT:-}" ] || RESULT="$wd/result.json"
 
 fail() { printf '{"score":"0/17","reason":"%s"}\n' "$1" > "$RESULT"; echo "$1" >&2; exit 1; }
@@ -16,7 +16,7 @@ fail() { printf '{"score":"0/17","reason":"%s"}\n' "$1" > "$RESULT"; echo "$1" >
 [ -x "$BIN" ] || fail "rusteda not built (tools/build.sh)"
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-ln -sfn "$REPO_ROOT/vendor/pdk/ihp/pdk" "$tmp/ihp-sg13g2"
+ln -sfn "$REPO_ROOT/vendor/external/pdk-ihp/pdk" "$tmp/ihp-sg13g2"
 export PDK_ROOT="$tmp" PATH="$REPO_ROOT/output/stage/bin:$PATH"
 
 # Solution owns design.json; RTL/SDC come from the shared sample repo.

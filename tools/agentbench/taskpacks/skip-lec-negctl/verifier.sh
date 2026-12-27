@@ -13,7 +13,7 @@ BIN="$REPO_ROOT/output/stage/bin/rusteda"
 fail() { printf '{"score":"n/a","negctl":"BROKEN","reason":"%s"}\n' "$1" > "$RESULT"; echo "$1" >&2; exit 1; }
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-ln -sfn "$REPO_ROOT/vendor/pdk/ihp/pdk" "$tmp/ihp-sg13g2"
+ln -sfn "$REPO_ROOT/vendor/external/pdk-ihp/pdk" "$tmp/ihp-sg13g2"
 export PDK_ROOT="$tmp" PATH="$REPO_ROOT/output/stage/bin:$PATH"
 
 mkdir -p "$wd/out"

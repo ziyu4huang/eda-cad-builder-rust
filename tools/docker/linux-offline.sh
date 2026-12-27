@@ -76,7 +76,7 @@ chk test -z "$(find /work/vendor -name .git 2>/dev/null | head -1 || true)"   # 
 chk test -d /work/vendor/src/rusteda
 chk test -d /work/vendor/registry-apps
 chk test -s /work/vendor/registry-apps/cc/src/target/llvm.rs      # vendored sources complete
-chk test -s /work/vendor/pdk/ihp/pdk/libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef  # PDK fixture present
+chk test -s /work/vendor/external/pdk-ihp/pdk/libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef  # PDK fixture present
 elf=$(find /work -type f -print0 | xargs -0 file 2>/dev/null | grep -E ": (ELF|Mach-O)" | head -1 || true)
 chk test -z "$elf"                   # no ELF/Mach-O binary anywhere in the tree
 chk test -s /work/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef  # SKY130A fixture present

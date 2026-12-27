@@ -15,7 +15,7 @@ say() { echo "[$1] $2${3:+ — $3}"; }
 [ -d "$REPO_ROOT/vendor/src/rusteda/apps" ] && say A1 PASS "vendor sources present" || { say A1 FAIL "vendor sources missing"; rc=1; }
 [ -d "$REPO_ROOT/vendor/registry-apps" ] && say A1 PASS "vendor registries present ($(ls -d "$REPO_ROOT"/vendor/registry-* | wc -l | tr -d ' ') workspaces)" || { say A1 FAIL "registries missing"; rc=1; }
 ls "$REPO_ROOT"/vendor/cfg/*.txt >/dev/null 2>&1 && say A1 PASS "per-workspace cargo config sources present" || { say A1 FAIL "cfg missing"; rc=1; }
-[ -d "$REPO_ROOT/vendor/pdk/ihp/pdk" ] && [ -d "$REPO_ROOT/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk" ] && say A1 PASS "pdk fixtures present (ihp, sky130)" || { say A1 FAIL "pdk fixture missing (ihp/sky130 submodule not checked out?)"; rc=1; }
+[ -d "$REPO_ROOT/vendor/external/pdk-ihp/pdk" ] && [ -d "$REPO_ROOT/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk" ] && say A1 PASS "pdk fixtures present (ihp, sky130)" || { say A1 FAIL "pdk fixture missing (ihp/sky130 submodule not checked out?)"; rc=1; }
 
 # A2 — cargo fetch --offline in every VENDORED workspace (the real completeness proof).
 # Scope = the registry dirs that exist (vendor/registry-<name>); the other workspaces are
@@ -54,11 +54,11 @@ for name in $(grep -v '^#' "$REPO_ROOT/vendor/UNBUILT.txt"); do
 done
 
 # A3 — no .git inside the vendored upstream trees. Exception: the PDK fixtures under
-# vendor/pdk/* and vendor/external/* are git submodules (sibling repos); their `.git` is a
+# vendor/external/* are git submodules (sibling repos eda-cad-builder-*); their `.git` is a
 # gitfile pointing into the top-level .git, never an object store of their own.
-if find "$REPO_ROOT/vendor" -name .git -not -path "$REPO_ROOT/vendor/pdk/*" -not -path "$REPO_ROOT/vendor/external/*" -print -quit | grep -q .; then
+if find "$REPO_ROOT/vendor" -name .git -not -path "$REPO_ROOT/vendor/external/*" -print -quit | grep -q .; then
     say A3 FAIL ".git metadata left in vendor"; rc=1
-elif find "$REPO_ROOT/vendor/pdk" "$REPO_ROOT/vendor/external" -mindepth 2 -maxdepth 2 -name .git -type d -print -quit | grep -q .; then
+elif find "$REPO_ROOT/vendor/external" -mindepth 2 -maxdepth 2 -name .git -type d -print -quit | grep -q .; then
     say A3 FAIL "PDK submodule carries a .git directory (object store) instead of a gitfile"; rc=1
 else
     say A3 PASS "no .git metadata in vendor (submodule gitfiles excepted)"

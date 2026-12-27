@@ -1,9 +1,9 @@
 #!/bin/bash
 # tools/make-ihp-fixture.sh — ONLINE tool: trim IHP-Open-PDK to exactly the files
 # the first-chip example pins in vendor/src/rusteda/examples/first-chip/expected.json.
-# Product: vendor/pdk/ihp/ (committed) + hashes in vendor/pdk/ihp.sha256.
+# Product: vendor/external/pdk-ihp/ (committed) + hashes in vendor/external/pdk-ihp.sha256.
 # Offline machines use this fixture via PDK_ROOT pointing at a dir containing
-# an `ihp` symlink to vendor/pdk/ihp (verify.sh wires this up).
+# an `ihp` symlink to vendor/external/pdk-ihp (verify.sh wires this up).
 set -euo pipefail
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC="$REPO_ROOT/vendor/src/rusteda"
@@ -12,7 +12,7 @@ import json,sys
 print(json.load(open(sys.argv[1]))["processes"]["ihp"]["commit"])
 PY
 )
-OUT="$REPO_ROOT/vendor/pdk/ihp"
+OUT="$REPO_ROOT/vendor/external/pdk-ihp"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 echo "== sparse-clone IHP-Open-PDK@$COMMIT =="
@@ -41,6 +41,6 @@ while IFS= read -r f; do
     cp "$TMP/pdk/$src" "$OUT/$f"
 done <<< "$FILES"
 echo "== hash manifest =="
-( cd "$OUT" && shasum -a 256 $(find . -type f | sed 's|^\./||' | sort) ) > "$REPO_ROOT/vendor/pdk/ihp.sha256"
-cat "$REPO_ROOT/vendor/pdk/ihp.sha256"
+( cd "$OUT" && shasum -a 256 $(find . -type f | sed 's|^\./||' | sort) ) > "$REPO_ROOT/vendor/external/pdk-ihp.sha256"
+cat "$REPO_ROOT/vendor/external/pdk-ihp.sha256"
 echo "ihp fixture done: $OUT"

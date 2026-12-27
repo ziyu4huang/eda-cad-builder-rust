@@ -22,7 +22,7 @@ conventions proven in the sibling repo `../eda-cad-builder`:
 | `vendor/registry-<ws>/` | `cargo vendor` tree per workspace (cargo prunes a shared dir, so one dir per workspace); 8 built workspaces, ~2.9 GB |
 | `vendor/cfg/<ws>.txt` | verbatim `cargo vendor` source-replacement blocks; `tools/build.sh` generates each `.cargo/config.toml` (absolute `directory` paths) at build time |
 | `vendor/UNBUILT.txt` | the 6 source-only workspaces (no registry, not built, not audited by A2) |
-| `vendor/pdk/ihp/`, `vendor/external/pdk-sky130/rusteda-e7a6777d/` | git submodules: `../eda-cad-pdk-ihp`, and `../eda-cad-builder-pdk-sky130` (subdir `rusteda-e7a6777d/`, which also holds eda-cad-builder's volare tarballs): trimmed PDK fixtures (11 pinned files each) + `pdk.sha256` + first-chip samples |
+| `vendor/external/pdk-ihp/`, `vendor/external/pdk-sky130/rusteda-e7a6777d/` | git submodules: `../eda-cad-builder-pdk-ihp`, and `../eda-cad-builder-pdk-sky130` (subdir `rusteda-e7a6777d/`, which also holds eda-cad-builder's volare tarballs): trimmed PDK fixtures (11 pinned files each) + `pdk.sha256` + first-chip samples |
 | `vendor/pypkgs/` | wheels for the python harness (pytest, pyyaml) |
 | `output/stage/bin/` | built binaries (gitignored) |
 

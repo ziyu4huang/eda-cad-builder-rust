@@ -11,7 +11,7 @@ docker `--network none` GREEN for the minimal and the default-features (gpui) bu
 | Rust toolchain 1.100.0 | **rustup dist mirror** (`RUSTUP_DIST_SERVER`, e.g. `https://rsproxy.cn`). The offline environment has this mirror; we simulate it. Installed into the docker image / host rustup — **a cache, never committed to the repo.** | mirror only |
 | crates.io + git crates | `vendor/registry-<ws>/` (per-workspace `cargo vendor`, `.cargo/config.toml` generated at build time with absolute directory paths) → `--locked --offline` | never |
 | RustEDA suite + 13 modules | `vendor/src/rusteda/` at the pins in `vendor/MANIFEST.txt`, `.git` stripped | never |
-| PDK fixtures | git submodules of sibling repos: `vendor/pdk/ihp` (`../eda-cad-pdk-ihp`), `vendor/external/pdk-sky130` (`../eda-cad-builder-pdk-sky130`, subdir `rusteda-e7a6777d/`) | never |
+| PDK fixtures | git submodules of sibling repos: `vendor/external/pdk-ihp` (`../eda-cad-builder-pdk-ihp`), `vendor/external/pdk-sky130` (`../eda-cad-builder-pdk-sky130`, subdir `rusteda-e7a6777d/`) | never |
 | System libs (Linux) | docker image phase 1 (apt) — build chain, python3.11 (`tomllib`), gpui's wayland/X11/xkb/fontconfig stack | image build only |
 
 Only these steps ever touch the network, all on a networked machine:

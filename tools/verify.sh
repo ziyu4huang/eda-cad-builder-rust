@@ -25,7 +25,7 @@ PDK_TMP=$(mktemp -d)
 trap 'rm -rf "$PDK_TMP"' EXIT
 # Discovery requires the canonical child to be NAMED ihp-sg13g2; an extra `ihp`
 # symlink would canonicalize to the same dir and poison the visited-set first.
-ln -sfn "$REPO_ROOT/vendor/pdk/ihp/pdk" "$PDK_TMP/ihp-sg13g2"
+ln -sfn "$REPO_ROOT/vendor/external/pdk-ihp/pdk" "$PDK_TMP/ihp-sg13g2"
 # SKY130A likewise: the discovery child must be NAMED sky130A (Pdk::name()).
 ln -sfn "$REPO_ROOT/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk" "$PDK_TMP/sky130A"
 export PDK_ROOT="$PDK_TMP"
@@ -70,7 +70,7 @@ else
 fi
 
 # --- G6 / G7: PDK fixture integrity (hash pins from expected.json) -------------
-# G6 = IHP (sibling repo eda-cad-pdk-ihp), G7 = SKY130A (sibling repo
+# G6 = IHP (sibling repo eda-cad-builder-pdk-ihp), G7 = SKY130A (sibling repo
 # eda-cad-builder-pdk-sky130, subdir rusteda-e7a6777d/); both are git submodules.
 pdk_hash_check() { # $1 process key (ihp|sky130), $2 gate id, $3 fixture dir
     python3 - "$1" "$3" > "$OUT/pdk-hash-check-$1.txt" 2>&1 <<'PY'
@@ -97,7 +97,7 @@ PY
         verdict "$2" FAIL "$(head -c 200 "$OUT/pdk-hash-check-$1.txt")"
     fi
 }
-pdk_hash_check ihp G6-pdk-fixture "$REPO_ROOT/vendor/pdk/ihp/pdk"
+pdk_hash_check ihp G6-pdk-fixture "$REPO_ROOT/vendor/external/pdk-ihp/pdk"
 pdk_hash_check sky130 G7-sky130-pdk-fixture "$REPO_ROOT/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk"
 
 # --- G4: IHP counter run, positive control -------------------------------------

@@ -1,6 +1,6 @@
-[submodule "vendor/pdk/ihp"]
-	path = vendor/pdk/ihp
-	url = ../eda-cad-pdk-ihp
+[submodule "vendor/external/pdk-ihp"]
+	path = vendor/external/pdk-ihp
+	url = ../eda-cad-builder-pdk-ihp
 [submodule "vendor/external/pdk-sky130"]
 	path = vendor/external/pdk-sky130
 	url = ../eda-cad-builder-pdk-sky130

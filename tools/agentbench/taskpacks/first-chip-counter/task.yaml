@@ -1,10 +1,10 @@
 name: first-chip-counter
 suite: rusteda (vendored @ vendor/src/rusteda)
-pdk: ihp-sg13g2 (shared repo eda-cad-pdk-ihp, submodule vendor/pdk/ihp)
+pdk: ihp-sg13g2 (shared repo eda-cad-builder-pdk-ihp, submodule vendor/external/pdk-ihp)
 
 brief: |
   Take the counter design (counter.sv / counter.sdc from the shared sample repo,
-  vendor/pdk/ihp/samples/first-chip) through the RustEDA native flow to GDS.
+  vendor/external/pdk-ihp/samples/first-chip) through the RustEDA native flow to GDS.
 
 workdir_contract:
   writable: solution/          # agent edits ONLY here (design.json today)
