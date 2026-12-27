@@ -76,6 +76,12 @@ mods=$(find "$REPO_ROOT/vendor/src/rusteda/modules" -maxdepth 1 -mindepth 1 -typ
 # gitlink). The url must be relative so the eda-cad-builder-* family resolves from one
 # clone — on GitHub or from a local mirror (rule 2).
 a6_bad=""
+if [ ! -e "$REPO_ROOT/.git" ]; then
+    # Offline copy shape (docker volume, tar/bundle carry): no git metadata, so there is no
+    # gitlink to check. The fixtures' CONTENT is still proven by verify.sh G6/G7 hashes; the
+    # pins are audited on the git checkout. Not a failure (same policy as the sibling audit).
+    say A6 SKIP "no .git in this tree (offline copy); submodule pins audited on the git checkout"
+else
 while read -r key sm_path; do
     name=${key#submodule.}; name=${name%.path}
     url=$(git -C "$REPO_ROOT" config -f "$REPO_ROOT/.gitmodules" --get "submodule.$name.url")
@@ -96,6 +102,7 @@ if [ -z "$a6_bad" ]; then
     say A6 PASS "submodules at pin + relative urls:$(git -C "$REPO_ROOT" submodule status | awk '{printf " %s@%s", $2, substr($1,1,8)}')"
 else
     say A6 FAIL "$a6_bad"; rc=1
+fi
 fi
 
 echo "audit-offline: rc=$rc"
