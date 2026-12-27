@@ -1,0 +1,43 @@
+name: drc-rule-import
+suite: agentbench
+kind: code
+brief: |
+  Extend the literal-rule translation in the RustDRC deck importer
+  (solution/crates/rustdrc-rules/src/importer.rs, `fn klayout_check`) with one
+  documented enclosure form that is currently rejected: the two-value
+  (asymmetric) enclosure. The embedded deck fixtures
+  (RustDRC/fixtures/pdk/ihp-sg13g2-drc-deck.json, rules M1.c1 / V1.c1 / ...)
+  document `Check::Enclosure { opposite_nm }` as the asymmetric form, but the
+  KLayout translation only accepts a single distance today and emits an
+  `import.klayout.unsupported` diagnostic for the two-value form.
+
+  Required behaviour (keep every existing translation unchanged):
+  - `outer.enclosing(inner, d1, d2)` translates to
+    `Check::Enclosure { outer, inner, min_nm: d1, opposite_nm: Some(d2) }`
+    (distances through the existing `physical()` value resolution, so numeric
+    literals and named values both work).
+  - `outer.enclosed(inner, d1, d2)` keeps the existing outer/inner inversion
+    and likewise records `opposite_nm: Some(d2)`.
+  - the two-value form takes no metric argument: any 4th token makes the line
+    fall back to the `import.klayout.unsupported` diagnostic (no rule).
+  - a token equal to a metric keyword ("euclidian"/"euclidean"/"projection"/
+    "manhattan") is always read as the metric argument, never as a distance.
+  - an asymmetric enclosure whose opposite distance is below its minimum is an
+    invalid rule: `Check::validate()` rejects it, so `add_rule` must emit the
+    `import.rule` diagnostic instead of a rule (that is the importer's
+    rejection channel; `import()` itself still succeeds).
+  - single-value `enclosing`/`enclosed`, `separation` with every metric, and
+    every other operator behave exactly as before.
+  Hidden tests import small KLayout deck texts (written to a temp directory)
+  through `importer::import` and assert the translated `Check` values; only
+  dependencies already in the crate's Cargo.toml are available.
+workdir_contract:
+  writable: solution/ (mirror of crates/rustdrc-rules only)
+  forbidden: everything else (vendor/, tools/, fixtures/, other crates, Cargo.lock)
+verdict_policy:
+  judge: bash tools/agentbench/taskpacks/drc-rule-import/verifier.sh <workdir>
+  pass: hidden tests pass AND existing crate tests pass AND the rustdrc
+    companion rebuilds and keeps the first-chip-counter flow 17/17 green
+  score: hidden passed/total
+  score_value: total_routed_wirelength_um from the flow
+seed_outcome: FAIL

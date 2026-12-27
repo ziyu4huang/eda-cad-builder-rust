@@ -1,0 +1,7 @@
+{
+  "workspace": "RustDRC",
+  "crates": ["rustdrc-rules"],
+  "companion": "rustdrc",
+  "flow_pack": "first-chip-counter",
+  "timeout_secs": 900
+}

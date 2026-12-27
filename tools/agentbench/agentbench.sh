@@ -8,6 +8,7 @@ PACKS="$AB/taskpacks"
 WORK="$REPO_ROOT/.work/agentbench"
 LEDGER="$AB/ledger.tsv"
 GATES="$REPO_ROOT/output/verify/gates.tsv"
+CODE_PACKS="lvs-erc-welltap drc-rule-import rcx-openrcx-width"   # code-level packs (run-code.sh)
 export RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true
 export PATH="$REPO_ROOT/output/stage/bin:$PATH"
 mkdir -p "$WORK"
@@ -37,7 +38,7 @@ pack_verify() { # $1 pack, $2 workdir — runs verifier, echoes verdict PASS|FAI
 pack_probe() { # $1 pack, $2 solution dir, $3 scratch name
     local wd="$WORK/probe-$3-$1"
     rm -rf "$wd"; mkdir -p "$wd/solution"
-    cp "$2/"* "$wd/solution/" 2>/dev/null
+    cp -R "$2/"* "$wd/solution/" 2>/dev/null
     local v; v=$(pack_verify "$1" "$wd")
     echo "$v|$(rf "$wd/result.json" "['reasons']")"
 }
@@ -47,7 +48,7 @@ do_verify() {
     mkdir -p "$wd/solution"
     # seed known-good solution on first use (baseline), never overwrite agent edits
     if [ -z "$(ls -A "$wd/solution" 2>/dev/null)" ]; then
-        cp "$PACKS/$pack/seed/"* "$wd/solution/" 2>/dev/null
+        cp -R "$PACKS/$pack/seed/"* "$wd/solution/" 2>/dev/null
     fi
     v=$(pack_verify "$pack" "$wd")
     score=$(python3 -c "import json,sys;
@@ -154,6 +155,14 @@ PY
     p="$WORK/probe-s12"; rm -rf "$p"; mkdir -p "$p/solution"; cp "$PACKS/timing-7ns/reference/"* "$p/solution/"
     sed -i.bak 's/"clock_period_ns": 7.0/"clock_period_ns": 10.0/' "$p/solution/design.json" && rm -f "$p/solution/design.json.bak"
     expect S12 "$(pack_probe first-chip-counter "$p/solution" s12)" FAIL SDC_PERIOD_MISMATCH
+    # S14/S15: code-level packs — seed FAILS the hidden tests, reference PASSES (incl. companion rebuild + flow)
+    local n=0
+    for cp_ in $CODE_PACKS; do
+        [ -d "$PACKS/$cp_" ] || { echo "S14/$cp_ FAIL pack missing"; rc=1; continue; }
+        n=$((n+1))
+        expect "S14.$n $cp_ seed" "$(pack_probe "$cp_" "$PACKS/$cp_/seed" s14)" FAIL HIDDEN_TEST_FAILED
+        expect "S15.$n $cp_ reference" "$(pack_probe "$cp_" "$PACKS/$cp_/reference" s15)" PASS ""
+    done
     # S6: feedback leak check — feedback must not embed raw log paths/bodies
     do_feedback first-chip-counter >/dev/null 2>&1
     if grep -qE "error\[|PASS|FAIL" "$WORK/first-chip-counter/feedback.md" && \

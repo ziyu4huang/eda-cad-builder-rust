@@ -39,7 +39,7 @@ FEATURES=default tools/build.sh   # same, keeping default features (gpui GUI; ma
 tools/verify.sh         # 16 gates -> output/verify/gates.tsv
 tools/verify-gates.sh count
 tools/audit-offline.sh  # A1 tree · A2 fetch --offline per vendored ws (isolated CARGO_HOME) · A3 no .git · A4 pins · A5 nothing silently skipped · A6 submodules at pin
-tools/agentbench/agentbench.sh selfcheck   # 17 controls on the judge (pos/neg, tamper, F1 guard, digest stability)
+tools/agentbench/agentbench.sh selfcheck   # 23 controls: pos/neg, tamper, F1 guard, digest stability, code-pack seed/reference
 ```
 
 Linux proof in docker (`--network none`), see [docs/offline.md](docs/offline.md) §3:

@@ -1,0 +1,42 @@
+name: lvs-erc-welltap
+suite: agentbench
+kind: code
+brief: |
+  Add a new electrical-rule-check class to the RustLVS ERC crate
+  (solution/crates/rustlvs-erc/src/lib.rs): a MOSFET well-tap / bulk strap
+  whose bulk net is not tied to any power or ground rail is currently a blind
+  spot - its own D/S pins make the net look driven, so neither FloatingBulk
+  nor FloatingMosGate fires for it.
+
+  Public API change (keep every existing name and behaviour):
+  - add variant `FloatingWellTap` to `pub enum IssueKind` (serde must keep the
+    default variant-name serialization, i.e. the JSON string is
+    "FloatingWellTap" exactly like the existing kinds, e.g. "FloatingMosGate";
+    do NOT add a serde rename_all to IssueKind).
+  - extend the MOSFET loop in `pub fn check`: a device is a well-tap when its
+    gate pin and bulk pin sit on the same net (`device.pin("G") ==
+    device.pin("B")`, both `Some`). If that bulk net's connectivity group has
+    no power rail and no ground rail (the same test the existing classes use:
+    `group.power.is_empty() && group.ground.is_empty()`), report
+    `IssueKind::FloatingWellTap` with `Severity::Error`, the flattened cell
+    name, `device: Some(device.name)`, `pin: Some("B")`, `net: Some(net name)`,
+    empty `rails` and the device location - i.e. build it with the existing
+    `issue(...)` helper and push it through `add(...)` so the
+    `max_diagnostics` limit is still honoured. Message style like the other
+    classes, e.g. "{device} well tap on {net} is not tied to a rail".
+  - the check is additive: a gate-tied tap whose bulk net carries the opposite
+    rail must still be reported as WrongBulkRail only, and a device whose gate
+    is not tied to its bulk keeps the existing FloatingBulk / WrongBulkRail
+    behaviour untouched. Gate==bulk taps on a real rail must NOT be reported.
+  Hidden tests parse small SPICE decks with `rustlvs_netlist::parse_spice`
+  (only dependencies already in the crate's Cargo.toml are available).
+workdir_contract:
+  writable: solution/ (mirror of crates/rustlvs-erc only)
+  forbidden: everything else (vendor/, tools/, other crates, Cargo.lock)
+verdict_policy:
+  judge: bash tools/agentbench/taskpacks/lvs-erc-welltap/verifier.sh <workdir>
+  pass: hidden tests pass AND existing crate tests pass AND the rustlvs
+    companion rebuilds and keeps the first-chip-counter flow 17/17 green
+  score: hidden passed/total
+  score_value: total_routed_wirelength_um from the flow
+seed_outcome: FAIL

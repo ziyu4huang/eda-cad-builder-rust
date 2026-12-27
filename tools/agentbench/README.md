@@ -52,6 +52,39 @@ The ledger notes column carries `wl=` and `norm=` for every row.
 `reference/` (where present) is a known-good solution used by selfcheck only — never copied into
 the agent workdir. `hidden/` is never copied either.
 
+## Code-level packs (Loop B v2)
+
+`run-code.sh <workdir> <expect.json>` — the agent edits **Rust source** in `solution/`, a mirror
+of one module workspace's crate dir(s) (`solution/crates/<crate>/src/…`). Flow:
+
+1. stage a private copy of `vendor/src/rusteda/modules/<workspace>` (no `target/`, `.work`,
+   `.cargo`; sibling modules symlinked because crates have cross-module path deps);
+2. overlay `solution/` — only paths under the task's crate dirs are accepted
+   (`SOLUTION_PATH_FORBIDDEN`); `Cargo.lock` is never regenerated (`--locked`), so a new
+   dependency is a build failure by construction;
+3. copy `hidden/tests/<crate>/*.rs` into the staged crate's `tests/` (never visible to the agent);
+4. `cargo test --locked --offline -p <crates>` — hidden tests **and** the crate's existing tests
+   must pass (`HIDDEN_TEST_FAILED`, `REGRESSION_TEST_FAILED`; `BUILD_FAILED` only for compile /
+   manifest errors);
+5. when the pack names a `companion`: rebuild that binary from the agent's tree and run the
+   flow pack with `tools.<companion>` pointed at it — the change must keep the flow 17/17
+   (`COMPANION_BUILD_FAILED`, `COMPANION_SMOKE`, `FLOW_<pack>: …`);
+6. `result.json`: `score = "<hidden passed>/<hidden total> hidden"`, `score_value` = flow
+   wirelength (or null), `norm_sha256` = **sha256 of the solution sources** (code↔verdict binding),
+   `metrics.tests` = per test-binary passed/failed, `failed_tests` names.
+
+Measured on this host (18 cores): cold `cargo test --no-run` of a small workspace ≈ 9 s, warm
+≈ 5 s, companion release rebuild ≈ 20 s; a code-pack verify runs in well under a minute warm.
+
+| pack | workspace / crate | companion + flow | task |
+|---|---|---|---|
+| `lvs-erc-welltap` | RustLVS / `rustlvs-erc` | `rustlvs` + first-chip-counter | new ERC class (`IssueKind` + `check`) |
+| `drc-rule-import` | RustDRC / `rustdrc-rules` | `rustdrc` + first-chip-counter | one more literal-rule form in the deck importer |
+| `rcx-openrcx-width` | RustRCX / `rustrcx-profile` | — (library used inside rustroad) | OpenRCX width-table parser edge case |
+
+Each pack: `seed/` = unmodified crate (FAILS hidden tests), `reference/` = implemented (PASS).
+Selfcheck asserts both for every code pack.
+
 ## Workdir
 
 `.work/agentbench/<name>/` — `solution/` (agent-writable), `out/` (fresh verifier run each
@@ -68,7 +101,7 @@ attempt), `feedback.md` (whitelist-filtered).
 ## Commands
 
 ```bash
-tools/agentbench/agentbench.sh selfcheck            # 17 controls (pos/neg, tamper, F1 guard, digest stability)
+tools/agentbench/agentbench.sh selfcheck            # 23 controls (pos/neg, tamper, F1 guard, digest stability, code packs)
 tools/agentbench/agentbench.sh verify <pack>        # seed (first use) + verify + ledger row
 tools/agentbench/agentbench.sh feedback <pack>      # whitelist-filtered feedback.md
 tools/agentbench/agentbench.sh report               # ledger tail + score-vs-commit table

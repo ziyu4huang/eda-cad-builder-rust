@@ -1,0 +1,7 @@
+{
+  "workspace": "RustLVS",
+  "crates": ["rustlvs-erc"],
+  "companion": "rustlvs",
+  "flow_pack": "first-chip-counter",
+  "timeout_secs": 900
+}

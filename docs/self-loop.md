@@ -4,7 +4,7 @@ Mirrors `../eda-cad-builder` Phase 10/11 with the same invariants, scaled to thi
 suite: receipt-driven verdicts, validity gate before score, scores bound to commits.
 
 ## Loop A — toolchain loop
-`tools/verify.sh` (16 gates) + `tools/agentbench/agentbench.sh selfcheck` (17 controls)
+`tools/verify.sh` (16 gates) + `tools/agentbench/agentbench.sh selfcheck` (23 controls)
 are the regression three-piece. A failure → fix `tools/` or flow wiring → rerun.
 Every gate claims a positive control (G4: IHP counter 17/17 + GDS) and a negative
 control (G5: `--skip lec` must produce `[PARTIAL]`/exit 1; S3 selfcheck: a tampered
@@ -29,6 +29,15 @@ from scratch → receipt metrics → feedback.md (whitelist) → next round
   with `wl=<routed wirelength µm>` (ranking among passing solutions, lower is better) and
   `norm=<outcome digest>` (timings/paths removed, stable across reruns) — the score↔commit
   binding that makes toolchain↔score changes measurable.
+- **code-level packs (Loop B v2)** — `run-code.sh`: the agent edits Rust in a mirror of one
+  crate; hidden tests + the crate's existing tests run `--locked --offline`; when the pack names
+  a companion it is rebuilt from the agent's tree and the first-chip flow must stay 17/17 with
+  `tools.<companion>` pointing at it. `norm` = sha256 of the solution sources (code↔verdict
+  binding). Packs (seed FAILS, reference PASSES — both asserted by selfcheck):
+  `lvs-erc-welltap` (RustLVS/rustlvs-erc: new `IssueKind::FloatingWellTap`; companion rustlvs),
+  `drc-rule-import` (RustDRC/rustdrc-rules: two-value enclosure form; companion rustdrc),
+  `rcx-openrcx-width` (RustRCX/rustrcx-profile: WIDTH Table hardening; library only, no flow).
+  Cold ≈ 90–150 s, warm ≈ 40–80 s per verify on 18 cores.
 
 ## Round protocol (as run today)
 1. `agentbench.sh verify <pack>` — seeded baseline row (PASS for positive packs; the
@@ -37,7 +46,7 @@ from scratch → receipt metrics → feedback.md (whitelist) → next round
 3. Dispatch an agent (name `round<N>-…`) with brief + whitelist feedback; agent
    edits `solution/` only.
 4. Re-verify; ledger row; repeat.
-5. `agentbench.sh selfcheck` must be green (17 controls) before any score is counted.
+5. `agentbench.sh selfcheck` must be green (23 controls) before any score is counted.
 
 ## Round log
 | Round | Agent | Pack | Verdict | Finding |

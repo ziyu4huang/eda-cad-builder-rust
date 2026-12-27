@@ -196,10 +196,13 @@ Order of value: make the benchmark **discriminate** before making it broader.
 - **W2 F1 upstream.** **Done:** [lab-emi/RustEDA#7](https://github.com/lab-emi/RustEDA/issues/7)
   with the §2.2 analysis. F2 was a misread of `check.py`'s rtl-mutation arm (§2.1) — closed, no
   issue. Vendored tree stays at pin; owner decision: **no local patch**, the verifier guards.
-- **W3 Loop B v2 — code-level taskpacks.** Contract: agent works in a copy of one module
-  workspace; verifier restores `tests/` + hidden tests, `cargo test -p <crate> --locked
-  --offline`, rebuilds the companion, reruns the flow, judges receipt. Start with §7 #1–#3
-  (LVS/DRC/RCX, <5 min cold). Measure real build times first.
+- **W3 Loop B v2 — code-level taskpacks.** **Done 2026-12-27** — measured cold `cargo test --no-run`
+  of a small workspace ≈ 9 s; `tools/agentbench/run-code.sh` stages the workspace (sibling modules
+  symlinked for cross-module path deps), overlays `solution/` restricted to the task's crate dirs,
+  injects hidden tests, runs hidden + existing tests `--locked --offline`, rebuilds the companion and
+  re-runs the flow with `tools.<companion>` overridden; `norm` = solution source sha256. Packs:
+  `lvs-erc-welltap` (3/5→5/5 hidden, flow 17/17), `drc-rule-import` (1/3→3/3, flow 17/17),
+  `rcx-openrcx-width` (1/3→3/3, library only). Selfcheck 23 controls.
 - **W4 Hygiene.** Sparse-checkout `pdk-sky130` to `rusteda-e7a6777d/` (438 MB → ~50 MB) in the
   init path + audit; fix `docs/self-loop.md` §Shared data (stale commit, missing sky130, defer to
   `offline.md §1b`); optional GitHub Actions CI = `audit-offline.sh` + `verify-gates.sh count`

@@ -1,0 +1,41 @@
+name: rcx-openrcx-width
+suite: agentbench
+kind: code
+brief: |
+  Harden the OpenRCX WIDTH Table parsing in the RustRCX profile crate
+  (solution/crates/rustrcx-profile/src/openrcx_rules.rs, `parse_openrcx_rules`).
+  Today the declared entry count in `WIDTH Table <n> entries: ...` is parsed
+  but silently ignored, and a trailing `#` comment on the WIDTH Table line
+  makes the whole deck fail with `ProfileError::Invalid` (the `#` is fed to
+  `parse_f64`).
+
+  Required behaviour (keep every other parse path, including the existing
+  `DIST`/`END DIST` handling and the in-file unit tests, unchanged):
+  - a trailing `# ...` comment after the widths on the WIDTH Table line is
+    ignored (`WIDTH Table 2 entries: 0.42 0.16 # m1 calibration points`
+    parses to widths [0.42, 0.16]); text after `#` is dropped before the
+    float list is parsed.
+  - the declared count becomes authoritative: the number of parsed widths
+    must equal the declared count, otherwise return
+    `Err(ProfileError::Invalid(...))` whose message mentions "WIDTH Table"
+    (a corrupt/truncated table is rejected, not silently truncated). This
+    covers both too-few and too-many entries.
+  - `WIDTH Table 0 entries:` with an empty list stays legal and contributes
+    nothing; a metal without a usable WIDTH Table still gets its width
+    registered by a later `DIST count ... width ...` block, exactly as today.
+  - single-width tables (`WIDTH Table 1 entries: 0.16`) keep parsing and the
+    existing `default_width` / `default_context` / `isolated_side_cap`
+    accessors behave unchanged.
+  No companion/flow for this pack: the first-chip-counter flow's extract step
+  runs `rustroad`, which uses rustrcx as a library, so no binary rebuilt from
+  this workspace can be wired into the flow via `tools.<name>` - the verdict
+  is the hidden + existing test run only.
+workdir_contract:
+  writable: solution/ (mirror of crates/rustrcx-profile only)
+  forbidden: everything else (vendor/, tools/, other crates, Cargo.lock)
+verdict_policy:
+  judge: bash tools/agentbench/taskpacks/rcx-openrcx-width/verifier.sh <workdir>
+  pass: hidden tests pass AND existing crate tests pass
+  score: hidden passed/total
+  score_value: null (no flow step is exercised by this pack)
+seed_outcome: FAIL

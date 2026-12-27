@@ -1,0 +1,5 @@
+{
+  "workspace": "RustRCX",
+  "crates": ["rustrcx-profile"],
+  "timeout_secs": 900
+}
