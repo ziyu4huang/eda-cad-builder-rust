@@ -1,6 +1,6 @@
 # Offline contract and proofs — eda-cad-builder-rust
 
-_Status 2026-12-27: macOS arm64 GREEN (16/16 gates, audit A1–A4, selfcheck 7/7); Linux arm64
+_Status 2026-12-27: macOS arm64 GREEN (16/16 gates, audit A1–A6, selfcheck 7/7); Linux arm64
 docker `--network none` GREEN for the minimal and the default-features (gpui) build — see
 `_builds/linux-offline.log` of the run bound to this commit._
 
@@ -11,12 +11,51 @@ docker `--network none` GREEN for the minimal and the default-features (gpui) bu
 | Rust toolchain 1.100.0 | **rustup dist mirror** (`RUSTUP_DIST_SERVER`, e.g. `https://rsproxy.cn`). The offline environment has this mirror; we simulate it. Installed into the docker image / host rustup — **a cache, never committed to the repo.** | mirror only |
 | crates.io + git crates | `vendor/registry-<ws>/` (per-workspace `cargo vendor`, `.cargo/config.toml` generated at build time with absolute directory paths) → `--locked --offline` | never |
 | RustEDA suite + 13 modules | `vendor/src/rusteda/` at the pins in `vendor/MANIFEST.txt`, `.git` stripped | never |
-| PDK fixtures | git submodules of sibling repos: `vendor/external/pdk-ihp` (`../eda-cad-builder-pdk-ihp`), `vendor/external/pdk-sky130` (`../eda-cad-builder-pdk-sky130`, subdir `rusteda-e7a6777d/`) | never |
+| PDK fixtures | git submodules of sibling repos (§1b): `vendor/external/pdk-ihp` (`../eda-cad-builder-pdk-ihp`), `vendor/external/pdk-sky130` (`../eda-cad-builder-pdk-sky130`, subdir `rusteda-e7a6777d/`) | never |
 | System libs (Linux) | docker image phase 1 (apt) — build chain, python3.11 (`tomllib`), gpui's wayland/X11/xkb/fontconfig stack | image build only |
 
 Only these steps ever touch the network, all on a networked machine:
 `tools/vendor.sh`, `tools/make-ihp-fixture.sh`, `tools/make-sky130-fixture.sh`,
 `tools/docker/make-linux-image.sh` (phase 1).
+
+## 1b. Shared PDK repos (git submodules)
+
+**Decision (2026-12-27): PDK data lives in sibling repos consumed as git submodules — by this
+repo *and* by [eda-cad-builder](https://github.com/ziyu4huang/eda-cad-builder).** The normative
+contract is eda-cad-builder's `docs/external-repos.md` §0/§2; this section is the rust-side
+summary plus the rules that keep the two cores consistent.
+
+| PDK repo (`eda-cad-builder-pdk-<name>`) | submodule path (both cores) | what this repo reads | gate |
+|---|---|---|---|
+| `eda-cad-builder-pdk-ihp` | `vendor/external/pdk-ihp` | repo root (`pdk/`, `samples/first-chip/`) | G6 |
+| `eda-cad-builder-pdk-sky130` | `vendor/external/pdk-sky130` | subdir `rusteda-e7a6777d/` only (eda-cad-builder reads `tarballs/`) | G7 |
+
+Rules:
+
+1. **One PDK, one repo — never fork a PDK repo per consumer.** Different upstream builds of the
+   same PDK coexist as top-level subdirectories of the one repo (sky130: `tarballs/` = volare
+   `c6d73a35` for eda-cad-builder, `rusteda-e7a6777d/` = Ciel/open_pdks `e7a6777d` for us; LEF
+   hashes differ, they are **not** interchangeable).
+2. **Submodule URLs are relative** (`url = ../eda-cad-builder-pdk-<name>` in `.gitmodules`) so the
+   whole `eda-cad-builder-*` family resolves from one clone — on GitHub or from a local mirror.
+   New externals follow `eda-cad-builder-<kind>-<name>` and the path `vendor/external/<kind>-<name>`.
+3. **Both cores pin the same commit** of a shared PDK repo (one bundle, one SHA, both audits).
+   The pin is the gitlink (`.gitmodules` + `git add vendor/external/<name>`); eda-cad-builder
+   additionally mirrors it in `vendor/EXTERNAL.txt`, cross-checked by its `tools/audit-offline.sh`.
+   Our `tools/audit-offline.sh` **A6** checks every submodule is a gitlink, initialized, checked
+   out at exactly the pin, and declared with a relative url; `tools/verify.sh` G6/G7 prove the
+   content against the per-file sha256 pins in `expected.json`.
+4. **Never commit from inside `vendor/external/<name>/`** — detached HEAD, and the submodule's
+   remote may point at a local sibling clone rather than GitHub. Edit the sibling repo
+   (`../eda-cad-builder-pdk-<name>`), push from there, then bump the gitlink in **every** consumer
+   and run each consumer's audit + verify (here: `tools/audit-offline.sh`, `tools/verify.sh` G6/G7).
+5. **Offline machines:** carry each sibling as a `git bundle`/tar, then
+   `git submodule update --init vendor/external/<name>` (if the superproject's origin is a local
+   path, add `-c protocol.file.allow=always`). `tools/verify.sh` refuses to run on an
+   uninitialized (empty) submodule and prints the remedy — a forgotten `--recurse-submodules`
+   must surface as that message, not as 16 MISSING/FAIL gates.
+6. GitHub's *Download ZIP* of either core contains **no** submodule content — by design (the data
+   is hundreds of MB); use `git clone --recurse-submodules`.
 
 ## 2. Builds
 

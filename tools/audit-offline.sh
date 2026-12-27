@@ -5,6 +5,8 @@
 #  A3 no .git metadata anywhere in vendor (no hidden network dependency)
 #  A4 git-tracked sources match MANIFEST.txt pins (count check)
 #  A5 every workspace is either vendored (registry dir) or declared source-only (vendor/UNBUILT.txt)
+#  A6 every .gitmodules submodule is a gitlink in the index, initialized, checked out at
+#     exactly the pinned commit, and declared with a RELATIVE url (docs/offline.md §1b)
 set -uo pipefail
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 export RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true
@@ -68,6 +70,33 @@ fi
 pins=$(grep -c '^submodule ' "$REPO_ROOT/vendor/MANIFEST.txt" || true)
 mods=$(find "$REPO_ROOT/vendor/src/rusteda/modules" -maxdepth 1 -mindepth 1 -type d | wc -l | tr -d ' ')
 [ "$pins" -eq "$mods" ] && say A4 PASS "MANIFEST pins=$pins == modules=$mods" || { say A4 FAIL "pins=$pins modules=$mods"; rc=1; }
+
+# A6 — shared PDK submodules (docs/offline.md §1b). `git submodule status` prefixes each
+# entry with ' ' (at the pin), '-' (not initialized) or '+' (checkout differs from the
+# gitlink). The url must be relative so the eda-cad-builder-* family resolves from one
+# clone — on GitHub or from a local mirror (rule 2).
+a6_bad=""
+while read -r key sm_path; do
+    name=${key#submodule.}; name=${name%.path}
+    url=$(git -C "$REPO_ROOT" config -f "$REPO_ROOT/.gitmodules" --get "submodule.$name.url")
+    mode=$(git -C "$REPO_ROOT" ls-files -s -- "$sm_path" | awk '{print $1}')
+    [ "$mode" = "160000" ] || a6_bad="$a6_bad $sm_path(not a gitlink: mode=${mode:-untracked})"
+    st=$(git -C "$REPO_ROOT" submodule status -- "$sm_path" 2>/dev/null)
+    st=${st:-"? (unregistered)"}
+    case "$st" in
+        ' '*) ;;
+        *)  a6_bad="$a6_bad $sm_path(${st%% *})" ;;
+    esac
+    case "$url" in
+        ../*) ;;
+        *)  a6_bad="$a6_bad $sm_path(url must be relative: $url)" ;;
+    esac
+done < <(git -C "$REPO_ROOT" config -f "$REPO_ROOT/.gitmodules" --get-regexp '^submodule\..*\.path$')
+if [ -z "$a6_bad" ]; then
+    say A6 PASS "submodules at pin + relative urls:$(git -C "$REPO_ROOT" submodule status | awk '{printf " %s@%s", $2, substr($1,1,8)}')"
+else
+    say A6 FAIL "$a6_bad"; rc=1
+fi
 
 echo "audit-offline: rc=$rc"
 exit "$rc"

@@ -20,6 +20,25 @@ verdict() { # $1 gate id, $2 pass|fail, $3 detail (single line)
     echo "[$1] $2 — $3"
 }
 
+# --- Submodule guard (docs/offline.md §1b) --------------------------------------
+# PDK data lives in sibling repos consumed as git submodules. An uninitialized
+# submodule is an EMPTY directory: G6/G7 would report every file MISSING and
+# G4/G5/G8 would fail for the same hidden cause. Fail fast with the remedy.
+cd "$REPO_ROOT"
+for sm in vendor/external/pdk-ihp vendor/external/pdk-sky130; do
+    if [ ! -e "$sm/.git" ] || [ -z "$(ls -A "$sm" 2>/dev/null | grep -v '^\.git$')" ]; then
+        echo "FATAL: git submodule $sm is not initialized (empty checkout) — nothing to verify." >&2
+        echo "  networked:        git submodule update --init $sm" >&2
+        echo "  local sibling:    git -c protocol.file.allow=always submodule update --init $sm" >&2
+        echo "  offline:          carry the sibling repo as a git bundle/tar first (docs/offline.md §1b)" >&2
+        exit 2
+    fi
+    st=$(git submodule status -- "$sm" 2>/dev/null)
+    case "$st" in
+        +*) echo "WARNING: $sm checked out at a different commit than the gitlink pin ($st)" >&2 ;;
+    esac
+done
+
 # --- PDK fixture wiring -------------------------------------------------------
 PDK_TMP=$(mktemp -d)
 trap 'rm -rf "$PDK_TMP"' EXIT
