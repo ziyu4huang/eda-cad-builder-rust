@@ -155,6 +155,10 @@ PY
     p="$WORK/probe-s12"; rm -rf "$p"; mkdir -p "$p/solution"; cp "$PACKS/timing-7ns/reference/"* "$p/solution/"
     sed -i.bak 's/"clock_period_ns": 7.0/"clock_period_ns": 10.0/' "$p/solution/design.json" && rm -f "$p/solution/design.json.bak"
     expect S12 "$(pack_probe first-chip-counter "$p/solution" s12)" FAIL SDC_PERIOD_MISMATCH
+    # S16: rtl-sim — functional oracle (hidden RustSim testbench): seed fails the sim assertion, reference passes,
+    #     and dropping the simulation block (no sim step) is rejected
+    expect S16a "$(pack_probe rtl-sim "$PACKS/rtl-sim/seed" s16a)" FAIL STEP_MISSING_OR_FAILED
+    expect S16b "$(pack_probe rtl-sim "$PACKS/rtl-sim/reference" s16b)" PASS ""
     # S14/S15: code-level packs — seed FAILS the hidden tests, reference PASSES (incl. companion rebuild + flow)
     local n=0
     for cp_ in $CODE_PACKS; do

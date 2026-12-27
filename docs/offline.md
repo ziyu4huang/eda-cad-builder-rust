@@ -1,6 +1,6 @@
 # Offline contract and proofs — eda-cad-builder-rust
 
-_Status 2026-12-27: macOS arm64 GREEN (16/16 gates, audit A1–A6, selfcheck 7/7); Linux arm64
+_Status 2026-12-27: macOS arm64 GREEN (all gates green, audit A1–A6, selfcheck green); Linux arm64
 docker `--network none` GREEN for the minimal and the default-features (gpui) build — see
 `_builds/linux-offline.log` of the run bound to this commit._
 
@@ -77,7 +77,7 @@ MetalToolchain`, 839 MB, Xcode 27.3 → Metal Toolchain 27C47) — an environmen
 rust toolchain, never part of the repo. Before it was installed the build failed with
 `cargo::error=metal shader compilation failed: cannot execute tool 'metal' due to missing
 Metal Toolchain` (`_builds/macos-gpui.log`). After installing: `FEATURES=default
-tools/build.sh` EXIT=0 on macOS and all 16 gates pass with the GUI binary.
+tools/build.sh` EXIT=0 on macOS and all gates pass with the GUI binary (16 then; 17 since rustsim joined in round 2).
 
 **Running the GUI locally:** `rusteda studio --workspace <dir>` opens the workbench (gpui,
 Metal renderer). A workspace is a RustEDA-Common disk workspace (`manifest.json` +
@@ -105,7 +105,7 @@ no `output/`, no `.git` anywhere, `vendor/registry-apps/cc/src/target/llvm.rs` p
 (vendored sources complete), both PDK fixtures present, **no ELF/Mach-O binary anywhere**
 (darwin build products cannot leak in). Then, with `--network none`:
 
-`tools/build.sh` → `tools/verify.sh` (16 gates) → `tools/audit-offline.sh`, first with
+`tools/build.sh` → `tools/verify.sh` (all gates; 17 since round 2) → `tools/audit-offline.sh`, first with
 `FEATURES=minimal`, then with `FEATURES=default` (minimal products kept in `output/stage-minimal`).
 
 Driver rules learned the hard way (all encoded in the script):

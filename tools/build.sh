@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/build.sh — OFFLINE build of RustEDA CLI + 7 companion binaries.
+# tools/build.sh — OFFLINE build of RustEDA CLI + 8 companion binaries (rustsim since round 2).
 # Contract: never touches the network. All sources live in vendor/src/rusteda,
 # all crates.io / git deps resolve through vendor/registry via vendor/.cargo/config.toml.
 #
@@ -10,7 +10,7 @@
 #                                      # Needs the host GUI stack (Linux: wayland/X11 libs;
 #                                      # macOS: Xcode Metal Toolchain, NOT mirror-installable).
 #
-# Products: output/stage/bin/{rusteda,rustsys,rustroad,rustrcx,ruststa,rustlayout,rustdrc,rustlvs}
+# Products: output/stage/bin/{rusteda,rustsys,rustroad,rustrcx,ruststa,rustlayout,rustdrc,rustlvs,rustsim}
 #
 # Offline contract: no network, ever. Sources: vendor/src/rusteda; crates: vendor/registry-*.
 # The default build uses --no-default-features (without it the suite CLI pulls the gpui
@@ -34,7 +34,7 @@ esac
 [ -d "$SRC/apps" ] || { echo "FATAL: vendor/src/rusteda missing — run tools/vendor.sh on a networked machine first" >&2; exit 2; }
 command -v cargo >/dev/null || { echo "FATAL: cargo not found (rustup install 1.100.0)" >&2; exit 2; }
 
-COMPANIONS="RustSys RustROAD RustRCX RustSTA RustLayout RustDRC RustLVS"
+COMPANIONS="RustSys RustROAD RustRCX RustSTA RustLayout RustDRC RustLVS RustSim"
 mkdir -p "$STAGE/bin"
 
 # Per-workspace offline config: take cargo's verbatim printed blocks (vendor/cfg/<n>.txt)

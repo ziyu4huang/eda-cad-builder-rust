@@ -64,10 +64,10 @@ vendored() { # $1 = workspace dir (containing Cargo.toml)
         > "$REPO_ROOT/vendor/cfg/$n.txt" || exit 1
 }
 vendored "$SRC/apps"
-# Only the 7 companion modules are built offline; their own git deps on other
+# Only the 8 companion modules are built offline; their own git deps on other
 # modules are vendored INSIDE each registry dir, so unbuilt modules need no
 # registry of their own (KEEP_ALL=1 vendors all 13 for completeness).
-COMPANIONS="RustSys RustROAD RustRCX RustSTA RustLayout RustDRC RustLVS"
+COMPANIONS="RustSys RustROAD RustRCX RustSTA RustLayout RustDRC RustLVS RustSim"
 if [ "${KEEP_ALL:-0}" = 1 ]; then
     for m in "$SRC"/modules/*/; do
         [ -f "$m/Cargo.toml" ] && vendored "$m"

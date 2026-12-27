@@ -8,6 +8,7 @@ G1-companion-ruststa	build	companion ruststa	build	exists+executable
 G1-companion-rustlayout	build	companion rustlayout	build	exists+executable
 G1-companion-rustdrc	build	companion rustdrc	build	exists+executable
 G1-companion-rustlvs	build	companion rustlvs	build	exists+executable
+G1-companion-rustsim	build	companion rustsim (functional oracle for RTL packs)	build	exists+executable
 G2-flow-schema	smoke	rusteda flow schema	smoke	exit0 + JSON output
 G2-flow-steps	smoke	rusteda flow steps	smoke	exit0 + nonempty
 G3-audit-fixtures	smoke	audit_release first-chip --fixtures (no PDK)	smoke	exit0

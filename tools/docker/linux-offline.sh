@@ -95,6 +95,12 @@ echo "network: unreachable (ok)"; rustc --version; cargo --version
 bash tools/build.sh
 bash tools/verify.sh
 bash tools/audit-offline.sh
+# Round-2 plan B: the agentbench judge inside the offline container (python3.11 is in the
+# image; git is absent so ledger commit ids read "nocommit"). The norm digests printed here
+# are compared with the macOS values in docs/self-loop-plan-r2.md §5.
+bash tools/agentbench/agentbench.sh selfcheck
+echo "== norm digests (Linux, $(uname -m)) =="
+awk -F'\t' '$7 ~ /norm=/ { split($7, a, "norm="); split(a[2], b, " "); print $2, b[1] }' tools/agentbench/ledger.tsv | sort -u
 EOS
 bash -n <<<"$SYNC_SH" && bash -n <<<"$CHAIN_SH" || { echo "FATAL: inner script syntax error" >&2; exit 3; }
 

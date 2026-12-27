@@ -60,7 +60,7 @@ if [ -x "$BIN" ]; then
 else
     verdict G1-build-cli FAIL "run tools/build.sh first"
 fi
-for b in rustsys rustroad rustrcx ruststa rustlayout rustdrc rustlvs; do
+for b in rustsys rustroad rustrcx ruststa rustlayout rustdrc rustlvs rustsim; do
     if [ -x "$STAGE/bin/$b" ]; then
         verdict "G1-companion-$b" PASS present
     else

@@ -1,0 +1,3 @@
+{"pdk": "ihp",
+ "hidden_files": {"tb_counter.v": "hidden/tb_counter.v"},
+ "required_steps": {"sim": {"verdict": "passed", "metrics": {"assertions_failed": 0, "timing_violations": 0}}}}

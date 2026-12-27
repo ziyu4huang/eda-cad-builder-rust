@@ -15,3 +15,5 @@
 2026-12-27T07:32:18Z	lvs-erc-welltap	2b3bc89c	darwin-arm64	FAIL	3/5 hidden	verifier wl= norm=8da2e383cb518b11 reasons=['HIDDEN_TEST_FAILED: 3/5']
 2026-12-27T07:32:21Z	drc-rule-import	2b3bc89c	darwin-arm64	FAIL	1/3 hidden	verifier wl= norm=27003753b0e51df3 reasons=['HIDDEN_TEST_FAILED: 1/3']
 2026-12-27T07:32:25Z	rcx-openrcx-width	2b3bc89c	darwin-arm64	FAIL	1/3 hidden	verifier wl= norm=d2ea1b2076c00c2a reasons=['HIDDEN_TEST_FAILED: 1/3']
+2026-12-27T13:56:20Z	rtl-equiv	f9bc613c	darwin-arm64	PASS	17/17	verifier wl=2969.975 norm=040b10f49a42362f reasons=[]
+2026-12-27T14:01:26Z	first-chip-counter	f9bc613c	darwin-arm64	PASS	17/17	verifier wl=2324.215 norm=3e2af9bc0e615b01 reasons=[]

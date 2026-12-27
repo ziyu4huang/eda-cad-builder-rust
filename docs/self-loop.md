@@ -4,7 +4,7 @@ Mirrors `../eda-cad-builder` Phase 10/11 with the same invariants, scaled to thi
 suite: receipt-driven verdicts, validity gate before score, scores bound to commits.
 
 ## Loop A — toolchain loop
-`tools/verify.sh` (16 gates) + `tools/agentbench/agentbench.sh selfcheck` (23 controls)
+`tools/verify.sh` (17 gates) + `tools/agentbench/agentbench.sh selfcheck` (25 controls)
 are the regression three-piece. A failure → fix `tools/` or flow wiring → rerun.
 Every gate claims a positive control (G4: IHP counter 17/17 + GDS) and a negative
 control (G5: `--skip lec` must produce `[PARTIAL]`/exit 1; S3 selfcheck: a tampered
@@ -48,7 +48,7 @@ Round-2 plan and the iteration-1 retrospective: [self-loop-plan-r2.md](self-loop
 3. Dispatch an agent (name `round<N>-…`) with brief + whitelist feedback; agent
    edits `solution/` only.
 4. Re-verify; ledger row; repeat.
-5. `agentbench.sh selfcheck` must be green (23 controls) before any score is counted.
+5. `agentbench.sh selfcheck` must be green (25 controls) before any score is counted.
 
 ## Round log
 | Round | Agent | Pack | Verdict | Finding |

@@ -37,6 +37,11 @@ for f in counter.sdc counter.sv; do
     if [ -f "$wd/solution/$f" ]; then cp "$wd/solution/$f" "$wd/out/$f"
     else cp "$FIX/samples/first-chip/$f" "$wd/out/$f"; fi
 done
+# hidden non-source files the design.json refers to (e.g. a testbench): copied AFTER the solution,
+# so the agent can neither read nor override them
+python3 -c "import json,sys; [print(k, v) for k, v in json.load(open(sys.argv[1])).get('hidden_files', {}).items()]" "$expect" | while read -r name src; do
+    cp "$(dirname "$expect")/$src" "$wd/out/$name" || fail "hidden file missing: $src"
+done
 root="$wd/out/pdkroot"; rm -rf "$root"; mkdir -p "$root"
 ln -sfn "$FIX/pdk" "$root/$name"      # discovery needs the child named exactly ihp-sg13g2 / sky130A
 export PDK_ROOT="$root" PATH="$BIN:$PATH" RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true REPO_ROOT

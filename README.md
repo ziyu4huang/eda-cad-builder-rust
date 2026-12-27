@@ -34,12 +34,12 @@ local mirror (`RUSTUP_DIST_SERVER`); already present → zero network.
 
 ```bash
 tools/submodules.sh init # PDK submodules at the gitlink pins (sparse sky130; docs/offline.md §1b)
-tools/build.sh          # cargo build --locked --release --offline: rusteda + 7 companions
+tools/build.sh          # cargo build --locked --release --offline: rusteda + 8 companions
 FEATURES=default tools/build.sh   # same, keeping default features (gpui GUI; macOS needs the Xcode Metal Toolchain component)
-tools/verify.sh         # 16 gates -> output/verify/gates.tsv
+tools/verify.sh         # 17 gates -> output/verify/gates.tsv
 tools/verify-gates.sh count
 tools/audit-offline.sh  # A1 tree · A2 fetch --offline per vendored ws (isolated CARGO_HOME) · A3 no .git · A4 pins · A5 nothing silently skipped · A6 submodules at pin
-tools/agentbench/agentbench.sh selfcheck   # 23 controls: pos/neg, tamper, F1 guard, digest stability, code-pack seed/reference
+tools/agentbench/agentbench.sh selfcheck   # 25 controls: pos/neg, tamper, F1 guard, digest stability, code packs, functional oracle
 ```
 
 Linux proof in docker (`--network none`), see [docs/offline.md](docs/offline.md) §3:
@@ -53,7 +53,7 @@ tools/docker/linux-offline.sh --default-features    # phase 2, no network
 
 | Gate | Claim | Judge |
 |---|---|---|
-| G1 ×8 | rusteda + 7 companions built offline | binaries exist |
+| G1 ×9 | rusteda + 8 companions built offline | binaries exist |
 | G2 | `flow schema` / `flow steps` work | exit 0, nonempty |
 | G3 | fixture audit without PDK | `audit_release.py first-chip --fixtures` exit 0 |
 | G6 | IHP fixture integrity | 11/11 sha256 match vs `expected.json` pins |

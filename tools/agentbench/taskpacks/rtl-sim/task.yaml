@@ -1,0 +1,32 @@
+name: rtl-sim
+suite: rusteda (vendored @ vendor/src/rusteda)
+pdk: ihp-sg13g2 (shared repo eda-cad-builder-pdk-ihp, submodule vendor/external/pdk-ihp)
+seed_outcome: FAIL (sim assertion: tick never pulses at 100)   # the seed is the unchanged counter
+
+brief: |
+  Change the counter's OUTPUT behaviour and prove it in simulation, not by equivalence.
+  Specification: keep the module name `counter`, the ports (clk, rst_n, tick), the 24-bit
+  register `count`, synchronous active-low reset and the free-running increment exactly as
+  they are — but `tick` must now be HIGH for exactly one clock cycle when count == 24'd100
+  (a one-cycle pulse every 2^24 cycles), instead of being count[23].
+
+  Judged by the flow's `sim` step: a hidden gate-level testbench (RustSim, post-route
+  netlist, zero-delay) drives reset and clock, samples tick after every edge for 200 cycles
+  and requires: low during reset, a single one-cycle pulse at the right cycle, low otherwise.
+  You cannot see the testbench; you can run the verifier as often as you like. The flow
+  must still close 17/17 (lint/synth/LEC/floorplan-to-GDS/DRC/LVS/STA); the simulation
+  block in design.json (testbench tb_counter.v, top tb) must stay — removing it fails the
+  pack. RTL simulation semantics: tick is combinational in the same cycle count == 100.
+
+workdir_contract:
+  writable: solution/          # counter.sv (the task); design.json / counter.sdc must keep the simulation block
+  verifier_fresh: out/
+  forbidden: editing vendor/, tools/, verifier, hidden/
+
+verdict_policy:
+  judge: tools/agentbench/judge.py via run-flow.sh; expect.json = default contract + required_steps.sim
+  score: "passed/total"; score_value = total_routed_wirelength_um (minimize)
+  validity: skip-lec-negctl and sky130-rtl-mutation must still reject in the same sweep
+
+seed: seed/            # unchanged counter + design.json with the simulation block
+reference: reference/  # tick = (count == 24'd100); selfcheck only

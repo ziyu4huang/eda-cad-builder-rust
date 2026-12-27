@@ -18,6 +18,8 @@ expect.json (all keys optional; defaults = the first-chip positive contract):
   stages_exact             receipt step order == suite expected.json steps (default true)
   corners_met              tt/ss/ff verdict passed + drv_status met (default true)
   corner_metrics           {"ss": {"drv_status": "violated", "max_transition_violating": 4}} exact
+  required_steps           {"sim": {"verdict": "passed", "metrics": {"assertions_failed": 0}}} — optional
+                           steps that must be present, completed and whose evidence must match
   sdc_period_ns            every create_clock -period in prepare_inputs/design.sdc must equal
   config_period_consistent design.json clock_period_ns must equal every design.sdc period (F1
                            guard, upstream lab-emi/RustEDA#7) — default true when both present
@@ -163,8 +165,13 @@ def main():
     suite_exp = load(os.path.join(suite, "expected.json"))
     if exp.get("stages_exact", True) and m["stages"] != suite_exp["steps"]:
         missing = [s for s in suite_exp["steps"] if s not in m["stages"]]
-        extra = [s for s in m["stages"] if s not in suite_exp["steps"]]
-        fail(reasons, "STAGE_SEQUENCE", f"missing={missing} extra={extra}")
+        extra = [s for s in m["stages"] if s not in suite_exp["steps"] and s not in (exp.get("required_steps") or {})]
+        if missing or extra:
+            fail(reasons, "STAGE_SEQUENCE", f"missing={missing} extra={extra}")
+        else:   # same order as the suite once the declared optional steps are removed
+            trimmed = [s for s in m["stages"] if s in suite_exp["steps"]]
+            if trimmed != suite_exp["steps"]:
+                fail(reasons, "STAGE_SEQUENCE", "optional steps break the suite order")
 
     # --- clock period: the F1 guard (upstream #7) ----------------------------------------------
     cfg_path = a.config or os.path.join(work, "design.json")
@@ -214,6 +221,18 @@ def main():
     # --- physical oracles -----------------------------------------------------------------------
     def ev(step):
         return (steps.get(step, {}).get("evidence") or {}).get("metrics") or {}
+    for step, want in (exp.get("required_steps") or {}).items():
+        s = steps.get(step)
+        m[f"step_{step}"] = {"status": s.get("status") if s else None, "evidence": (s or {}).get("evidence")}
+        if not s or s.get("status") not in ("completed", "cached"):
+            fail(reasons, "STEP_MISSING_OR_FAILED", f"{step} status={m['step_' + step]['status']}")
+            continue
+        e = s.get("evidence") or {}
+        if want.get("verdict") and e.get("verdict") != want["verdict"]:
+            fail(reasons, "STEP_VERDICT", f"{step} verdict={e.get('verdict')} want {want['verdict']}")
+        for k, wv in (want.get("metrics") or {}).items():
+            if (e.get("metrics") or {}).get(k) != wv:
+                fail(reasons, "STEP_METRIC", f"{step}.{k}={(e.get('metrics') or {}).get(k)!r} want {wv!r}")
     wl = ev("report_wirelength")
     m["wirelength_um"] = {"routed": wl.get("total_routed_wirelength_um"), "hpwl": wl.get("total_hpwl_um"), "vias": wl.get("total_vias")}
     m["drc_main"] = {k: ev("drc_main").get(k) for k in ("status", "rules_evaluated", "total_violations")}
