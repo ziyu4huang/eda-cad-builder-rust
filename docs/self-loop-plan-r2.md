@@ -113,9 +113,19 @@ this file's §5).
 
 | Item | Status | Evidence |
 |---|---|---|
-| A. agent attempts per pack | ☐ | ledger rows: |
-| A. PASS per pack / mis-tier notes | ☐ | |
-| A. a2 rounds | ☐ | |
-| B. Linux selfcheck + digest table | ☐ | `_builds/linux-offline.log` |
-| C. RustSim pack + controls | ☐ | |
-| D. green at every commit | ☐ | |
+| A. agent attempts per pack | ✅ 7/7 | ledger rows tagged `agent=round1-<pack>/<model>` |
+| A. PASS per pack | ✅ 7/7 on round 1 — no mis-tier notes | timing-7ns **2028.13 µm** (−12.8 % vs seed 2324.2; SDC period really 7; glm-5.4) · rtl-equiv 2969.98 (golden LEC equivalent) · sky130-counter **1421.125 µm** (−10.1 % vs 1580.41; **qwen4-gguf** local, T0 routing held) · lvs-erc-welltap 5/5 hidden · drc-rule-import 3/3 · rcx-openrcx-width 3/3 · rtl-sim 17/17 + sim 0 failed (2756.13) |
+| A. a2 rounds | ✅ n/a — no round-1 FAIL, so none was due | ledger |
+| B. Linux selfcheck + digest table | ☐ (running) | `_builds/linux-offline-r2.log`. Two earlier attempts were RED for harness reasons, fixed on the way: verify.sh's guard rejected the deliberate no-`.git` volume shape (19f71b8f); audit A6 lacked a no-`.git` SKIP (c26cce95) |
+| C. RustSim pack + controls | ✅ | `vendor/registry-RustSim` (21 MB, 39 crates), 8th companion `rustsim`, gate G1-companion-rustsim (17 gates), taskpack `rtl-sim` (hidden RustSim testbench; seed FAIL / reference PASS / tamper FAIL; wrong threshold + sticky tick validated), selfcheck S16 → 25 controls (a864d163) |
+| D. green at every commit | ✅ | verify 17/17 · audit rc=0 (A2 covers RustSim) · selfcheck 25/25 |
+
+Observations carried forward: (1) every pack passed on the first agent round — the packs
+discriminate (seeds FAIL) but are not yet *hard* for glm-5.4; the next round should add T2 packs
+(RustSys/RustSTA code tasks, multi-objective timing at 5 ns) and a wrong-behaviour `rtl-sim` variant.
+(2) qwen4 (local, effort off) solved the T0 pack cleanly with 25 flow runs — the T0 routing from
+K0017 holds. (3) Two harness assumptions (git metadata present) were only exposed by the offline
+container; the no-`.git` shape is now a first-class case in verify.sh and audit A6. (4) Hidden
+tests/testbench were briefly readable from agent workdirs (staged copy under `out/`); fixed in
+35935554 — the lvs/drc/rcx agents' reports show they built their own tests, and the hidden files
+are regenerated per run.
