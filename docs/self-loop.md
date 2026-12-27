@@ -39,6 +39,8 @@ from scratch → receipt metrics → feedback.md (whitelist) → next round
   `rcx-openrcx-width` (RustRCX/rustrcx-profile: WIDTH Table hardening; library only, no flow).
   Cold ≈ 90–150 s, warm ≈ 40–80 s per verify on 18 cores.
 
+Round-2 plan and the iteration-1 retrospective: [self-loop-plan-r2.md](self-loop-plan-r2.md).
+
 ## Round protocol (as run today)
 1. `agentbench.sh verify <pack>` — seeded baseline row (PASS for positive packs; the
    documented typed FAIL for `seed_outcome: FAIL` packs).
