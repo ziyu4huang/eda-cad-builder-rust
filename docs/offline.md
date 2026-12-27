@@ -30,6 +30,10 @@ summary plus the rules that keep the two cores consistent.
 | `eda-cad-builder-pdk-ihp` | `vendor/external/pdk-ihp` | repo root (`pdk/`, `samples/first-chip/`) | G6 |
 | `eda-cad-builder-pdk-sky130` | `vendor/external/pdk-sky130` | subdir `rusteda-e7a6777d/` only (eda-cad-builder reads `tarballs/`) | G7 |
 
+The sky130 checkout is **sparse** (`core.sparseCheckout`, cone = `rusteda-e7a6777d/`): worktree
+44 MB instead of 438 MB. The setting lives in the submodule's git config and is therefore **not
+carried by a clone** — `tools/submodules.sh init` reapplies it (rule 5).
+
 Rules:
 
 1. **One PDK, one repo — never fork a PDK repo per consumer.** Different upstream builds of the
@@ -49,10 +53,11 @@ Rules:
    remote may point at a local sibling clone rather than GitHub. Edit the sibling repo
    (`../eda-cad-builder-pdk-<name>`), push from there, then bump the gitlink in **every** consumer
    and run each consumer's audit + verify (here: `tools/audit-offline.sh`, `tools/verify.sh` G6/G7).
-5. **Offline machines:** carry each sibling as a `git bundle`/tar, then
-   `git submodule update --init vendor/external/<name>` (if the superproject's origin is a local
-   path, add `-c protocol.file.allow=always`). `tools/verify.sh` refuses to run on an
-   uninitialized (empty) submodule and prints the remedy — a forgotten `--recurse-submodules`
+5. **Offline machines / fresh clones:** `tools/submodules.sh init` — it runs
+   `git submodule update --init` at the gitlink pins (allowing local-path urls when the
+   superproject's origin is a local mirror or a bundle-carried sibling) and reapplies the sparse
+   layout. Carry each sibling as a `git bundle`/tar first. `tools/verify.sh` refuses to run on an
+   uninitialized (empty) submodule and prints that command — a forgotten `--recurse-submodules`
    must surface as that message, not as 16 MISSING/FAIL gates.
 6. GitHub's *Download ZIP* of either core contains **no** submodule content — by design (the data
    is hundreds of MB); use `git clone --recurse-submodules`.

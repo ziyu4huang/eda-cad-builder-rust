@@ -28,9 +28,8 @@ cd "$REPO_ROOT"
 for sm in vendor/external/pdk-ihp vendor/external/pdk-sky130; do
     if [ ! -e "$sm/.git" ] || [ -z "$(ls -A "$sm" 2>/dev/null | grep -v '^\.git$')" ]; then
         echo "FATAL: git submodule $sm is not initialized (empty checkout) — nothing to verify." >&2
-        echo "  networked:        git submodule update --init $sm" >&2
-        echo "  local sibling:    git -c protocol.file.allow=always submodule update --init $sm" >&2
-        echo "  offline:          carry the sibling repo as a git bundle/tar first (docs/offline.md §1b)" >&2
+        echo "  fix: tools/submodules.sh init   (pinned commit + sparse layout; local paths allowed)" >&2
+        echo "  offline: carry the sibling repo as a git bundle/tar first (docs/offline.md §1b)" >&2
         exit 2
     fi
     st=$(git submodule status -- "$sm" 2>/dev/null)
