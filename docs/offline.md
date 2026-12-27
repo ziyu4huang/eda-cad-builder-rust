@@ -119,6 +119,14 @@ Driver rules learned the hard way (all encoded in the script):
 - `--delete-excluded` on re-sync, otherwise stale `.git` gitfiles survive and the contract
   fails forever.
 
+**Round-2 Linux proof (2026-12-27, `_builds/linux-offline-r2.log`):** the phase-2 chain now also runs
+`tools/agentbench/agentbench.sh selfcheck` inside the `--network none` container (25 controls, rc=0)
+and prints the ledger's `norm=` digests. They are **identical to the macOS arm64 values for every
+pack** — the receipts' outcome metrics are deterministic across platforms, so a ledger row's
+`norm` compares across hosts. Two harness assumptions that only the offline shape exposes are now
+first-class: `verify.sh` accepts a populated submodule dir without `.git` (the volume sync strips
+git metadata) and `audit-offline.sh` A6 SKIPs (not FAILs) when the tree has no `.git`.
+
 ## 4. Gates (single truth `tools/verify-gates.tsv`, count 16)
 
 G1×8 binaries · G2 schema/steps · G3 fixture audit · G6 IHP hashes · G7 SKY130A hashes ·
