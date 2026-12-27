@@ -11,7 +11,7 @@ docker `--network none` GREEN for the minimal and the default-features (gpui) bu
 | Rust toolchain 1.100.0 | **rustup dist mirror** (`RUSTUP_DIST_SERVER`, e.g. `https://rsproxy.cn`). The offline environment has this mirror; we simulate it. Installed into the docker image / host rustup — **a cache, never committed to the repo.** | mirror only |
 | crates.io + git crates | `vendor/registry-<ws>/` (per-workspace `cargo vendor`, `.cargo/config.toml` generated at build time with absolute directory paths) → `--locked --offline` | never |
 | RustEDA suite + 13 modules | `vendor/src/rusteda/` at the pins in `vendor/MANIFEST.txt`, `.git` stripped | never |
-| PDK fixtures | git submodules of sibling repos: `vendor/pdk/ihp` (`../eda-cad-pdk-ihp`), `vendor/pdk/sky130` (`../eda-cad-pdk-sky130`) | never |
+| PDK fixtures | git submodules of sibling repos: `vendor/pdk/ihp` (`../eda-cad-pdk-ihp`), `vendor/external/pdk-sky130` (`../eda-cad-builder-pdk-sky130`, subdir `rusteda-e7a6777d/`) | never |
 | System libs (Linux) | docker image phase 1 (apt) — build chain, python3.11 (`tomllib`), gpui's wayland/X11/xkb/fontconfig stack | image build only |
 
 Only these steps ever touch the network, all on a networked machine:
@@ -86,5 +86,5 @@ G8 SKY130A counter (pos, 17/17 + gds). Negative controls: G5; tamper controls li
 `tools/make-sky130-fixture.sh` installs Ciel 3.3.0 into a throwaway venv, runs
 `ciel enable --pdk-root <tmp> --pdk sky130A e7a6777d…` (the provider upstream prescribes),
 verifies all 11 pinned hashes against `expected.json` **before** copying, and writes
-`pdk/` + `pdk.sha256` (44 MB). Consumed as submodule `vendor/pdk/sky130`. PDK discovery
+`pdk/` + `pdk.sha256` (44 MB). Consumed as submodule `vendor/external/pdk-sky130` (sibling repo eda-cad-builder-pdk-sky130, subdir rusteda-e7a6777d/). PDK discovery
 needs the child directory to be **named `sky130A`** (`Pdk::name()`), wired in `verify.sh`.

@@ -22,7 +22,7 @@ conventions proven in the sibling repo `../eda-cad-builder`:
 | `vendor/registry-<ws>/` | `cargo vendor` tree per workspace (cargo prunes a shared dir, so one dir per workspace); 8 built workspaces, ~2.9 GB |
 | `vendor/cfg/<ws>.txt` | verbatim `cargo vendor` source-replacement blocks; `tools/build.sh` generates each `.cargo/config.toml` (absolute `directory` paths) at build time |
 | `vendor/UNBUILT.txt` | the 6 source-only workspaces (no registry, not built, not audited by A2) |
-| `vendor/pdk/ihp/`, `vendor/pdk/sky130/` | git submodules of the sibling repos `eda-cad-pdk-ihp` / `eda-cad-pdk-sky130`: trimmed PDK fixtures (11 pinned files each) + `pdk.sha256` + first-chip samples |
+| `vendor/pdk/ihp/`, `vendor/external/pdk-sky130/rusteda-e7a6777d/` | git submodules: `../eda-cad-pdk-ihp`, and `../eda-cad-builder-pdk-sky130` (subdir `rusteda-e7a6777d/`, which also holds eda-cad-builder's volare tarballs): trimmed PDK fixtures (11 pinned files each) + `pdk.sha256` + first-chip samples |
 | `vendor/pypkgs/` | wheels for the python harness (pytest, pyyaml) |
 | `output/stage/bin/` | built binaries (gitignored) |
 
@@ -74,19 +74,3 @@ tools/vendor.sh [ref]            # clone pins, cargo vendor all workspaces, whee
 tools/make-ihp-fixture.sh        # trim IHP PDK to expected.json's pinned files
 tools/make-sky130-fixture.sh     # trim SKY130A (via Ciel) to the pinned files
 ```
-
-## 第二種构建並存:`rusteda-e7a6777d/`(2026-12-27 加入)
-
-[eda-cad-builder-rust](https://github.com/ziyu4huang/eda-cad-builder-rust) 的 flow 以
-**open_pdks commit `e7a6777d157a9d94c7ac757457b9e4309e9e9000`**(經 [Ciel](https://github.com/fossi-foundation/ciel)
-發佈的 pre-built 包)為 pin,並對 11 個檔案做 sha256 細 pin(見 `rusteda-e7a6777d/samples/first-chip/expected.json`)。
-本 repo 原本的 tarballs 是 volare `c6d73a35` 那次 build — 實測 LEF 雜湊不同
-(`3a3ea4e9…` vs pin `07836652…`;tt lib / tech LEF / spice 則相同),**不能互代**。
-為免同一 PDK 開兩個 repo,改以子目錄並存:
-
-| 路徑 | 构建 | 消費者 |
-|---|---|---|
-| `tarballs/` | volare `sky130-c6d73a35`(HD 全家族,360 MB) | eda-cad-builder(`vendor/external/sky130`) |
-| `rusteda-e7a6777d/` | Ciel / open_pdks `e7a6777d`,只含 11 個 pinned 檔(44 MB)+ `pdk.sha256` + first-chip sample | eda-cad-builder-rust(submodule `vendor/external/pdk-sky130`) |
-
-兩份內容皆未修改(SkyWater Apache-2.0);更新任一份時整個子目錄以單一 commit 取換,並同步消費者的 pin。

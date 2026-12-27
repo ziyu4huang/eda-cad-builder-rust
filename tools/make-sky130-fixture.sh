@@ -6,12 +6,12 @@
 # This is the only networked step for SKY130A (same contract tier as make-ihp-fixture.sh
 # and cargo vendor). Ciel itself is installed into a throwaway venv: a cache, never in repo.
 #
-#   tools/make-sky130-fixture.sh                       # OUT=<repo>/vendor/pdk/sky130
-#   OUT=/path/to/eda-cad-pdk-sky130 tools/make-sky130-fixture.sh
+#   tools/make-sky130-fixture.sh                       # OUT=<repo>/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk
+#   OUT=/path/to/eda-cad-builder-pdk-sky130/rusteda-e7a6777d/pdk tools/make-sky130-fixture.sh
 set -euo pipefail
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC="$REPO_ROOT/vendor/src/rusteda"
-OUT=${OUT:-$REPO_ROOT/vendor/pdk/sky130}
+OUT=${OUT:-$REPO_ROOT/vendor/external/pdk-sky130/rusteda-e7a6777d/pdk}
 CIEL_VERSION=${CIEL_VERSION:-3.3.0}
 EXPECTED="$SRC/examples/first-chip/expected.json"
 
