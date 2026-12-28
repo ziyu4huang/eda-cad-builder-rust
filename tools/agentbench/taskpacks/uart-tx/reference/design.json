@@ -1,0 +1,21 @@
+{
+  "schema": "rusteda.design.v1",
+  "design_name": "uart_tx",
+  "top_module": "uart_tx",
+  "rtl_files": [
+    "uart_tx.sv"
+  ],
+  "pdk": "ihp",
+  "clock_port": "clk",
+  "clock_period_ns": 10.0,
+  "reset_port": "rst_n",
+  "threads": 2,
+  "sdc": "uart_tx.sdc",
+  "resize": true,
+  "lint": true,
+  "lec": true,
+  "simulation": {
+    "testbench": "tb_uart_tx.v",
+    "top": "tb"
+  }
+}

@@ -1,0 +1,4 @@
+{"pdk": "ihp",
+ "hidden_testbench": "hidden/tb_uart_tx.v",
+ "unconstrained_endpoints": "any",
+ "required_steps": {"sim": {"verdict": "passed", "metrics": {"assertions_failed": 0, "timing_violations": 0}}}}

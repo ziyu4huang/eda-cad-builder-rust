@@ -1,0 +1,54 @@
+name: uart-tx
+suite: rusteda (vendored @ vendor/src/rusteda)
+pdk: ihp-sg13g2 (shared repo eda-cad-builder-pdk-ihp, submodule vendor/external/pdk-ihp)
+seed_outcome: FAIL (sim: bit order — the seed sends MSB first)   # lint/synth/LEC/PnR clean; fails only the hidden sim
+
+brief: |
+  Author a UART transmitter in RTL and prove it in simulation, not by equivalence.
+  Module and names verbatim: `module uart_tx #(parameter CLKS_PER_BIT = 8)
+  (input wire clk, input wire rst_n, input wire start, input wire [7:0] data,
+  output wire txd, output wire busy);` — an 8N1 transmitter, synchronous active-low
+  reset. Idle: txd=1, busy=0. When start=1 and not busy: latch data, busy goes 1, send
+  START (txd=0) for CLKS_PER_BIT cycles, then data[0]..data[7] LSB first each for
+  CLKS_PER_BIT cycles, then STOP (txd=1) for CLKS_PER_BIT cycles; busy drops at the end
+  of the stop bit. A start asserted while busy is IGNORED (no second frame). txd changes
+  only on clock edges; bit boundaries are exact multiples of CLKS_PER_BIT counted from
+  the accepting edge.
+  Judged by the flow's `sim` step: a hidden gate-level testbench (RustSim, post-route
+  netlist, zero delay) instantiates uart_tx with the default CLKS_PER_BIT=8 and sends
+  0x55, 0xA7, 0x00, 0xFF, 0x01 with one full idle cycle between frames. Per frame it
+  drives start for exactly one cycle with data valid — the DUT accepts on the edge that
+  ends that cycle (the accept edge E0) — then samples txd at the middle cycle of every
+  bit: bit b spans [E0+80b, E0+80(b+1)) ns and is sampled 1 ns after its 4th (middle)
+  clock edge (E0+80b+41). busy must rise on the accept cycle and fall only after the
+  stop bit; a start pulse driven (with different data) during a data bit must be ignored.
+  Any mismatch is $fatal: MSB-first order, off-by-one bit durations, early busy
+  deassertion and an accepted start-during-busy all fail. You cannot see the testbench;
+  you can run the verifier as often as you like. The flow must still close 17/17
+  (lint/synth/LEC/floorplan-to-GDS/DRC/LVS/STA); the simulation block in design.json
+  (testbench tb_uart_tx.v, top tb) must stay — removing it fails the pack — and the
+  10 ns SDC period must equal design.json clock_period_ns. RTL must stay inside the
+  synthesizable SystemVerilog subset (RustSys lint/synth run before sim).
+
+workdir_contract:
+  writable: solution/          # uart_tx.sv is the task; design.json / uart_tx.sdc may be
+                               # edited but the simulation block and the 10 ns period must stay
+  verifier_fresh: out/
+  forbidden: editing vendor/, tools/, verifier, hidden/
+
+verdict_policy:
+  judge: tools/agentbench/judge.py via run-flow.sh; expect.json = default contract + required_steps.sim
+  # "unconstrained_endpoints": "any" (deliberate): the judge's per-PDK default (IHP 24) is
+  # the counter design's own count; this design reports 18 and the number depends on the
+  # agent's FSM/state encoding, so a fixed value would reject correct implementations.
+  # STA closure is still enforced via corners_met (tt/ss/ff verdict passed + drv met).
+  score: "passed/total"; score_value = total_routed_wirelength_um (minimize)
+  validity: skip-lec-negctl and sky130-rtl-mutation must still reject in the same sweep
+
+run_flow_note: >-
+  run-flow.sh stages only counter.sdc/counter.sv by name; this pack's verifier.sh copies
+  every solution file into a fresh out/ before invoking it (no run-flow.sh change needed —
+  the flow resolves rtl_files/sdc relative to out/, where design.json is staged).
+
+seed: seed/            # MSB-first transmitter: lint/synth/LEC/PnR clean, hidden sim fails
+reference: reference/  # spec-correct LSB-first transmitter; selfcheck only

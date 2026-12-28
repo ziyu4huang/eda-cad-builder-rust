@@ -159,6 +159,9 @@ PY
     #     and dropping the simulation block (no sim step) is rejected
     expect S16a "$(pack_probe rtl-sim "$PACKS/rtl-sim/seed" s16a)" FAIL STEP_MISSING_OR_FAILED
     expect S16b "$(pack_probe rtl-sim "$PACKS/rtl-sim/reference" s16b)" PASS ""
+    # S17: uart-tx — a design written from a spec, judged by a hidden RustSim testbench (seed = compilable MSB-first transmitter)
+    expect S17a "$(pack_probe uart-tx "$PACKS/uart-tx/seed" s17a)" FAIL STEP_MISSING_OR_FAILED
+    expect S17b "$(pack_probe uart-tx "$PACKS/uart-tx/reference" s17b)" PASS ""
     # S14/S15: code-level packs — seed FAILS the hidden tests, reference PASSES (incl. companion rebuild + flow)
     local n=0
     for cp_ in $CODE_PACKS; do

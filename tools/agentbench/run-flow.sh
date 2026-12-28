@@ -3,8 +3,8 @@
 #
 #   run-flow.sh <workdir> <ihp|sky130> <expect.json>
 #
-# 1. Copies the agent's solution into <workdir>/out/ : design.json (required) plus
-#    counter.sdc / counter.sv when the agent provided them (else the shared sample files).
+# 1. Copies EVERY agent solution file into <workdir>/out/ (design.json required; counter.sdc /
+#    counter.sv fall back to the shared sample when absent).
 # 2. Runs `rusteda flow run --verify native` into a FRESH <workdir>/out/run (never reuses a
 #    previous receipt; a cached proof from an earlier attempt cannot satisfy this one).
 # 3. Judges with judge.py (receipt-driven; expect.json = the pack's contract).
@@ -32,11 +32,13 @@ fail() { printf '{"verdict":"FAIL","score":"0/0","reasons":["%s"]}\n' "$1" > "$R
 [ -x "$BIN/rusteda" ] || fail "TOOL_UNAVAILABLE: rusteda not built (tools/build.sh)"
 [ -d "$FIX/pdk" ] || fail "PDK_UNAVAILABLE: $FIX/pdk (tools/submodules.sh init)"
 mkdir -p "$wd/out"; rm -rf "$wd/out/run"
-cp "$wd/solution/design.json" "$wd/out/design.json"
+# every solution file is staged (designs may name any rtl/sdc file); the two counter files
+# fall back to the shared sample only when the solution does not provide them
+cp -R "$wd/solution/." "$wd/out/"
 for f in counter.sdc counter.sv; do
-    if [ -f "$wd/solution/$f" ]; then cp "$wd/solution/$f" "$wd/out/$f"
-    else cp "$FIX/samples/first-chip/$f" "$wd/out/$f"; fi
+    [ -f "$wd/out/$f" ] || cp "$FIX/samples/first-chip/$f" "$wd/out/$f"
 done
+[ -f "$wd/out/design.json" ] || fail "solution/design.json missing"
 # hidden testbench: referenced by ABSOLUTE path from the staged design.json, never copied into
 # the workdir, so the agent can neither read nor override it (the solution's own design.json
 # value for simulation.testbench is replaced; the simulation block itself must be present)

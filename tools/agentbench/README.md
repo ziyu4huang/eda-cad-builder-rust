@@ -51,6 +51,7 @@ The ledger notes column carries `wl=` and `norm=` for every row.
 | `skip-lec-negctl` | IHP | — (negative control) | PASS | the flow must report `[PARTIAL]`/exit 1 for `--skip lec` |
 | `sky130-rtl-mutation` | SKY130A | — (negative control) | PASS | upstream's own mutation (`check.py:193`, `+ 24'd1 → + 24'd3`) must fail exactly: ss `violated`, `max_transition_violating == 4` |
 | `rtl-sim` | IHP | counter.sv | **FAIL** `STEP_MISSING_OR_FAILED` (sim assertion) | flow 17/17 **and** the `sim` step (hidden RustSim testbench, post-route netlist) passes with 0 failed assertions — `tick` pulses one cycle at count==100; requires `rustsim` (8th companion) |
+| `uart-tx` | IHP | uart_tx.sv (design written from a spec), design.json, uart_tx.sdc | **FAIL** `STEP_MISSING_OR_FAILED` (seed is a compilable MSB-first transmitter) | flow 17/17 **and** the hidden testbench (5 bytes, mid-bit sampling, busy timing, start-during-busy ignored) passes; `unconstrained_endpoints: any` (design-dependent count) |
 
 `reference/` (where present) is a known-good solution used by selfcheck only — never copied into
 the agent workdir. `hidden/` is never copied either.
@@ -104,7 +105,7 @@ attempt), `feedback.md` (whitelist-filtered).
 ## Commands
 
 ```bash
-tools/agentbench/agentbench.sh selfcheck            # 25 controls (pos/neg, tamper, F1 guard, digest stability, code packs, functional oracle)
+tools/agentbench/agentbench.sh selfcheck            # 27 controls (pos/neg, tamper, F1 guard, digest stability, code packs, functional oracles)
 tools/agentbench/agentbench.sh verify <pack>        # seed (first use) + verify + ledger row
 tools/agentbench/agentbench.sh feedback <pack>      # whitelist-filtered feedback.md
 tools/agentbench/agentbench.sh report               # ledger tail + score-vs-commit table
