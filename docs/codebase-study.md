@@ -175,7 +175,7 @@ Available offline: 8 binaries, the two 11-file PDK fixtures, python3.11, no netw
 | 2 | RustDRC | extend one literal-rule translation in `src/importer.rs:552` against embedded decks `fixtures/pdk/*.json` | unit tests + `rustdrc check` on the flow's counter GDS | T1 | <5 min |
 | 3 | RustRCX | OpenRCX `WIDTH Table`/`DIAGUNDER` parser edge case `crates/rustrcx-profile/src/openrcx_rules.rs:103-136` | profile JSON roundtrip + `extract` receipt | T1 | <5 min |
 | 4 | RustSys | new structural-defect class `crates/verify/rustsys-defects/src/lib.rs:4,236` that `lint`/`lec` must catch | hidden tests plant it; first-chip `lint` still 17/17 | T1 | ~10 min |
-| 5 | RustSTA | documented-clamp bug-fix class (`docs/user/sta/README.md:198,212`) | analytic-case tests, `cargo test -p` | T1 | ~10 min |
+| 5 | ~~RustSTA~~ | ~~documented-clamp bug-fix class~~ **withdrawn 2026-12-28**: both documented items (STA-REQ-0109 slew clamp, REQ-0123 port-net exclusion) are already implemented upstream (`engine/delay/lut.rs:192`, `TableKind::Slew => raw.max(0.0)`); the unmodified crate passed every hidden test — there is no bug to fix | — | — | — |
 | 6 | apps | new opt-in step / receipt field exposed in `flow schema`+`steps` | `check.py` required-step set + G3 | T2 | ~15 min |
 
 Avoid RustROAD / RustSchem / RustSpice as first targets (175k/87k/90k LOC, 493/426/182 lock

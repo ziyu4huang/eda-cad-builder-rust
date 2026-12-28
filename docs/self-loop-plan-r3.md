@@ -54,11 +54,13 @@ later), RustSim/RustSRAM/Schem breadth beyond uart-tx.
    `tb` drives bytes through and checks every bit period of `txd` (zero-delay, post-route);
    the flow must still close 17/17 and `sim` must pass with 0 failed assertions. Seed = an
    empty/stub module → fails at lint or sim. Ranking: wirelength.
-2. **`rustsys-defects`** — code pack (RustSys, `crates/verify/rustsys-defects`): a new
-   structural-defect class that `rustsys lint` must flag; hidden tests plant it; the companion
-   `rustsys` is rebuilt and the first-chip flow must stay green. Cold build ~10 min (measure first).
-3. **`ruststa-clamp`** — code pack (RustSTA): the documented slew-clamp / port-exclusion bug-fix
-   class with analytic-case hidden tests; companion `ruststa` rebuilt; flow green.
+2. **`rustsys-defects`** — code pack (RustSys, `crates/verify/rustsys-defects`): a new planted-defect
+   class `AsyncStuckAsserted`; hidden tests plant it; the companion `rustsys` is rebuilt and the
+   first-chip flow stays green. Measured: cold test build 37 s, release 20 s.
+3. ~~**`ruststa-clamp`**~~ — **withdrawn 2026-12-28**: the unmodified crate passed all hidden tests;
+   both documented items are already implemented upstream (`lut.rs:192`). Candidate #5 of the
+   codebase study was wrong; no bug was invented to fill the slot. The T2 code coverage stays at
+   `rustsys-defects`; RustSTA gets a task only when a real gap is found.
 
 All three: `seed/` FAILS, `reference/` PASSES, both asserted by selfcheck (S17–S19).
 
