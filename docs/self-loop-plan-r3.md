@@ -79,20 +79,24 @@ verify 17/17 · audit rc=0 (A1–A6 + license lint) · selfcheck green · every 
 one Linux `--network none` proof on the final tree (`_builds/linux-offline-r3.log`, both chains,
 selfcheck inside) · acceptance table filled.
 
-## 4. Retro slot (filled at the end of round 3)
+## 4. Retro (round 3)
 
 | # | Symptom | Root cause | Measure |
 |---|---|---|---|
-| | | | |
+| 1 | `ruststa-clamp` pack shipped with hidden tests the unmodified seed already passes | study candidate #5 assumed a bug from the docs' wording; both items are implemented upstream (`lut.rs:192`); the author could not validate because of a runner bug (crate discovery depth 2) | withdrawn, not patched into a fake task; every new pack must show seed FAIL through the runner **before** it is committed (now the rule) |
+| 2 | `run-code.sh` found no crate dir for RustSys/RustSTA (`no crate dir found`) | discovery searched two levels; those workspaces nest crates at `crates/<group>/<crate>` | depth 4, excluding `target/`/`.work/`; found by a subagent, fixed by lead |
+| 3 | Author mirrored crate dirs at flat paths (`crates/<crate>`) → `SOLUTION_PATH_FORBIDDEN` on its own seed | brief did not pin the mirror paths to the discovered dirs | lead moved the mirrors; brief template now says "mirror the real crate dir path" |
+| 4 | 10/10 agent attempts PASS (glm-5.4 ×7, qwen4 ×3 incl. a T2 code pack); no model FAIL to drive an a2 round | packs discriminate but are not hard for either model | a2 **mechanics** rehearsed with the seed's real FAIL (feedback.md → round 2 PASS); round 4 needs harder packs (F1 flow patch in `apps`, multi-byte uart with error cases, a 2–3 kLOC design) and, per K0106, Glimmer as the default dispatch model with glm-5.4 reserved for a2 |
+| 5 | T2 author died of context exhaustion mid-fix | a 30-minute fix loop inside one subagent | split authoring (pack author ≠ validator); the lead validates through the runner |
 
 ## 5. Acceptance record
 
 | Item | Status | Evidence |
 |---|---|---|
-| W1 LICENSE byte-identical | ☐ | |
-| W1 LICENSES.tsv + license-lint 8/8, audit rc 0 | ☐ | |
-| W1 rule 3 wording + sparse assertion | ☐ | |
-| W2 uart-tx / rustsys-defects / ruststa-clamp (seed FAIL, ref PASS) | ☐ | |
-| W3 round-1 attempts per new pack | ☐ | |
-| W3 a2 rehearsal (FAIL → feedback → round 2) | ☐ | |
-| W4 green at every commit + Linux r3 proof | ☐ | |
+| W1 LICENSE byte-identical | ✅ | sha256 `cfc7749b96f63bd3…`, 11358 B, `cmp` with core (747dc54d) |
+| W1 LICENSES.tsv + license-lint 8/8, audit rc 0 | ✅ | 14 sources + 835 crate rows (826 names), 0 unclassified, `--generate` idempotent, A7 PASS |
+| W1 rule 3 wording + sparse assertion | ✅ | 3f9338b4; A6 FAILs on a wrong/empty sparse set (tested) |
+| W2 uart-tx / rustsys-defects (seed FAIL, ref PASS) | ✅ | uart-tx seed FAIL at sim, reference PASS 5026.075 µm (4e411cd1); rustsys-defects seed 0/6 → reference 6/6 + flow (85ec0164); **ruststa-clamp withdrawn** (6bac9fdc) |
+| W3 round-1 attempts per new pack | ✅ 2/2 | uart-tx: glm-5.4 **2186.165 µm** (beats the reference by 45 %), qwen4 5026.075; rustsys-defects: qwen4 6/6 |
+| W3 a2 rehearsal | ✅ mechanics | no model FAIL occurred; `feedback.md` generated from the seed's real FAIL (typed reasons + metrics, no raw logs) → round-2 agent (glm-5.4, brief + feedback only) PASS 5026.075; ledger rows tagged `round2-… (from feedback.md)` |
+| W4 green at every commit + Linux r3 proof | ☐ (running) | local: verify 17/17, audit rc 0 (A1–A7), selfcheck **28/28**; `_builds/linux-offline-r3.log` pending |

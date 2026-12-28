@@ -106,7 +106,7 @@ attempt), `feedback.md` (whitelist-filtered).
 ## Commands
 
 ```bash
-tools/agentbench/agentbench.sh selfcheck            # 27 controls (pos/neg, tamper, F1 guard, digest stability, code packs, functional oracles)
+tools/agentbench/agentbench.sh selfcheck            # 28 controls (pos/neg, tamper, F1 guard, digest stability, code packs, functional oracles)
 tools/agentbench/agentbench.sh verify <pack>        # seed (first use) + verify + ledger row
 tools/agentbench/agentbench.sh feedback <pack>      # whitelist-filtered feedback.md
 tools/agentbench/agentbench.sh report               # ledger tail + score-vs-commit table
