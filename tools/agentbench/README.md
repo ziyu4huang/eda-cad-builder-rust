@@ -85,6 +85,7 @@ Measured on this host (18 cores): cold `cargo test --no-run` of a small workspac
 | `lvs-erc-welltap` | RustLVS / `rustlvs-erc` | `rustlvs` + first-chip-counter | new ERC class (`IssueKind` + `check`) |
 | `drc-rule-import` | RustDRC / `rustdrc-rules` | `rustdrc` + first-chip-counter | one more literal-rule form in the deck importer |
 | `rcx-openrcx-width` | RustRCX / `rustrcx-profile` | — (library used inside rustroad) | OpenRCX width-table parser edge case |
+| `rustsys-defects` | RustSys / `rustsys-defects` (crates/verify/) | `rustsys` + first-chip-counter | new planted-defect class `AsyncStuckAsserted` (async clear/preset tied to its asserting constant) |
 
 Each pack: `seed/` = unmodified crate (FAILS hidden tests), `reference/` = implemented (PASS).
 Selfcheck asserts both for every code pack.

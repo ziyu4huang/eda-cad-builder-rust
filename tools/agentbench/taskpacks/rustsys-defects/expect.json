@@ -1,0 +1,7 @@
+{
+  "workspace": "RustSys",
+  "crates": ["rustsys-defects"],
+  "companion": "rustsys",
+  "flow_pack": "first-chip-counter",
+  "timeout_secs": 900
+}

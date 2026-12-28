@@ -1,0 +1,43 @@
+name: rustsys-defects
+suite: agentbench
+kind: code
+brief: |
+  Add one new planted-defect class to the RustSys defect planter
+  (solution/crates/rustsys-defects/src/lib.rs, `plant` at line 237): a
+  sequential cell whose asynchronous clear or preset control is tied to a
+  constant so that the control is asserted permanently. The existing classes
+  cover an inverted async pin (AsyncPolarity) and a clear/preset exchange
+  (AsyncValue), but no class ties the async control to a constant.
+
+  Public API change (keep every existing name and behaviour):
+  - add variant `AsyncStuckAsserted` to `pub enum DefectClass` and add it to
+    `DefectClass::ALL` (now 12 classes, listed once).
+  - `pub fn plant(nl, lib, class, seed)` for `AsyncStuckAsserted`: scan the
+    sequential instances in instance order; for the first instance whose
+    Liberty sequential group has a `clear` or `preset` control (clear is
+    preferred when both are present) whose control pin is not already tied
+    to the asserting constant, replace that pin's connection with
+    `NlRef::Const(active)`, where `active` is `false` when the control
+    expression is negated (active-low, e.g. `clear : "!RN"`) and `true`
+    otherwise (active-high, e.g. `clear : "R"`). Return the mutated module;
+    return `None` when no sequential instance offers such a site. The input
+    module must not be mutated, no instance is added or removed, and all
+    other connections stay untouched. The control pin is the input pin whose
+    name appears in the clear/preset expression text, as the existing
+    ClockInversion / AsyncPolarity arms resolve it.
+  - `DefectClass` has no serde derive, so there is no serialization surface
+    to extend; the CLI's `lint` JSON is unaffected (this crate feeds the
+    independent synthesis checker, not `rustsys lint`).
+  Hidden tests plant into small hand-written Liberty/netlist fixtures via
+  `rusteda_formats::liberty::read_text` and `read_netlist` (only
+  dependencies already in the crate's Cargo.toml are available).
+workdir_contract:
+  writable: solution/ (mirror of crates/rustsys-defects only)
+  forbidden: everything else (vendor/, tools/, other crates, Cargo.lock)
+verdict_policy:
+  judge: bash tools/agentbench/taskpacks/rustsys-defects/verifier.sh <workdir>
+  pass: hidden tests pass AND existing crate tests pass AND the rustsys
+    companion rebuilds and keeps the first-chip-counter flow 17/17 green
+  score: hidden passed/total
+  score_value: total_routed_wirelength_um from the flow
+seed_outcome: FAIL

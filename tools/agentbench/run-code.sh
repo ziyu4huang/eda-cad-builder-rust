@@ -61,7 +61,9 @@ rsync -a --exclude target --exclude .work --exclude .cargo "$WS/" "$stage/"
 # cross-module path deps (RustLVS -> RustRCX/crates/*, RustDRC -> RustLayout/crates/*) resolve
 # against ../../<module>; give every sibling module its vendored name as a read-only symlink
 for sib in "$MODULES"/*; do [ "$(basename "$sib")" = "$workspace" ] || ln -s "$sib" "$stage_root/modules/$(basename "$sib")"; done
-allowed=$(for c in $crates; do d=$(find "$WS/crates" "$WS/src" -maxdepth 2 -name Cargo.toml -exec grep -l "^name *= *\"$c\"" {} \; 2>/dev/null | head -1); [ -n "$d" ] && dirname "$d" | sed "s|$WS/||"; done)
+# crate dirs anywhere in the workspace (RustLVS/DRC/RCX keep them at crates/<c>; RustSys nests
+# crates/verify/<c>, RustSTA crates/<group>/<c>) — never under target/ or .work/
+allowed=$(for c in $crates; do d=$(find "$WS" -maxdepth 4 -name Cargo.toml -not -path "*/target/*" -not -path "*/.work/*" -exec grep -l "^name *= *\"$c\"" {} \; 2>/dev/null | head -1); [ -n "$d" ] && dirname "$d" | sed "s|$WS/||"; done)
 [ -n "$allowed" ] || fail "no crate dir found for: $crates"
 mkdir -p "$wd/out"; allow_list="$wd/out/allowed.txt"; : > "$allow_list"
 for d in $allowed; do echo "$d/" >> "$allow_list"; done

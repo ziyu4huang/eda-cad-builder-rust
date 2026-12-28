@@ -8,7 +8,7 @@ PACKS="$AB/taskpacks"
 WORK="$REPO_ROOT/.work/agentbench"
 LEDGER="$AB/ledger.tsv"
 GATES="$REPO_ROOT/output/verify/gates.tsv"
-CODE_PACKS="lvs-erc-welltap drc-rule-import rcx-openrcx-width"   # code-level packs (run-code.sh)
+CODE_PACKS="lvs-erc-welltap drc-rule-import rcx-openrcx-width rustsys-defects"   # code-level packs (run-code.sh)
 export RUSTUP_TOOLCHAIN=1.100.0 CARGO_NET_OFFLINE=true
 export PATH="$REPO_ROOT/output/stage/bin:$PATH"
 mkdir -p "$WORK"
