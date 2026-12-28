@@ -25,3 +25,5 @@
 2026-12-27T14:22:21Z	rtl-sim	c26cce95	darwin-arm64	PASS	17/17	agent=round1-rtl-sim/glm-5.4 wl=2756.13 norm=6b706c683e46d32d reasons=[]
 2026-12-27T14:33:14Z	first-chip-counter	3b553a6f	darwin-arm64	PASS	17/17	verifier wl=2324.215 norm=3e2af9bc0e615b01 reasons=[]
 2026-12-28T00:30:41Z	first-chip-counter	4e411cd1	darwin-arm64	PASS	17/17	verifier wl=2324.215 norm=3e2af9bc0e615b01 reasons=[]
+2026-12-28T00:32:28Z	uart-tx	747dc54d	darwin-arm64	FAIL	17/17	verifier wl= norm=61b5106a2dd7f11d reasons=['FLOW_FAILED: DESIGN_FLOW_FAILED', "ERROR_CODE: got 'DESIGN_FLOW_FAILED' want None", 'STEP_MISSING_OR_FAILED: sim status=failed']
+2026-12-28T00:37:53Z	uart-tx	747dc54d	darwin-arm64	PASS	17/17	agent=round1-uart-tx/glm-5.4 wl=2186.165 norm=d2d6a950fef9c268 reasons=[]
