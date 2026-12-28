@@ -99,4 +99,4 @@ selfcheck inside) · acceptance table filled.
 | W2 uart-tx / rustsys-defects (seed FAIL, ref PASS) | ✅ | uart-tx seed FAIL at sim, reference PASS 5026.075 µm (4e411cd1); rustsys-defects seed 0/6 → reference 6/6 + flow (85ec0164); **ruststa-clamp withdrawn** (6bac9fdc) |
 | W3 round-1 attempts per new pack | ✅ 2/2 | uart-tx: glm-5.4 **2186.165 µm** (beats the reference by 45 %), qwen4 5026.075; rustsys-defects: qwen4 6/6 |
 | W3 a2 rehearsal | ✅ mechanics | no model FAIL occurred; `feedback.md` generated from the seed's real FAIL (typed reasons + metrics, no raw logs) → round-2 agent (glm-5.4, brief + feedback only) PASS 5026.075; ledger rows tagged `round2-… (from feedback.md)` |
-| W4 green at every commit + Linux r3 proof | ☐ (running) | local: verify 17/17, audit rc 0 (A1–A7), selfcheck **28/28**; `_builds/linux-offline-r3.log` pending |
+| W4 green at every commit + Linux r3 proof | ✅ | `_builds/linux-offline-r3.log`: minimal + default chains GREEN, `selfcheck rc=0` (28 controls) inside `--network none`, `EXIT=0`; norm digests identical to macOS (uart-tx `1401c7f6…`/`61b5106a…`, rustsys-defects `504f42fa…`, timing-7ns `52f87d7b…`) |
