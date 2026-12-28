@@ -43,12 +43,19 @@ Rules:
 2. **Submodule URLs are relative** (`url = ../eda-cad-builder-pdk-<name>` in `.gitmodules`) so the
    whole `eda-cad-builder-*` family resolves from one clone — on GitHub or from a local mirror.
    New externals follow `eda-cad-builder-<kind>-<name>` and the path `vendor/external/<kind>-<name>`.
-3. **Both cores pin the same commit** of a shared PDK repo (one bundle, one SHA, both audits).
+3. **Both cores must pin commits whose *consumed data content* is identical** — for every consumed
+   path, the same sha256. README/LICENSE-only drift between the two pins is allowed and is recorded
+   in the shared repo's README consumers table; a data change still moves every consumer together.
    The pin is the gitlink (`.gitmodules` + `git add vendor/external/<name>`); eda-cad-builder
    additionally mirrors it in `vendor/EXTERNAL.txt`, cross-checked by its `tools/audit-offline.sh`.
    Our `tools/audit-offline.sh` **A6** checks every submodule is a gitlink, initialized, checked
-   out at exactly the pin, and declared with a relative url; `tools/verify.sh` G6/G7 prove the
-   content against the per-file sha256 pins in `expected.json`.
+   out at exactly the pin, declared with a relative url, and — when sparse-checkout is enabled —
+   that the sparse set is exactly the consumed subdir (nothing silently absent); `tools/verify.sh`
+   G6/G7 prove the content against the per-file sha256 pins in `expected.json`.
+   Cross-core pin equality is **not** audited — it is a documented consequence of equal content;
+   each consumer's audit checks its own gitlink and content hashes (core: `MANIFEST.sha256` /
+   `pdk.sha256`; rust: G6/G7). *(Relaxed 2026-12-28 per owner decision recorded in
+   eda-cad-builder/docs/handoff-rust-iteration2.md §3.)*
 4. **Never commit from inside `vendor/external/<name>/`** — detached HEAD, and the submodule's
    remote may point at a local sibling clone rather than GitHub. Edit the sibling repo
    (`../eda-cad-builder-pdk-<name>`), push from there, then bump the gitlink in **every** consumer

@@ -22,7 +22,8 @@ allow_file="-c protocol.file.allow=always"
 case "$cmd" in
 init)
     git $allow_file submodule update --init --quiet
-    git -C vendor/external/pdk-sky130 sparse-checkout set rusteda-e7a6777d
+    git -C vendor/external/pdk-sky130 sparse-checkout init --cone >/dev/null 2>&1 || true   # --cone: keeps the root README/VERSION; a bare `set` stays in non-cone mode and hides them
+    git -C vendor/external/pdk-sky130 sparse-checkout set --cone rusteda-e7a6777d
     git $allow_file submodule update --quiet vendor/external/pdk-sky130
     exec "$0" status
     ;;

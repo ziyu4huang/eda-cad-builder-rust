@@ -1,0 +1,96 @@
+# Self-development loop — round 3 plan (eda-cad-builder-rust)
+
+_Date 2026-12-28. Inputs: round-2 acceptance record ([self-loop-plan-r2.md](self-loop-plan-r2.md) §5)
+and the core session's hand-off brief `../eda-cad-builder/docs/handoff-rust-iteration2.md` (read
+2026-12-28, nothing applied to this tree yet). Round-2 Linux proof ended `RESULT: GREEN`,
+`EXIT=0` for both chains._
+
+## 1. What round 2 taught
+
+- The loop turns: 7/7 packs PASS on the first agent round, two models, 0 a2 rounds. The packs
+  discriminate (every seed FAILS its oracle) but none is *hard* for glm-5.4.
+- The a2 feedback path has never been exercised with a real FAIL.
+- Timing can only be tightened to ~3 ns on the counter (measured: ss slack +0.3 ns at 3 ns,
+  −0.2 ns at 2.5 ns; the 24-bit incrementer is the path). Below that needs an RTL change, which is
+  only legitimate when behaviour is observable through the ports — i.e. a *design* task with a
+  hidden simulation oracle, not the counter.
+- Harness assumptions about git metadata only surfaced in the offline container; the hand-off
+  brief adds one more (sparse-checkout must be asserted, not assumed).
+
+## 2. Goal (paste into `/goal`)
+
+> Run self-development loop round 3 on eda-cad-builder-rust per docs/self-loop-plan-r3.md §3:
+> (W1) land the hand-off items — Apache-2.0 LICENSE byte-identical to core, vendor/LICENSES.tsv +
+> tools/license-lint.sh (selftest 8/8, hooked into audit), offline.md §1b rule 3 relaxed wording,
+> audit assertion that the pdk-sky130 sparse set is exactly rusteda-e7a6777d/; (W2) add three
+> T2 taskpacks — uart-tx (new RTL design judged by a hidden RustSim testbench + the flow),
+> rustsys-defects and ruststa-clamp (code packs with hidden tests) — each with seed FAIL /
+> reference PASS selfcheck controls; (W3) run agent rounds on every new pack and rehearse the a2
+> feedback path with at least one real FAIL → feedback.md → round-2 attempt, recording wl/norm for
+> every attempt; (W4) keep verify, audit and selfcheck green at every commit; re-run the Linux
+> --network none proof once on the final tree; commit and push everything. Complete when the
+> acceptance table in §5 is filled.
+
+## 3. Workstreams
+
+### W1 — hand-off items (core brief §1–§4)
+
+| Item | Where | Acceptance |
+|---|---|---|
+| LICENSE Apache-2.0 for own code | repo root | byte-identical to core's LICENSE (sha256 `cfc7749b…`) |
+| `vendor/LICENSES.tsv` + `tools/license-lint.sh` | new | one row per MANIFEST source **and** per vendored crate (registries: rows generated from cargo metadata `license` fields, evidence = the crate's LICENSE file or `upstream`); `--selftest` 8/8; audit runs it (rc counts) |
+| rule 3 relaxed wording | `docs/offline.md` §1b | core's text; "cross-core pin equality is not audited" sentence added |
+| sparse assertion | `tools/audit-offline.sh` A6 | when `core.sparseCheckout` is set on pdk-sky130 the list is exactly `rusteda-e7a6777d/`; G7 still proves content |
+| README license paragraph | `README.md` | core's wording, adapted to this layout |
+
+Not in scope: CI for rust (owner declined on 2026-12-27; core's brief lists it as a one-liner for
+later), RustSim/RustSRAM/Schem breadth beyond uart-tx.
+
+### W2 — three T2 packs
+
+1. **`uart-tx`** — a *design* pack: the agent writes `uart_tx.sv` from a written spec
+   (8N1, 16-bit baud divisor from `design.json`-independent parameter, `start/tx` handshake,
+   `busy`), the pack's `design.json` names it as `rtl_files`; hidden RustSim testbench at top
+   `tb` drives bytes through and checks every bit period of `txd` (zero-delay, post-route);
+   the flow must still close 17/17 and `sim` must pass with 0 failed assertions. Seed = an
+   empty/stub module → fails at lint or sim. Ranking: wirelength.
+2. **`rustsys-defects`** — code pack (RustSys, `crates/verify/rustsys-defects`): a new
+   structural-defect class that `rustsys lint` must flag; hidden tests plant it; the companion
+   `rustsys` is rebuilt and the first-chip flow must stay green. Cold build ~10 min (measure first).
+3. **`ruststa-clamp`** — code pack (RustSTA): the documented slew-clamp / port-exclusion bug-fix
+   class with analytic-case hidden tests; companion `ruststa` rebuilt; flow green.
+
+All three: `seed/` FAILS, `reference/` PASSES, both asserted by selfcheck (S17–S19).
+
+### W3 — agent rounds + a2 rehearsal
+
+- Round 1 on each new pack with glm-5.4; **deliberately** route `ruststa-clamp` round 1 to local
+  qwen4 to produce a real FAIL for the a2 path (if it passes, record that — the T1 routing claim
+  strengthens instead).
+- a2: `agentbench.sh feedback <pack>` → round-2 agent (glm-5.4) sees only `feedback.md`; ledger
+  rows for every attempt; `agent=roundN-<pack>/<model>` tags; flip rate recorded in §5.
+- SDL5 gate: two max-tokens deaths on a pack → stop, escalate tier, never redispatch same model.
+
+### W4 — guardrails
+
+verify 17/17 · audit rc=0 (A1–A6 + license lint) · selfcheck green · every commit pushed ·
+one Linux `--network none` proof on the final tree (`_builds/linux-offline-r3.log`, both chains,
+selfcheck inside) · acceptance table filled.
+
+## 4. Retro slot (filled at the end of round 3)
+
+| # | Symptom | Root cause | Measure |
+|---|---|---|---|
+| | | | |
+
+## 5. Acceptance record
+
+| Item | Status | Evidence |
+|---|---|---|
+| W1 LICENSE byte-identical | ☐ | |
+| W1 LICENSES.tsv + license-lint 8/8, audit rc 0 | ☐ | |
+| W1 rule 3 wording + sparse assertion | ☐ | |
+| W2 uart-tx / rustsys-defects / ruststa-clamp (seed FAIL, ref PASS) | ☐ | |
+| W3 round-1 attempts per new pack | ☐ | |
+| W3 a2 rehearsal (FAIL → feedback → round 2) | ☐ | |
+| W4 green at every commit + Linux r3 proof | ☐ | |

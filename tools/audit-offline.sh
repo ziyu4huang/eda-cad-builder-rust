@@ -97,6 +97,16 @@ while read -r key sm_path; do
         ../*) ;;
         *)  a6_bad="$a6_bad $sm_path(url must be relative: $url)" ;;
     esac
+    # Sparse-checkout (hand-off §4): when enabled, the set must be exactly the consumed subdir —
+    # a silently different/empty sparse set would pass the gitlink checks and starve G6/G7.
+    if git -C "$REPO_ROOT/$sm_path" config --get core.sparseCheckout >/dev/null 2>&1; then
+        case "$sm_path" in
+            vendor/external/pdk-sky130) want_sparse="rusteda-e7a6777d" ;;
+            *)                        want_sparse="" ;;   # not expected on any other submodule
+        esac
+        got_sparse=$(git -C "$REPO_ROOT/$sm_path" sparse-checkout list 2>/dev/null | tr '\n' ' ' | sed 's/ $//')
+        [ "$got_sparse" = "$want_sparse" ] || a6_bad="$a6_bad $sm_path(sparse set '$got_sparse' want '$want_sparse')"
+    fi
 done < <(git -C "$REPO_ROOT" config -f "$REPO_ROOT/.gitmodules" --get-regexp '^submodule\..*\.path$')
 if [ -z "$a6_bad" ]; then
     say A6 PASS "submodules at pin + relative urls:$(git -C "$REPO_ROOT" submodule status | awk '{printf " %s@%s", $2, substr($1,1,8)}')"
