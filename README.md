@@ -38,8 +38,8 @@ tools/build.sh          # cargo build --locked --release --offline: rusteda + 8 
 FEATURES=default tools/build.sh   # same, keeping default features (gpui GUI; macOS needs the Xcode Metal Toolchain component)
 tools/verify.sh         # 17 gates -> output/verify/gates.tsv
 tools/verify-gates.sh count
-tools/audit-offline.sh  # A1 tree · A2 fetch --offline per vendored ws (isolated CARGO_HOME) · A3 no .git · A4 pins · A5 nothing silently skipped · A6 submodules at pin
-tools/agentbench/agentbench.sh selfcheck   # 25 controls: pos/neg, tamper, F1 guard, digest stability, code packs, functional oracle
+tools/audit-offline.sh  # A1 tree · A2 fetch --offline per vendored ws (isolated CARGO_HOME) · A3 no .git · A4 pins · A5 nothing silently skipped · A6 submodules at pin (+sparse set) · A7 license contract
+tools/agentbench/agentbench.sh selfcheck   # 27 controls: pos/neg, tamper, F1 guard, digest stability, code packs, functional oracles
 ```
 
 Linux proof in docker (`--network none`), see [docs/offline.md](docs/offline.md) §3:
@@ -75,3 +75,11 @@ tools/vendor.sh [ref]            # clone pins, cargo vendor all workspaces, whee
 tools/make-ihp-fixture.sh        # trim IHP PDK to expected.json's pinned files
 tools/make-sky130-fixture.sh     # trim SKY130A (via Ciel) to the pinned files
 ```
+
+## 授權(License)
+
+自有程式碼(`tools/`、`tests/`、`docs/`)= **Apache-2.0**,見 [LICENSE](LICENSE)。`vendor/*` 與
+`vendor/external/*` 是上游來源 / 資料,**各自沿用上游授權**(隨來源樹內的 LICENSE / COPYING);
+每個 vendored 來源與 crate 的授權、證據檔登記在 [`vendor/LICENSES.tsv`](vendor/LICENSES.tsv)
+(人工確認;`tools/license-lint.sh` + audit A7 把關:新增 vendored 組件必補一列)。
+

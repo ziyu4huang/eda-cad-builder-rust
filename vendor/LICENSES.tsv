@@ -1,0 +1,852 @@
+# vendor/LICENSES.tsv — 每個 vendored 來源 / crate 一列人工確認過的授權(name/spdx/evidence/note,tab 分欄)
+# 產生:tools/license-lint.sh --generate > vendor/LICENSES.tsv(離線純解析 MANIFEST.txt / Cargo.toml;勿手改,改了 lint 會紅)
+name	spdx	evidence	note
+suite	Apache-2.0	LICENSE	
+modules/modules/RustDRC	Apache-2.0	LICENSE	
+modules/modules/RustEDA-Common	Apache-2.0	LICENSE	
+modules/modules/RustEMS	Apache-2.0	LICENSE	
+modules/modules/RustLVS	Apache-2.0	LICENSE	
+modules/modules/RustLayout	Apache-2.0	LICENSE	
+modules/modules/RustRCX	Apache-2.0	LICENSE	
+modules/modules/RustROAD	Apache-2.0	LICENSE	
+modules/modules/RustSRAM	Apache-2.0	LICENSE	
+modules/modules/RustSTA	Apache-2.0	LICENSE	
+modules/modules/RustSchem	Apache-2.0	LICENSE	
+modules/modules/RustSim	Apache-2.0	LICENSE	
+modules/modules/RustSpice	Apache-2.0	LICENSE	
+modules/modules/RustSys	Apache-2.0	LICENSE	
+ab_glyph	Apache-2.0	LICENSE	versions 0.2.32,0.2.33
+ab_glyph_rasterizer	Apache-2.0	LICENSE	
+accesskit	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+addr2line	Apache-2.0 OR MIT	LICENSE-APACHE	
+adler2	0BSD OR MIT OR Apache-2.0	LICENSE-0BSD	
+aes	MIT OR Apache-2.0	LICENSE-APACHE	
+ahash	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.8.15,0.8.17,0.8.12
+aho-corasick	Unlicense OR MIT	COPYING	
+aligned	MIT OR Apache-2.0	LICENSE-APACHE	
+aligned-vec	MIT	LICENSE	
+allocator-api2	MIT OR Apache-2.0	LICENSE-APACHE	
+android-activity	MIT OR Apache-2.0	LICENSE	
+android-properties	MIT	LICENSE	
+android_system_properties	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.1.6,0.1.7
+anstream	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.1,1.0.0
+anstyle	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.15,1.0.14
+anstyle-parse	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.1,1.0.0
+anstyle-query	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.6,1.1.5
+anstyle-wincon	MIT OR Apache-2.0	LICENSE-APACHE	versions 3.0.12,3.0.11
+anyhow	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.105,1.0.104
+ar_archive_writer	Apache-2.0 WITH LLVM-exception	LICENSE.txt	versions 0.5.5,0.5.3
+arbitrary	MIT OR Apache-2.0	LICENSE-APACHE	
+arboard	MIT OR Apache-2.0	LICENSE-APACHE.txt	
+arg_enum_proc_macro	MIT	LICENSE	
+arrayref	BSD-2-Clause	LICENSE	
+arrayvec	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.7.9,0.7.8
+as-raw-xcb-connection	MIT OR Apache-2.0	LICENSE-APACHE	
+as-slice	MIT OR Apache-2.0	LICENSE-APACHE	
+ash	MIT OR Apache-2.0	LICENSE-APACHE	
+ash-window	MIT OR Apache-2.0	LICENSE-APACHE	
+ashpd	MIT	LICENSE	versions 0.11.1,0.12.3
+async-broadcast	MIT OR Apache-2.0	LICENSE-APACHE	
+async-channel	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.9.0,2.5.0
+async-compression	MIT OR Apache-2.0	LICENSE-APACHE	
+async-executor	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-fs	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-global-executor	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-io	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-lock	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-net	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-process	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-recursion	MIT OR Apache-2.0	LICENSE-APACHE	
+async-signal	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-std	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-task	Apache-2.0 OR MIT	LICENSE-APACHE	
+async-trait	MIT OR Apache-2.0	LICENSE-APACHE	
+async_zip	MIT	LICENSE	
+atomic	Apache-2.0/MIT	LICENSE-APACHE	
+atomic-waker	Apache-2.0 OR MIT	LICENSE-APACHE	
+autocfg	Apache-2.0 OR MIT	LICENSE-APACHE	
+av-scenechange	MIT	LICENSE	
+av1-grain	BSD-2-Clause	LICENSE	
+avif-serialize	BSD-3-Clause	LICENSE	
+backtrace	MIT OR Apache-2.0	LICENSE-APACHE	
+base64	MIT OR Apache-2.0	LICENSE-APACHE	
+bindgen	BSD-3-Clause	LICENSE	
+bit-set	Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.10.0,0.8.0
+bit-vec	Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.9.1,0.8.0
+bit_field	Apache-2.0/MIT	LICENSE-APACHE	
+bitflags	MIT OR Apache-2.0	LICENSE-APACHE	
+bitflags	MIT/Apache-2.0	LICENSE-APACHE	
+bitstream-io	MIT/Apache-2.0	LICENSE-APACHE	
+blade-graphics	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+blade-macros	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+blade-util	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+block	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+block-buffer	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.12.1,0.10.4
+block-padding	MIT OR Apache-2.0	LICENSE-APACHE	
+block2	MIT	upstream	no license file in crate; SPDX from Cargo.toml; versions 0.6.2,0.5.1
+blocking	Apache-2.0 OR MIT	LICENSE-APACHE	
+bstr	MIT OR Apache-2.0	COPYING	
+built	MIT	LICENSE	
+bumpalo	MIT OR Apache-2.0	LICENSE-APACHE	versions 3.20.4,3.20.3
+bytemuck	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE	
+bytemuck_derive	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE	
+byteorder	Unlicense OR MIT	COPYING	versions 1.5.1,1.5.0
+byteorder-lite	Unlicense OR MIT	UNLICENSE	
+bytes	MIT	LICENSE	versions 1.12.2,1.12.1
+calloop	MIT	LICENSE.txt	versions 0.13.0,0.14.5
+calloop-wayland-source	MIT	LICENSE.txt	versions 0.4.1,0.3.0,0.4.2
+cbc	MIT OR Apache-2.0	LICENSE-APACHE	
+cbindgen	MPL-2.0	LICENSE	
+cc	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.12.0,1.13.0,1.8.0
+cexpr	Apache-2.0/MIT	LICENSE-APACHE	
+cfg-if	MIT OR Apache-2.0	LICENSE-APACHE	
+cfg_aliases	MIT	LICENSE	
+cgl	MIT / Apache-2.0	COPYING	
+chacha20	MIT OR Apache-2.0	LICENSE-APACHE	
+cipher	MIT OR Apache-2.0	LICENSE-APACHE	
+clang-sys	Apache-2.0	LICENSE.txt	
+clap	MIT OR Apache-2.0	LICENSE-APACHE	versions 4.6.10,4.6.7
+clap_builder	MIT OR Apache-2.0	LICENSE-APACHE	versions 4.6.10,4.6.7
+clap_complete	MIT OR Apache-2.0	LICENSE-APACHE	
+clap_derive	MIT OR Apache-2.0	LICENSE-APACHE	versions 4.6.9,4.6.7
+clap_lex	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.2,1.1.1
+clipboard-win	BSL-1.0	upstream	no license file in crate; SPDX from Cargo.toml; versions 5.4.3,5.5.0
+cocoa	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.25.0,0.26.0
+cocoa-foundation	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.1.2,0.2.0
+codespan-reporting	Apache-2.0	LICENSE	versions 0.13.1,0.12.0
+coe-rs	MIT	LICENSE	
+color	Apache-2.0 OR MIT	LICENSE-APACHE	
+color_quant	MIT	LICENSE	
+colorchoice	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.6,1.0.5
+combine	MIT	LICENSE	versions 4.6.9,4.6.10
+command-fds	Apache-2.0	LICENSE	
+compression-codecs	MIT OR Apache-2.0	LICENSE-APACHE	
+compression-core	MIT OR Apache-2.0	LICENSE-APACHE	
+concurrent-queue	Apache-2.0 OR MIT	LICENSE-APACHE	
+const-oid	Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.10.3,0.10.2
+const-random	MIT OR Apache-2.0	LICENSE-APACHE	
+const-random-macro	MIT OR Apache-2.0	LICENSE-APACHE	
+convert_case	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+core-foundation	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.9.4,0.10.0
+core-foundation-sys	MIT OR Apache-2.0	LICENSE-APACHE	
+core-graphics	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.23.2,0.24.0
+core-graphics-helmer-fork	MIT OR Apache-2.0	LICENSE-APACHE	
+core-graphics-types	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.1.3,0.2.0
+core-graphics2	MIT OR Apache-2.0	LICENSE-APACHE	
+core-text	MIT OR Apache-2.0	LICENSE-APACHE	
+core-video	MIT OR Apache-2.0	LICENSE-APACHE	
+core_detect	MIT/Apache-2.0	LICENSE-APACHE	
+core_maths	MIT	LICENSE	
+cosmic-text	MIT OR Apache-2.0	LICENSE-APACHE	
+cpufeatures	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.3.1,0.2.17
+cranelift-bforest	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-bitset	Apache-2.0 WITH LLVM-exception	upstream	no license file in crate; SPDX from Cargo.toml
+cranelift-codegen	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-codegen-meta	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-codegen-shared	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-control	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-entity	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-frontend	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-isle	Apache-2.0 WITH LLVM-exception	upstream	no license file in crate; SPDX from Cargo.toml
+cranelift-jit	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-module	Apache-2.0 WITH LLVM-exception	LICENSE	
+cranelift-native	Apache-2.0 WITH LLVM-exception	LICENSE	
+crc32fast	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.5.6,1.5.3,1.5.2
+crossbeam-deque	MIT OR Apache-2.0	LICENSE-APACHE	
+crossbeam-epoch	MIT OR Apache-2.0	LICENSE-APACHE	
+crossbeam-queue	MIT OR Apache-2.0	LICENSE-APACHE	
+crossbeam-utils	MIT OR Apache-2.0	LICENSE-APACHE	
+crossterm	MIT	LICENSE	
+crossterm_winapi	MIT	LICENSE	
+crunchy	MIT	LICENSE	
+crypto-common	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.2,0.1.7
+ctor	Apache-2.0 OR MIT	LICENSE-APACHE	
+ctor-proc-macro	Apache-2.0 OR MIT	LICENSE-APACHE	
+cudarc	MIT OR Apache-2.0	LICENSE-APACHE	
+cursor-icon	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE	
+data-url	MIT OR Apache-2.0	LICENSE-APACHE	
+dbgf	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+deflate64	MIT	LICENSE	
+derive_more	MIT	LICENSE	
+digest	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.11.3,0.10.7
+dirs	MIT OR Apache-2.0	LICENSE-APACHE	versions 5.0.1,4.0.0
+dirs-sys	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.4.1,0.3.7
+dispatch	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+dispatch2	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+displaydoc	MIT OR Apache-2.0	LICENSE-APACHE	
+dlib	MIT	LICENSE.txt	
+document-features	MIT OR Apache-2.0	LICENSE-APACHE	
+downcast-rs	MIT/Apache-2.0	LICENSE-APACHE	
+dpi	Apache-2.0 AND MIT	LICENSE	
+dtor	Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+dtor-proc-macro	Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+dunce	CC0-1.0 OR MIT-0 OR Apache-2.0	LICENSE	
+duplicate	MIT OR Apache-2.0	LICENSE-APACHE	
+dwrote	MPL-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+dyn-clone	MIT OR Apache-2.0	LICENSE-APACHE	
+dyn-stack	MIT	LICENSE	versions 0.13.2,0.11.0
+dyn-stack-macros	MIT	LICENSE	
+ecolor	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+egui	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+egui-wgpu	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+egui-winit	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+egui_dock	MIT	LICENSE	
+egui_extras	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+either	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.19.0,1.18.0
+emath	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+embed-resource	MIT	LICENSE	
+encoding_rs	(Apache-2.0 OR MIT) AND BSD-3-Clause	LICENSE-APACHE	
+endi	MIT	LICENSE-MIT	
+enum-as-inner	MIT/Apache-2.0	LICENSE-APACHE	
+enum-map	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+enum-map-derive	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+enumflags2	MIT OR Apache-2.0	LICENSE-APACHE	
+enumflags2_derive	MIT OR Apache-2.0	LICENSE-APACHE	
+epaint	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+epaint_default_fonts	(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0	upstream	no license file in crate; SPDX from Cargo.toml
+equator	MIT	LICENSE	versions 0.2.2,0.4.2
+equator-macro	MIT	LICENSE	versions 0.4.2,0.2.1
+equivalent	Apache-2.0 OR MIT	LICENSE-APACHE	
+erased-serde	MIT OR Apache-2.0	LICENSE-APACHE	
+errno	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.3.15,0.3.14
+error-code	BSL-1.0	LICENSE	
+etagere	MIT/Apache-2.0	LICENSE-APACHE	
+euclid	MIT OR Apache-2.0	LICENSE-APACHE	
+event-listener	Apache-2.0 OR MIT	LICENSE-APACHE	versions 5.4.2,2.5.3
+event-listener-strategy	Apache-2.0 OR MIT	LICENSE-APACHE	
+exr	BSD-3-Clause	LICENSE.md	
+faer	MIT	LICENSE	
+faer-entity	MIT	LICENSE	
+fallible-iterator	MIT/Apache-2.0	LICENSE-APACHE	
+fastrand	Apache-2.0 OR MIT	LICENSE-APACHE	versions 2.5.0,1.9.0
+fax	MIT	LICENSE	
+fdeflate	MIT OR Apache-2.0	LICENSE-APACHE	
+fearless_simd	Apache-2.0 OR MIT	LICENSE-APACHE	
+filedescriptor	MIT	LICENSE.md	
+filetime	MIT/Apache-2.0	LICENSE-APACHE	
+find-msvc-tools	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.1.16,0.1.17,0.1.14
+fixedbitset	MIT OR Apache-2.0	LICENSE-APACHE	
+flate2	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.11,1.1.10
+float-cmp	MIT	LICENSE	
+float-ord	MIT / Apache-2.0	LICENSE-APACHE	
+float_next_after	MIT	LICENSE	
+flume	Apache-2.0/MIT	LICENSE-APACHE	
+fnv	Apache-2.0 / MIT	LICENSE-APACHE	
+foldhash	Zlib	LICENSE	versions 0.2.0,0.1.5
+font-types	MIT OR Apache-2.0	LICENSE-APACHE	
+fontconfig-parser	MIT	LICENSE	
+fontdb	MIT	LICENSE	versions 0.16.2,0.23.0
+foreign-types	MIT/Apache-2.0	LICENSE-APACHE	
+foreign-types-macros	MIT/Apache-2.0	LICENSE-APACHE	
+foreign-types-shared	MIT/Apache-2.0	LICENSE-APACHE	
+form_urlencoded	MIT OR Apache-2.0	LICENSE-APACHE	
+freetype-sys	MIT	LICENSE	
+fs2	MIT/Apache-2.0	LICENSE-APACHE	
+futf	MIT / Apache-2.0	LICENSE-APACHE	
+futures	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-channel	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-core	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-executor	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-io	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-lite	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.13.0,2.6.1
+futures-macro	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-sink	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-task	MIT OR Apache-2.0	LICENSE-APACHE	
+futures-util	MIT OR Apache-2.0	LICENSE-APACHE	
+gemm	MIT	LICENSE	
+gemm-c32	MIT	LICENSE	
+gemm-c64	MIT	LICENSE	
+gemm-common	MIT	LICENSE	
+gemm-f16	MIT	LICENSE	
+gemm-f32	MIT	LICENSE	
+gemm-f64	MIT	LICENSE	
+generativity	MIT OR Apache-2.0	LICENSE-APACHE	
+generic-array	MIT	LICENSE	
+gethostname	Apache-2.0	LICENSE	
+getrandom	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.4.3,0.4.4,0.3.4,0.2.17
+gif	MIT OR Apache-2.0	LICENSE-APACHE	
+gimli	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.31.1,0.32.3
+git2	MIT OR Apache-2.0	LICENSE-APACHE	
+gl_generator	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+glifo	Apache-2.0 OR MIT	LICENSE-APACHE	
+glob	MIT OR Apache-2.0	LICENSE-APACHE	
+globset	Unlicense OR MIT	COPYING	
+gloo-timers	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+glow	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE	versions 0.17.0,0.16.0
+glutin_wgl_sys	Apache-2.0	LICENSE	
+gpu-alloc	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+gpu-alloc-ash	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+gpu-alloc-types	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+gpu-allocator	MIT OR Apache-2.0	LICENSE-APACHE	
+gpui	Apache-2.0	LICENSE-APACHE	
+gpui-macros	Apache-2.0	LICENSE-APACHE	
+gpui_collections	Apache-2.0	LICENSE-APACHE	
+gpui_derive_refineable	Apache-2.0	LICENSE-APACHE	
+gpui_http_client	Apache-2.0	LICENSE-APACHE	
+gpui_media	Apache-2.0	LICENSE-APACHE	
+gpui_perf	Apache-2.0	LICENSE-APACHE	
+gpui_refineable	Apache-2.0	LICENSE-APACHE	
+gpui_semantic_version	Apache-2.0	LICENSE-APACHE	
+gpui_sum_tree	Apache-2.0	LICENSE-APACHE	
+gpui_util	Apache-2.0	LICENSE-APACHE	
+gpui_util_macros	Apache-2.0	LICENSE-APACHE	
+grid	MIT	LICENSE	
+guillotiere	MIT/Apache-2.0	LICENSE-APACHE	
+h2	MIT	LICENSE	
+half	MIT OR Apache-2.0	LICENSE-APACHE	
+harfrust	MIT	LICENSE	
+hashbrown	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.16.1,0.17.2,0.15.5,0.14.5,0.17.1
+heck	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.5.0,0.4.1
+hermit-abi	MIT OR Apache-2.0	LICENSE-APACHE	
+hex	MIT OR Apache-2.0	LICENSE-APACHE	
+hexf-parse	CC0-1.0	upstream	no license file in crate; SPDX from Cargo.toml
+hidden-trait	MIT	LICENSE	
+hkdf	MIT OR Apache-2.0	LICENSE-APACHE	
+hmac	MIT OR Apache-2.0	LICENSE-APACHE	
+home	MIT OR Apache-2.0	LICENSE-APACHE	
+http	MIT OR Apache-2.0	LICENSE-APACHE	
+http-body	MIT	LICENSE	
+http-body-util	MIT	LICENSE	
+httparse	MIT OR Apache-2.0	LICENSE-APACHE	
+hybrid-array	MIT OR Apache-2.0	LICENSE-APACHE	
+hyper	MIT	LICENSE	
+hyper-rustls	Apache-2.0 OR ISC OR MIT	LICENSE-APACHE	
+hyper-util	MIT	LICENSE	
+icu_collections	Unicode-3.0	LICENSE	versions 2.4.0,2.3.0
+icu_locale_core	Unicode-3.0	LICENSE	versions 2.4.0,2.3.0
+icu_normalizer	Unicode-3.0	LICENSE	versions 2.4.0,2.3.0
+icu_normalizer_data	Unicode-3.0	LICENSE	versions 2.4.0,2.3.0
+icu_properties	Unicode-3.0	LICENSE	versions 2.4.0,2.3.0
+icu_properties_data	Unicode-3.0	LICENSE	versions 2.4.0,2.3.0
+icu_provider	Unicode-3.0	LICENSE	versions 2.4.0,2.3.1
+idna	MIT OR Apache-2.0	LICENSE-APACHE	
+idna_adapter	Apache-2.0 OR MIT	LICENSE-APACHE	
+image	MIT OR Apache-2.0	LICENSE-APACHE	
+image-webp	MIT OR Apache-2.0	LICENSE-APACHE	
+imagesize	MIT	LICENSE	
+imgref	CC0-1.0 OR Apache-2.0	LICENSE-APACHE	
+indexmap	Apache-2.0 OR MIT	LICENSE-APACHE	
+inout	MIT OR Apache-2.0	LICENSE-APACHE	
+instant	BSD-3-Clause	LICENSE	
+interpolate_name	MIT	LICENSE	
+inventory	MIT OR Apache-2.0	LICENSE-APACHE	
+io-surface	MIT OR Apache-2.0	LICENSE-APACHE	
+ipnet	MIT OR Apache-2.0	LICENSE-APACHE	
+is-docker	MIT	LICENSE	
+is-wsl	MIT	LICENSE	
+is_terminal_polyfill	MIT OR Apache-2.0	LICENSE-APACHE	
+itertools	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.15.0,0.14.0,0.13.0
+itoa	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.19,1.0.18
+jni	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+jni-macros	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+jni-sys	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.4.1,0.3.1
+jni-sys-macros	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+jobserver	MIT OR Apache-2.0	LICENSE-APACHE	
+js-sys	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.3.107,0.3.106
+khronos-egl	MIT/Apache-2.0	LICENSE-APACHE	
+khronos_api	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+kurbo	Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.13.1,0.11.3
+kv-log-macro	MIT OR Apache-2.0	LICENSE-APACHE	
+lazy_static	MIT OR Apache-2.0	LICENSE-APACHE	
+leak	Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+leaky-cow	MIT / Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+lebe	BSD-3-Clause	LICENSE-BSD-3-Clause	
+libc	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.191,0.2.189
+libfuzzer-sys	(MIT OR Apache-2.0) AND NCSA	LICENSE-APACHE	
+libgit2-sys	MIT OR Apache-2.0	LICENSE-APACHE	
+libloading	ISC	LICENSE	versions 0.8.9,0.9.0
+libm	MIT	LICENSE.txt	
+libredox	MIT	LICENSE	
+libz-sys	MIT OR Apache-2.0	LICENSE-APACHE	
+linebender_resource_handle	Apache-2.0 OR MIT	LICENSE-APACHE	
+linux-raw-sys	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.12.1,0.4.15
+litemap	Unicode-3.0	LICENSE	
+litrs	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.0,1.0.0
+lock_api	MIT OR Apache-2.0	LICENSE-APACHE	
+log	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.4.35,0.4.34
+loop9	MIT	LICENSE	
+lru-slab	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE	
+lyon	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+lyon_algorithms	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+lyon_geom	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+lyon_path	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+lyon_tessellation	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+mac	MIT/Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+mach2	BSD-2-Clause OR MIT OR Apache-2.0	LICENSE-APACHE	
+malloc_buf	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+matrixcompare	MIT	LICENSE	
+matrixcompare-core	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+maybe-rayon	MIT	LICENSE	
+md-5	MIT OR Apache-2.0	LICENSE-APACHE	
+memchr	Unlicense OR MIT	COPYING	
+memmap2	MIT OR Apache-2.0	LICENSE-APACHE	
+memoffset	MIT	LICENSE	
+metal	MIT OR Apache-2.0	LICENSE-APACHE	
+mime	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.3.18,0.3.17
+mime_guess	MIT	LICENSE	
+mime_guess2	MIT	LICENSE	
+minimal-lexical	MIT/Apache-2.0	LICENSE.md	
+miniz_oxide	MIT OR Zlib OR Apache-2.0	LICENSE	versions 0.9.1,0.8.9
+mint	MIT	LICENSE	
+mio	MIT	LICENSE	
+moxcms	BSD-3-Clause OR Apache-2.0	LICENSE.md	versions 0.8.1,0.8.2
+multiversion_no_op	Apache-2.0 OR MIT	LICENSE-APACHE	
+naga	MIT OR Apache-2.0	LICENSE.APACHE	versions 30.0.2,25.0.1
+naga-types	MIT OR Apache-2.0	LICENSE.APACHE	
+nano-gemm	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nano-gemm-c32	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nano-gemm-c64	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nano-gemm-codegen	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nano-gemm-core	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nano-gemm-f32	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nano-gemm-f64	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+nanorand	Zlib	LICENSE.md	
+ndk	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+ndk-context	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+ndk-sys	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+new_debug_unreachable	MIT	LICENSE-MIT	
+nix	MIT	LICENSE	versions 0.31.3,0.29.0
+no_std_io2	Apache-2.0 OR MIT	LICENSE-APACHE	
+nohash-hasher	Apache-2.0 OR MIT	LICENSE-APACHE	
+nom	MIT	LICENSE	versions 8.0.0,7.1.3
+noop_proc_macro	MIT	LICENSE	
+npyz	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+ntapi	Apache-2.0 OR MIT	LICENSE-APACHE	
+num	MIT OR Apache-2.0	LICENSE-APACHE	
+num-bigint	MIT OR Apache-2.0	LICENSE-APACHE	
+num-bigint-dig	MIT/Apache-2.0	LICENSE-APACHE	
+num-complex	MIT OR Apache-2.0	LICENSE-APACHE	
+num-derive	MIT OR Apache-2.0	LICENSE-APACHE	
+num-integer	MIT OR Apache-2.0	LICENSE-APACHE	
+num-iter	MIT OR Apache-2.0	LICENSE-APACHE	
+num-rational	MIT OR Apache-2.0	LICENSE-APACHE	
+num-traits	MIT OR Apache-2.0	LICENSE-APACHE	
+num_cpus	MIT OR Apache-2.0	LICENSE-APACHE	
+num_enum	BSD-3-Clause OR MIT OR Apache-2.0	LICENSE-APACHE	
+num_enum_derive	BSD-3-Clause OR MIT OR Apache-2.0	LICENSE-APACHE	
+objc	MIT	LICENSE.txt	
+objc-foundation	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc-sys	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2	MIT	upstream	no license file in crate; SPDX from Cargo.toml; versions 0.5.3,0.6.5
+objc2-app-kit	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-app-kit	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-cloud-kit	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-contacts	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-core-data	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-core-foundation	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-core-graphics	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-core-image	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-core-location	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-encode	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-foundation	MIT	upstream	no license file in crate; SPDX from Cargo.toml; versions 0.3.2,0.2.2
+objc2-io-surface	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-link-presentation	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-metal	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-metal	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-quartz-core	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-quartz-core	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-symbols	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-ui-kit	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-ui-kit	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-uniform-type-identifiers	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-uniform-type-identifiers	Zlib OR Apache-2.0 OR MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc2-user-notifications	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc_exception	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+objc_id	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+object	Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.39.1,0.37.3
+once_cell	MIT OR Apache-2.0	LICENSE-APACHE	
+once_cell_polyfill	MIT OR Apache-2.0	LICENSE-APACHE	
+oo7	MIT	LICENSE	
+open	MIT	LICENSE.md	
+openssl-probe	MIT OR Apache-2.0	LICENSE-APACHE	
+option-ext	MPL-2.0	LICENSE.txt	
+orbclient	MIT	LICENSE	
+ordered-float	MIT	LICENSE-MIT	
+ordered-stream	MIT OR Apache-2.0	LICENSE-APACHE	
+os_pipe	MIT	LICENSE	versions 1.2.3,1.2.4
+owned_ttf_parser	Apache-2.0	LICENSE	versions 0.25.1,0.25.3
+parking	Apache-2.0 OR MIT	LICENSE-APACHE	
+parking_lot	MIT OR Apache-2.0	LICENSE-APACHE	
+parking_lot_core	MIT OR Apache-2.0	LICENSE-APACHE	
+paste	MIT OR Apache-2.0	LICENSE-APACHE	
+pastey	MIT OR Apache-2.0	LICENSE-APACHE	
+pathfinder_geometry	MIT/Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+pathfinder_simd	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+pbkdf2	MIT OR Apache-2.0	LICENSE-APACHE	
+peniko	Apache-2.0 OR MIT	LICENSE-APACHE	
+percent-encoding	MIT OR Apache-2.0	LICENSE-APACHE	
+pest	MIT OR Apache-2.0	LICENSE-APACHE	
+pest_derive	MIT OR Apache-2.0	LICENSE-APACHE	
+pest_generator	MIT OR Apache-2.0	LICENSE-APACHE	
+pest_meta	MIT OR Apache-2.0	LICENSE-APACHE	
+pest_stack_guard	MIT OR Apache-2.0	LICENSE-APACHE	
+petgraph	MIT OR Apache-2.0	LICENSE-APACHE	
+phf	MIT	LICENSE	
+phf_generator	MIT	LICENSE	
+phf_macros	MIT	LICENSE	
+phf_shared	MIT	LICENSE	
+pico-args	MIT	LICENSE	
+pin-project	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.2.0,1.1.13
+pin-project-internal	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.2.0,1.1.13
+pin-project-lite	Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.2.18,0.2.19,0.2.17
+pin-utils	MIT OR Apache-2.0	LICENSE-APACHE	
+piper	MIT OR Apache-2.0	LICENSE-APACHE	
+pkg-config	MIT OR Apache-2.0	LICENSE-APACHE	
+plain	MIT/Apache-2.0	LICENSE-APACHE	
+png	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.18.1,0.17.16
+polling	Apache-2.0 OR MIT	LICENSE-APACHE	versions 3.11.0,3.12.0
+pollster	Apache-2.0/MIT	LICENSE-APACHE	
+pollster	MIT OR Apache-2.0	LICENSE-APACHE	
+polycool	MIT OR Apache-2.0	LICENSE-APACHE	
+portable-atomic	Apache-2.0 OR MIT	LICENSE-APACHE	
+portable-atomic-util	Apache-2.0 OR MIT	LICENSE-APACHE	
+postage	MIT	LICENSE	
+potential_utf	Unicode-3.0	LICENSE	
+ppv-lite86	MIT OR Apache-2.0	LICENSE-APACHE	
+presser	MIT OR Apache-2.0	LICENSE-APACHE	
+prettyplease	MIT OR Apache-2.0	LICENSE-APACHE	
+proc-macro-crate	MIT OR Apache-2.0	LICENSE-APACHE	
+proc-macro-error-attr2	MIT OR Apache-2.0	LICENSE-APACHE	
+proc-macro-error2	MIT OR Apache-2.0	LICENSE-APACHE	
+proc-macro2	MIT OR Apache-2.0	LICENSE-APACHE	
+proc-macro2-diagnostics	MIT/Apache-2.0	LICENSE-APACHE	
+profiling	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+profiling-procmacros	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+psm	MIT OR Apache-2.0	LICENSE-APACHE	
+pulp	MIT	LICENSE	versions 0.18.22,0.21.5,0.22.3
+pulp-wasm-simd-flag	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+pxfm	BSD-3-Clause OR Apache-2.0	LICENSE.md	versions 0.1.30,0.2.1
+py_literal	MIT OR Apache-2.0	LICENSE-APACHE	
+qoi	MIT/Apache-2.0	LICENSE-APACHE	
+quick-error	MIT/Apache-2.0	LICENSE-APACHE	
+quick-xml	MIT	LICENSE-MIT.md	versions 0.41.0,0.42.0
+quinn	MIT OR Apache-2.0	LICENSE-APACHE	
+quinn-proto	MIT OR Apache-2.0	LICENSE-APACHE	
+quinn-udp	MIT OR Apache-2.0	LICENSE-APACHE	
+quote	MIT OR Apache-2.0	LICENSE-APACHE	
+r-efi	MIT OR Apache-2.0 OR LGPL-2.1-or-later	upstream	no license file in crate; SPDX from Cargo.toml; versions 6.0.0,7.2.0,5.3.0
+rand	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.8.8,0.9.5,0.10.3
+rand_chacha	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.3.1,0.9.0
+rand_core	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.6.4,0.9.5,0.10.1
+rand_distr	MIT OR Apache-2.0	LICENSE-APACHE	
+rand_pcg	MIT OR Apache-2.0	LICENSE-APACHE	
+range-alloc	MIT OR Apache-2.0	LICENSE.APACHE	
+rangemap	MIT/Apache-2.0	LICENSE-APACHE	
+rav1e	BSD-2-Clause	LICENSE	
+ravif	BSD-3-Clause	LICENSE	
+raw-cpuid	MIT	LICENSE.md	
+raw-window-handle	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE.md	
+raw-window-metal	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.0,0.4.0
+rayon	MIT OR Apache-2.0	LICENSE-APACHE	
+rayon-core	MIT OR Apache-2.0	LICENSE-APACHE	
+read-fonts	MIT OR Apache-2.0	LICENSE-APACHE	
+reborrow	MIT	LICENSE	
+redox_syscall	MIT	LICENSE	versions 0.5.18,0.4.1,0.9.5,0.2.16
+redox_users	MIT	LICENSE	
+ref-cast	MIT OR Apache-2.0	LICENSE-APACHE	
+ref-cast-impl	MIT OR Apache-2.0	LICENSE-APACHE	
+regalloc2	Apache-2.0 WITH LLVM-exception	LICENSE	
+regex	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.13.2,1.13.1
+regex-automata	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.4.19,0.4.18
+regex-syntax	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.8.12,0.8.11
+region	MIT	LICENSE	
+renderdoc-sys	MIT OR Apache-2.0	LICENSE-APACHE	
+resvg	Apache-2.0 OR MIT	LICENSE-APACHE	
+rfd	MIT	LICENSE	
+rgb	MIT	LICENSE	
+ring	Apache-2.0 AND ISC	LICENSE	
+roxmltree	MIT OR Apache-2.0	LICENSE-APACHE	
+rust-embed	MIT	LICENSE	
+rust-embed-impl	MIT	LICENSE	
+rust-embed-utils	MIT	LICENSE	
+rustc-demangle	MIT/Apache-2.0	LICENSE-APACHE	
+rustc-hash	Apache-2.0 OR MIT	LICENSE-APACHE	
+rustc-hash	Apache-2.0/MIT	LICENSE-APACHE	
+rustc_version	MIT OR Apache-2.0	LICENSE-APACHE	
+rusteda-cli-common	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rusteda-compute	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rusteda-core	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rusteda-formats	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rusteda-workspace	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustix	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.1.6,0.38.44,1.1.5
+rustls	Apache-2.0 OR ISC OR MIT	LICENSE-APACHE	
+rustls-native-certs	Apache-2.0 OR ISC OR MIT	LICENSE	
+rustls-pemfile	Apache-2.0 OR ISC OR MIT	LICENSE	
+rustls-pki-types	MIT OR Apache-2.0	LICENSE-APACHE	
+rustls-webpki	ISC	LICENSE	
+rustrcx-core	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustrcx-formats	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustspice-backend-cpu	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustspice-backend-cuda-simt	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustspice-core	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustspice-ir	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustspice-macros	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustspice-solver	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+rustversion	MIT OR Apache-2.0	LICENSE-APACHE	
+rustybuzz	MIT	LICENSE	versions 0.14.1,0.20.1
+ryu	Apache-2.0 OR BSL-1.0	LICENSE-APACHE	
+same-file	Unlicense/MIT	COPYING	
+schannel	MIT	LICENSE.md	
+schemars	MIT	LICENSE	
+schemars_derive	MIT	LICENSE	
+scoped-tls	MIT/Apache-2.0	LICENSE-APACHE	
+scopeguard	MIT OR Apache-2.0	LICENSE-APACHE	
+screencapturekit	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+screencapturekit-sys	MIT OR Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+sctk-adwaita	MIT	LICENSE	
+seahash	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+security-framework	MIT OR Apache-2.0	LICENSE-APACHE	
+security-framework-sys	MIT OR Apache-2.0	LICENSE-APACHE	
+self_cell	Apache-2.0 OR GPL-2.0-only	LICENSE-APACHE	
+semver	MIT OR Apache-2.0	LICENSE-APACHE	
+seq-macro	MIT OR Apache-2.0	LICENSE-APACHE	
+serde	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.228,1.0.229
+serde_core	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.228,1.0.229
+serde_derive	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.0.228,1.0.229
+serde_derive_internals	MIT OR Apache-2.0	LICENSE-APACHE	
+serde_fmt	Apache-2.0 OR MIT	LICENSE-APACHE	
+serde_json	MIT OR Apache-2.0	LICENSE-APACHE	
+serde_json_lenient	MIT/Apache-2.0	LICENSE-APACHE	
+serde_repr	MIT OR Apache-2.0	LICENSE-APACHE	
+serde_spanned	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.2,0.6.9
+serde_urlencoded	MIT/Apache-2.0	LICENSE-APACHE	
+sha1_smol	BSD-3-Clause	LICENSE	
+sha2	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.11.3,0.10.9,0.11.1
+shlex	MIT OR Apache-2.0	LICENSE-APACHE	versions 2.0.1,1.3.0
+signal-hook-registry	MIT OR Apache-2.0	LICENSE-APACHE	
+simd-adler32	MIT	LICENSE.md	
+simd_cesu8	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.2.0,1.2.1
+simd_helpers	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+simdutf8	MIT OR Apache-2.0	LICENSE-Apache	
+simplecss	Apache-2.0 OR MIT	LICENSE-APACHE	
+siphasher	MIT OR Apache-2.0	COPYING	
+skrifa	MIT OR Apache-2.0	LICENSE-APACHE	
+slab	MIT	LICENSE	
+slotmap	Zlib	LICENSE	
+smallvec	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.16.6,1.16.2
+smithay-client-toolkit	MIT	LICENSE.txt	versions 0.19.2,0.20.0
+smithay-clipboard	MIT	LICENSE	
+smol	Apache-2.0 OR MIT	LICENSE-APACHE	
+smol_str	MIT OR Apache-2.0	LICENSE-APACHE	
+socket2	MIT OR Apache-2.0	LICENSE-APACHE	
+spin	MIT	LICENSE	
+spirv	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml; versions 0.4.0+sdk-1.4.341.0,0.3.0+sdk-1.3.268.0
+stable_deref_trait	MIT OR Apache-2.0	LICENSE-APACHE	
+stacker	MIT OR Apache-2.0	LICENSE-APACHE	
+stacksafe	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+stacksafe-macro	Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+static_assertions	MIT OR Apache-2.0	LICENSE-APACHE	
+strict-num	MIT	LICENSE	
+strsim	MIT	LICENSE	
+strum	MIT	LICENSE	versions 0.27.2,0.26.3
+strum_macros	MIT	LICENSE	versions 0.26.4,0.27.2
+subtle	BSD-3-Clause	LICENSE	
+sval	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_buffer	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_dynamic	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_fmt	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_json	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_nested	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_ref	Apache-2.0 OR MIT	LICENSE-APACHE	
+sval_serde	Apache-2.0 OR MIT	LICENSE-APACHE	
+svg_fmt	MIT/Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+svgtypes	Apache-2.0 OR MIT	LICENSE-APACHE	
+swash	Apache-2.0 OR MIT	LICENSE-APACHE	
+syn	MIT OR Apache-2.0	LICENSE-APACHE	versions 3.0.10,2.0.119,3.0.9,3.0.6,1.0.109
+sync_wrapper	Apache-2.0	LICENSE	
+synstructure	MIT	LICENSE	
+sys-locale	MIT OR Apache-2.0	LICENSE-APACHE	
+sysctl	MIT	LICENSE-MIT	
+sysinfo	MIT	LICENSE	
+system-configuration	MIT OR Apache-2.0	LICENSE-APACHE	
+system-configuration-sys	MIT OR Apache-2.0	LICENSE-APACHE	
+taffy	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+take-until	MIT	LICENSE	
+tao-core-video-sys	MIT	LICENSE	
+target-lexicon	Apache-2.0 WITH LLVM-exception	LICENSE	
+tempfile	MIT OR Apache-2.0	LICENSE-APACHE	
+tendril	MIT/Apache-2.0	LICENSE-APACHE	
+termcolor	Unlicense OR MIT	COPYING	
+thiserror	MIT OR Apache-2.0	LICENSE-APACHE	versions 2.0.18,2.0.21,1.0.69
+thiserror-impl	MIT OR Apache-2.0	LICENSE-APACHE	versions 2.0.18,2.0.21,1.0.69
+tiff	MIT	LICENSE	
+tiny-keccak	CC0-1.0	LICENSE	
+tiny-skia	BSD-3-Clause	LICENSE	
+tiny-skia-path	BSD-3-Clause	LICENSE	
+tinystr	Unicode-3.0	LICENSE	versions 0.8.5,0.8.4
+tinyvec	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE.md	
+tokio	MIT	LICENSE	versions 1.54.1,1.54.2,1.53.3
+tokio-rustls	MIT OR Apache-2.0	LICENSE-APACHE	
+tokio-socks	MIT	LICENSE	
+tokio-util	MIT	LICENSE	
+toml	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.8+spec-1.1.0,0.8.23
+toml_datetime	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.3+spec-1.1.0,0.6.11,1.1.2+spec-1.1.0
+toml_edit	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.25.21+spec-1.1.0,0.25.17+spec-1.1.0,0.22.27
+toml_parser	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.1.7+spec-1.1.0,1.1.5+spec-1.1.0
+toml_write	MIT OR Apache-2.0	LICENSE-APACHE	
+toml_writer	MIT OR Apache-2.0	LICENSE-APACHE	
+tower	MIT	LICENSE	
+tower-layer	MIT	LICENSE	
+tower-service	MIT	LICENSE	
+tracing	MIT	LICENSE	
+tracing-attributes	MIT	LICENSE	
+tracing-core	MIT	LICENSE	versions 0.1.36,0.1.37
+tree_magic_mini	MIT	LICENSE	
+try-lock	MIT	LICENSE	
+ttf-parser	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.25.1,0.20.0,0.21.1
+type-map	MIT/Apache-2.0	LICENSE-APACHE	
+typeid	MIT OR Apache-2.0	LICENSE-APACHE	
+typenum	MIT OR Apache-2.0	LICENSE	
+ucd-trie	MIT OR Apache-2.0	LICENSE-APACHE	
+uds_windows	MIT	LICENSE	
+unicase	MIT OR Apache-2.0	LICENSE-APACHE	
+unicode-bidi	MIT OR Apache-2.0	LICENSE-APACHE	
+unicode-bidi-mirroring	MIT/Apache-2.0	LICENSE-APACHE	versions 0.4.0,0.2.0
+unicode-ccc	MIT/Apache-2.0	LICENSE-APACHE	versions 0.2.0,0.4.0
+unicode-general-category	Apache-2.0	LICENSE	
+unicode-ident	(MIT OR Apache-2.0) AND Unicode-3.0	LICENSE-APACHE	versions 1.0.27,1.0.26
+unicode-linebreak	Apache-2.0	LICENSE	
+unicode-properties	(MIT OR Apache-2.0) AND Unicode-3.0	LICENSE-APACHE	
+unicode-properties	MIT/Apache-2.0	LICENSE-APACHE	
+unicode-script	MIT OR Apache-2.0	LICENSE-APACHE	
+unicode-segmentation	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.13.3,1.14.0
+unicode-vo	MIT/Apache-2.0	LICENSE-APACHE	
+unicode-width	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.3,0.2.2
+untrusted	ISC	LICENSE.txt	
+url	MIT OR Apache-2.0	LICENSE-APACHE	
+usvg	Apache-2.0 OR MIT	LICENSE-APACHE	
+utf-8	MIT OR Apache-2.0	LICENSE-APACHE	
+utf8_iter	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.1.0,1.0.4
+utf8parse	Apache-2.0 OR MIT	LICENSE-APACHE	
+utf_types	Apache-2.0 OR MIT	LICENSE-APACHE	
+uuid	Apache-2.0 OR MIT	LICENSE-APACHE	versions 1.29.3,1.28.0
+v_frame	BSD-2-Clause	LICENSE	
+value-bag	Apache-2.0 OR MIT	LICENSE-APACHE	
+value-bag-serde1	Apache-2.0 OR MIT	LICENSE-APACHE	
+value-bag-sval2	Apache-2.0 OR MIT	LICENSE-APACHE	
+vcpkg	MIT/Apache-2.0	LICENSE-APACHE	
+vello_common	Apache-2.0 OR MIT	LICENSE-APACHE	
+vello_cpu	Apache-2.0 OR MIT	LICENSE-APACHE	
+version_check	MIT/Apache-2.0	LICENSE-APACHE	
+vswhom	MIT	LICENSE	
+vswhom-sys	MIT	LICENSE	
+waker-fn	Apache-2.0 OR MIT	LICENSE-APACHE	
+walkdir	Unlicense/MIT	COPYING	versions 2.5.1,2.5.0
+want	MIT	LICENSE	
+wasi	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE	
+wasip2	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE	
+wasm-bindgen	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.130,0.2.129
+wasm-bindgen-futures	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.4.80,0.4.79
+wasm-bindgen-macro	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.130,0.2.129
+wasm-bindgen-macro-support	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.130,0.2.129
+wasm-bindgen-shared	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.2.130,0.2.129
+wasm-streams	MIT OR Apache-2.0	LICENSE-APACHE	
+wasmtime-jit-icache-coherence	Apache-2.0 WITH LLVM-exception	upstream	no license file in crate; SPDX from Cargo.toml
+wayland-backend	MIT	LICENSE.txt	
+wayland-client	MIT	LICENSE.txt	
+wayland-csd-frame	MIT	LICENSE	
+wayland-cursor	MIT	LICENSE.txt	
+wayland-protocols	MIT	LICENSE.txt	versions 0.32.13,0.31.2
+wayland-protocols-experimental	MIT	LICENSE.txt	
+wayland-protocols-misc	MIT	LICENSE.txt	
+wayland-protocols-plasma	MIT	LICENSE.txt	versions 0.3.12,0.2.0
+wayland-protocols-wlr	MIT	LICENSE.txt	
+wayland-scanner	MIT	LICENSE.txt	
+wayland-sys	MIT	LICENSE.txt	
+web-sys	MIT OR Apache-2.0	LICENSE-APACHE	versions 0.3.107,0.3.106
+web-time	MIT OR Apache-2.0	LICENSE-APACHE	
+webbrowser	MIT OR Apache-2.0	LICENSE-APACHE	versions 1.2.7,1.2.8
+weezl	MIT OR Apache-2.0	LICENSE-APACHE	
+wgpu	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-core	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-core-deps-apple	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-core-deps-emscripten	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-core-deps-wasm	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-core-deps-windows-linux-android	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-hal	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-naga-bridge	MIT OR Apache-2.0	LICENSE.APACHE	
+wgpu-types	MIT OR Apache-2.0	LICENSE.APACHE	
+which	MIT	LICENSE.txt	
+winapi	MIT/Apache-2.0	LICENSE-APACHE	
+winapi-i686-pc-windows-gnu	MIT/Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+winapi-util	Unlicense OR MIT	COPYING	
+winapi-x86_64-pc-windows-gnu	MIT/Apache-2.0	upstream	no license file in crate; SPDX from Cargo.toml
+windows	MIT OR Apache-2.0	license-apache-2.0	versions 0.62.2,0.57.0,0.61.3
+windows-capture	MIT	LICENCE	
+windows-collections	MIT OR Apache-2.0	license-apache-2.0	versions 0.3.2,0.2.0
+windows-core	MIT OR Apache-2.0	license-apache-2.0	versions 0.62.2,0.57.0,0.61.2
+windows-future	MIT OR Apache-2.0	license-apache-2.0	versions 0.3.2,0.2.1
+windows-implement	MIT OR Apache-2.0	license-apache-2.0	versions 0.60.2,0.57.0
+windows-interface	MIT OR Apache-2.0	license-apache-2.0	versions 0.59.3,0.57.0
+windows-link	MIT OR Apache-2.0	license-apache-2.0	versions 0.101.0,0.2.1,0.1.3
+windows-numerics	MIT OR Apache-2.0	license-apache-2.0	versions 0.3.1,0.2.0
+windows-registry	MIT OR Apache-2.0	license-apache-2.0	versions 0.5.3,0.4.0
+windows-result	MIT OR Apache-2.0	license-apache-2.0	versions 0.4.1,0.3.4,0.1.2
+windows-strings	MIT OR Apache-2.0	license-apache-2.0	versions 0.5.1,0.3.1,0.4.2
+windows-sys	MIT OR Apache-2.0	license-apache-2.0	versions 0.61.2,0.101.0,0.52.0,0.59.0,0.48.0
+windows-targets	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.53.5,0.48.5
+windows-threading	MIT OR Apache-2.0	license-apache-2.0	versions 0.2.1,0.1.0
+windows_aarch64_gnullvm	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.48.5,0.53.1
+windows_aarch64_msvc	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.48.5,0.53.1
+windows_i686_gnu	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.53.1,0.48.5
+windows_i686_gnullvm	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.53.1
+windows_i686_msvc	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.53.1,0.48.5
+windows_x86_64_gnu	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.48.5,0.53.1
+windows_x86_64_gnullvm	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.48.5,0.53.1
+windows_x86_64_msvc	MIT OR Apache-2.0	license-apache-2.0	versions 0.52.6,0.53.1,0.48.5
+winit	Apache-2.0	LICENSE	
+winnow	MIT	LICENSE-MIT	versions 1.0.5,0.7.15,1.0.4
+winreg	MIT	LICENSE	
+winsafe	MIT	LICENSE.md	
+wio	MIT/Apache-2.0	LICENSE-APACHE	
+wit-bindgen	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	LICENSE-APACHE	
+wl-clipboard-rs	MIT OR Apache-2.0	LICENSE-APACHE	
+writeable	Unicode-3.0	LICENSE	
+x11	MIT	LICENSE-MIT	
+x11-clipboard	MIT	LICENSE	
+x11-dl	MIT	LICENSE-MIT	
+x11rb	MIT OR Apache-2.0	LICENSE-APACHE	
+x11rb-protocol	MIT OR Apache-2.0	LICENSE-APACHE	
+xattr	MIT/Apache-2.0	LICENSE-APACHE	
+xcb	MIT	LICENSE	
+xcursor	MIT	LICENSE	versions 0.3.11,0.3.12
+xim-ctext	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+xim-parser	MIT	upstream	no license file in crate; SPDX from Cargo.toml
+xkbcommon	MIT	LICENSE	
+xkbcommon-dl	MIT	LICENSE	
+xkeysym	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE	
+xml-rs	MIT	LICENSE	
+xmlwriter	MIT	LICENSE	
+xxhash-rust	BSL-1.0	LICENSE	
+y4m	MIT	LICENSE	
+yazi	Apache-2.0 OR MIT	LICENSE-APACHE	
+yeslogic-fontconfig-sys	MIT	LICENSE	
+yoke	Unicode-3.0	LICENSE	versions 0.8.4,0.8.3
+yoke-derive	Unicode-3.0	LICENSE	
+zbus	MIT	LICENSE	
+zbus_macros	MIT	LICENSE	
+zbus_names	MIT	LICENSE	
+zcheapstr	MIT	LICENSE	
+zed-async-tar	MIT/Apache-2.0	LICENSE-APACHE	
+zed-font-kit	MIT OR Apache-2.0	LICENSE-APACHE	
+zed-reqwest	MIT OR Apache-2.0	LICENSE-APACHE	
+zed-scap	MIT	LICENSE	
+zed-xim	MIT	LICENSE	
+zeno	Apache-2.0 OR MIT	LICENSE-APACHE	
+zerocopy	BSD-2-Clause OR Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.8.66,0.8.63
+zerocopy-derive	BSD-2-Clause OR Apache-2.0 OR MIT	LICENSE-APACHE	versions 0.8.66,0.8.63
+zerofrom	Unicode-3.0	LICENSE	
+zerofrom-derive	Unicode-3.0	LICENSE	
+zeroize	Apache-2.0 OR MIT	LICENSE-APACHE	
+zeroize_derive	Apache-2.0 OR MIT	LICENSE-APACHE	
+zerotrie	Unicode-3.0	LICENSE	
+zerovec	Unicode-3.0	LICENSE	versions 0.11.9,0.11.8
+zerovec-derive	Unicode-3.0	LICENSE	versions 0.11.7,0.11.6
+zlib-rs	Zlib	LICENSE	versions 0.6.9,0.6.8
+zmij	MIT	LICENSE-MIT	
+zune-core	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE	versions 0.5.3,0.5.4
+zune-inflate	MIT OR Apache-2.0 OR Zlib	upstream	no license file in crate; SPDX from Cargo.toml
+zune-jpeg	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE	
+zvariant	MIT	LICENSE	
+zvariant_derive	MIT	LICENSE	
+zvariant_utils	MIT	LICENSE	

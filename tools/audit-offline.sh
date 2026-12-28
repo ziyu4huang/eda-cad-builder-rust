@@ -115,5 +115,22 @@ else
 fi
 fi
 
+# A7 — licenses (hand-off-rust-iteration2 §1–§2): Apache-2.0 LICENSE for own code at the root,
+# one human-confirmed row per vendored source (vendor/MANIFEST.txt) and per vendored crate
+# (vendor/registry-*) in vendor/LICENSES.tsv. tools/license-lint.sh --selftest = this gate's
+# negative controls (1 pos + 7 neg); output written to a file before judging (鐵 5).
+lc_out="$(mktemp "${TMPDIR:-/tmp}/license-lint.XXXXXX")"
+"$REPO_ROOT/tools/license-lint.sh" --selftest > "$lc_out" 2>&1; rc1=$?
+"$REPO_ROOT/tools/license-lint.sh" >> "$lc_out" 2>&1; rc2=$?
+if [ "$rc1" -ne 0 ] || [ "$rc2" -ne 0 ]; then
+    cat "$lc_out"
+    say A7 FAIL "license contract (selftest rc=$rc1 / lint rc=$rc2)"
+    rc=1
+else
+    grep -E '^license-lint selftest:|^\[L\] PASS' "$lc_out" | sed 's/^/      /'
+    say A7 PASS "license contract (LICENSE Apache-2.0; LICENSES.tsv sources+crates ↔ MANIFEST/registry)"
+fi
+rm -f "$lc_out"
+
 echo "audit-offline: rc=$rc"
 exit "$rc"
