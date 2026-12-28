@@ -1,7 +1,0 @@
-{
-  "workspace": "RustSTA",
-  "crates": ["ruststa"],
-  "companion": "ruststa",
-  "flow_pack": "first-chip-counter",
-  "timeout_secs": 900
-}
